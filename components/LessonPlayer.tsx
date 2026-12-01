@@ -1,0 +1,164 @@
+'use client';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { t, glossLocale, type Locale } from '@/lib/i18n';
+import { lessonById, ALL_WORDS, LESSONS } from '@/lib/lessons';
+import { buildSteps, type Step } from '@/lib/exercises';
+import { completeLesson, setPrefs, useProgress } from '@/lib/progress';
+import WordCard from './WordCard';
+import ChoiceQuestion from './ChoiceQuestion';
+import MatchQuestion from './MatchQuestion';
+
+export default function LessonPlayer({ locale, lessonId }: { locale: Locale; lessonId: string }) {
+  const d = t(locale);
+  const gl = glossLocale(locale);
+  const lesson = lessonById(lessonId)!;
+  const progress = useProgress();
+  const showLatin = progress?.prefs.showLatin ?? true;
+  const showGloss = progress?.prefs.showGloss ?? true;
+
+  const [attempt, setAttempt] = useState(0);
+  const [seed, setSeed] = useState(0);
+  const [queue, setQueue] = useState<Step[]>([]);
+  const [idx, setIdx] = useState(0);
+  const [results, setResults] = useState<Record<string, boolean>>({});
+  const [firstTry, setFirstTry] = useState({ right: 0, total: 0 });
+  const [requeued, setRequeued] = useState<Set<Step>>(new Set());
+  const [finished, setFinished] = useState(false);
+
+  // Build steps on the client only so the random order doesn't break hydration.
+  useEffect(() => {
+    const s = Date.now();
+    setSeed(s);
+    setQueue(buildSteps(lesson, gl, s));
+    setIdx(0);
+    setResults({});
+    setFirstTry({ right: 0, total: 0 });
+    setRequeued(new Set());
+    setFinished(false);
+  }, [lesson, gl, attempt]);
+
+  const step = queue[idx];
+  const score = firstTry.total ? Math.round((firstTry.right / firstTry.total) * 100) : 100;
+
+  function advance() {
+    if (idx + 1 >= queue.length) {
+      completeLesson(lesson.id, score, results);
+      setFinished(true);
+    } else setIdx(idx + 1);
+  }
+
+  function answer(s: Step, correct: boolean) {
+    const isRetry = requeued.has(s);
+    const ft = isRetry ? firstTry : { right: firstTry.right + (correct ? 1 : 0), total: firstTry.total + 1 };
+    const ids = s.type === 'match' ? s.words.map((w) => w.id) : s.type === 'choice' ? [s.word.id] : [];
+    const res = { ...results };
+    // A word stays "missed" for this attempt once it was answered wrong.
+    for (const id of ids) if (ALL_WORDS[id]) res[id] = (res[id] ?? true) && correct;
+    let q = queue;
+    // A missed question comes back once at the end of the lesson.
+    if (!correct && !isRetry && s.type === 'choice') {
+      setRequeued((r) => new Set(r).add(s));
+      q = [...queue, s];
+      setQueue(q);
+    }
+    setFirstTry(ft);
+    setResults(res);
+    if (idx + 1 >= q.length) {
+      completeLesson(lesson.id, ft.total ? Math.round((ft.right / ft.total) * 100) : 100, res);
+      setFinished(true);
+    } else setIdx(idx + 1);
+  }
+
+  const nextLesson = LESSONS[LESSONS.findIndex((l) => l.id === lesson.id) + 1];
+
+  if (finished) {
+    return (
+      <div className="lesson done-screen">
+        <p className="eyebrow">{lesson.title[locale]}</p>
+        <h1>{d.lessonDone} 🎉</h1>
+        <p className="score">
+          {d.score}: <strong>{score}%</strong>
+        </p>
+        <div className="hero-actions">
+          {nextLesson && (
+            <Link className="btn primary" href={`/${locale}/lesson/${nextLesson.id}/`}>
+              {d.next}: {nextLesson.title[locale]}
+            </Link>
+          )}
+          <button className="btn secondary" onClick={() => setAttempt((a) => a + 1)}>
+            {d.retry}
+          </button>
+          <Link className="btn secondary" href={`/${locale}/learn/`}>
+            {d.backToPath}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="lesson">
+      <div className="lesson-top">
+        <Link href={`/${locale}/learn/`} className="close" aria-label={d.backToPath}>
+          ✕
+        </Link>
+        <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={idx}>
+          <span style={{ width: `${queue.length ? (idx / queue.length) * 100 : 0}%` }} />
+        </div>
+        <span className="small muted">
+          {Math.min(idx + 1, queue.length)}/{queue.length}
+        </span>
+      </div>
+      <h1 className="lesson-title">
+        {d.lesson} {lesson.number}: {lesson.title[locale]}
+      </h1>
+      {idx === 0 && <p className="muted">{lesson.objective[locale]}</p>}
+
+      <div className="toggles small">
+        <label>
+          <input type="checkbox" checked={showLatin} onChange={(e) => setPrefs({ showLatin: e.target.checked })} /> {d.showLatin}
+        </label>
+        <label>
+          <input type="checkbox" checked={showGloss} onChange={(e) => setPrefs({ showGloss: e.target.checked })} /> {d.showGloss}
+        </label>
+      </div>
+
+      {step?.type === 'learn' && (
+        <>
+          <WordCard word={step.word} locale={locale} showLatin={showLatin} showGloss={showGloss} />
+          <div className="actions">
+            <button className="btn primary" autoFocus onClick={advance}>
+              {d.next}
+            </button>
+          </div>
+        </>
+      )}
+      {step?.type === 'dialogue' && lesson.dialogue && (
+        <>
+          <div className="dialogue">
+            <p className="eyebrow">{d.dialogue}</p>
+            {lesson.dialogue.map((line, i) => (
+              <div key={i} className={`bubble ${line.speaker === 'A' ? 'a' : 'b'}`}>
+                <div className="ar" lang="ar" dir="rtl">{line.ar}</div>
+                {showLatin && <div className="latin small">{line.latin}</div>}
+                {showGloss && <div className="gloss small">{line[gl]}</div>}
+              </div>
+            ))}
+          </div>
+          <div className="actions">
+            <button className="btn primary" autoFocus onClick={advance}>
+              {d.next}
+            </button>
+          </div>
+        </>
+      )}
+      {step?.type === 'choice' && (
+        <ChoiceQuestion key={`${seed}-${idx}`} step={step} locale={locale} showLatin={showLatin} onDone={(c) => answer(step, c)} />
+      )}
+      {step?.type === 'match' && (
+        <MatchQuestion key={`${seed}-${idx}`} words={step.words} locale={locale} seed={seed + idx} onDone={(c) => answer(step, c)} />
+      )}
+    </div>
+  );
+}

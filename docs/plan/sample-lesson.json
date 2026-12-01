@@ -1,0 +1,132 @@
+{
+  "id": "sy-l00-001",
+  "status": "draft",
+  "dialect": "Syrian Levantine",
+  "level": 0,
+  "duration_minutes": 7,
+  "title": {
+    "ar": "مرحبا والتعارف",
+    "en": "Hello and greetings",
+    "sv": "Hej och hälsningar"
+  },
+  "objective": {
+    "ar": "يتعرف الطالب على التحية والسؤال عن الحال",
+    "en": "Recognize a greeting and ask how someone is",
+    "sv": "Känna igen en hälsning och fråga hur någon mår"
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "ar": "مرحبا",
+      "latin": "marḥaba",
+      "translations": {
+        "en": "Hello",
+        "sv": "Hej"
+      },
+      "audio": null
+    },
+    {
+      "id": "v2",
+      "ar": "أهلين",
+      "latin": "ahlēn",
+      "translations": {
+        "en": "Hi",
+        "sv": "Hej"
+      },
+      "audio": null
+    },
+    {
+      "id": "v3",
+      "ar": "كيفك؟",
+      "latin": "kīfak? / kīfik?",
+      "translations": {
+        "en": "How are you?",
+        "sv": "Hur mår du?"
+      },
+      "note": "kīfak to a male; kīfik to a female, common variants",
+      "audio": null
+    },
+    {
+      "id": "v4",
+      "ar": "منيح / منيحة",
+      "latin": "mnīḥ / mnīḥa",
+      "translations": {
+        "en": "Good / fine",
+        "sv": "Bra"
+      },
+      "audio": null
+    },
+    {
+      "id": "v5",
+      "ar": "شكراً",
+      "latin": "shukran",
+      "translations": {
+        "en": "Thank you",
+        "sv": "Tack"
+      },
+      "audio": null
+    }
+  ],
+  "dialogue": [
+    {
+      "ar": "مرحبا! كيفك؟",
+      "en": "Hello! How are you?",
+      "sv": "Hej! Hur mår du?"
+    },
+    {
+      "ar": "منيح، شكراً!",
+      "en": "Fine, thank you!",
+      "sv": "Bra, tack!"
+    }
+  ],
+  "exercises": [
+    {
+      "type": "multiple_choice",
+      "prompt": {
+        "en": "What does مرحبا mean?",
+        "sv": "Vad betyder مرحبا?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "en": "Hello",
+          "sv": "Hej"
+        },
+        {
+          "id": "b",
+          "en": "Water",
+          "sv": "Vatten"
+        },
+        {
+          "id": "c",
+          "en": "Tomorrow",
+          "sv": "Imorgon"
+        }
+      ],
+      "correct_choice_id": "a"
+    },
+    {
+      "type": "multiple_choice",
+      "prompt": {
+        "en": "How do you say thank you?",
+        "sv": "Hur säger man tack?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "ar": "شكراً"
+        },
+        {
+          "id": "b",
+          "ar": "وين؟"
+        },
+        {
+          "id": "c",
+          "ar": "بكرا"
+        }
+      ],
+      "correct_choice_id": "a"
+    }
+  ],
+  "production_notes": "Example only. Audio files are not included. Native Syrian teacher and translation review required before publishing. Keep answer keys server-side in production."
+}
