@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import SWRegister from '@/components/SWRegister';
+import { BASE } from '@/lib/base';
 
 export const metadata: Metadata = {
   title: 'Arabic With Me · عربي معي',
   description: 'Learn spoken Syrian Arabic from zero, with short lessons, the alphabet and spaced review.',
-  manifest: '/manifest.webmanifest',
-  icons: { icon: '/icons/icon.svg', apple: '/icons/icon-192.png' },
+  manifest: `${BASE}/manifest.webmanifest`,
+  icons: { icon: `${BASE}/icons/icon.svg`, apple: `${BASE}/icons/icon-192.png` },
   appleWebApp: { capable: true, title: 'عربي معي', statusBarStyle: 'default' },
 };
 

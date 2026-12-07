@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LOCALES, LOCALE_NAMES, t, type Locale } from '@/lib/i18n';
 import { useProgress, dueWordIds } from '@/lib/progress';
+import { BASE } from '@/lib/base';
 
 export default function Header({ locale }: { locale: Locale }) {
   const d = t(locale);
@@ -36,7 +37,7 @@ export default function Header({ locale }: { locale: Locale }) {
           <select
             value={locale}
             onChange={(e) => {
-              window.location.href = `/${e.target.value}${rest}`;
+              window.location.href = `${BASE}/${e.target.value}${rest}`;
             }}
           >
             {LOCALES.map((l) => (

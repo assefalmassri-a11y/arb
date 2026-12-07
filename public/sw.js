@@ -1,6 +1,8 @@
 // Offline support: network-first for pages, cache-first for static assets.
 const CACHE = 'awm-v1';
-const CORE = ['/', '/en/', '/sv/', '/ar/', '/manifest.webmanifest', '/icons/icon.svg'];
+// Paths are relative to the service worker's scope, so it works under a sub-path too.
+const BASE = new URL(self.registration.scope).pathname; // e.g. '/' or '/repo/'
+const CORE = ['', 'en/', 'sv/', 'ar/', 'manifest.webmanifest', 'icons/icon.svg'].map((p) => BASE + p);
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -37,6 +39,6 @@ self.addEventListener('fetch', (e) => {
         caches.open(CACHE).then((c) => c.put(req, copy));
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match('/'))),
+      .catch(() => caches.match(req).then((hit) => hit || caches.match(BASE))),
   );
 });
