@@ -427,3 +427,12 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 .speak { text-align: center; }
 .speak-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 8px; }
 .btn.mic { min-width: 200px; }
+
+/* Install and offline */
+.offline-card h2 { margin-top: 0; }
+.offline-line { display: flex; flex-direction: column; gap: 6px; margin-top: 12px !important; }
+.offline-line .btn { align-self: flex-start; }
+.offline-line.ok { color: var(--primary); font-weight: 600; }
+.offline-chip { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: var(--muted); color: var(--bg, #fff); }
+.offline-line .bar { flex: none; }
+.offline-card p + p { margin-top: 8px; }

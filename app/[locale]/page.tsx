@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import { LESSONS } from '@/lib/lessons';
 import ContinueButton from '@/components/ContinueButton';
+import OfflineCard from '@/components/OfflineCard';
 
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -50,7 +51,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           ))}
         </ol>
       </section>
-      <p className="muted small">{d.installHint}</p>
+      <OfflineCard locale={locale} />
     </>
   );
 }

@@ -9,7 +9,7 @@ Learn Modern Standard Arabic (Fusha) from zero. A website and installable web ap
 - Exercises: learn cards, short dialogues, multiple choice both ways, match the pairs, letter sounds.
 - Missed questions come back at the end of the lesson; missed words come back in review.
 - Progress is saved on the device. With Supabase configured, learners can sign in by email link, sync across devices and delete their account.
-- Works offline after the first visit (service worker) and can be added to the home screen.
+- Installs like an app (install button on Android/desktop, Share → Add to Home Screen on iPhone) and works with no internet: the learner's language pages and all audio are saved on the first visit. Progress made offline syncs when the connection comes back.
 
 ## Run it
 
@@ -20,6 +20,10 @@ npm run build      # static site in ./out
 ```
 
 The build is a static export (`out/`), so it can be hosted on any static host (Cloudflare Pages, Netlify, Vercel, GitHub Pages).
+
+### Offline
+
+`npm run build` runs `scripts/sw-precache.mjs` afterwards. It lists every built file with a short content hash inside `out/sw.js`, so new pages and audio are cached automatically and only changed files are downloaded after a deploy. The worker (`public/sw.js`) caches the app code on install, then the current language's pages and all audio when a page asks (`lib/offline.ts`). When a new version is ready, the install card offers an Update button. The service worker only runs in production builds (`npm run build && npm start`).
 
 ## Supabase (optional)
 
@@ -49,5 +53,6 @@ Without these settings the app runs in device-only mode and the sign-in box is h
 | `docs/plan/` | Original project plan |
 | `docs/PLAN-CHANGES.md` | What changed from the plan and why |
 | `docs/AUDIO.md` | How to record and publish the audio |
+| `lib/offline.ts`, `public/sw.js`, `scripts/sw-precache.mjs` | Install button, offline caching and update prompt |
 
 Content is a draft. It needs review by an Arabic teacher before publishing, and audio is recorded through the recording page (`docs/AUDIO.md`).

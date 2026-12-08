@@ -1,12 +1,9 @@
 'use client';
 import { useEffect } from 'react';
-import { BASE } from '@/lib/base';
+import { initOffline } from '@/lib/offline';
 
+/** Starts offline support and install handling (see lib/offline.ts). */
 export default function SWRegister() {
-  useEffect(() => {
-    if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
-      navigator.serviceWorker.register(`${BASE}/sw.js`, { scope: `${BASE}/` }).catch(() => {});
-    }
-  }, []);
+  useEffect(() => initOffline(), []);
   return null;
 }

@@ -5,6 +5,7 @@ import { t, type Locale } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 import { pull, push } from '@/lib/sync';
 import { resetProgress } from '@/lib/progress';
+import { useOffline } from '@/lib/offline';
 
 /** Sign-in by email link and two-way progress sync. Renders nothing without Supabase settings. */
 export default function Account({ locale }: { locale: Locale }) {
@@ -14,6 +15,7 @@ export default function Account({ locale }: { locale: Locale }) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sent' | 'ok' | 'error'>('idle');
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { online } = useOffline();
 
   useEffect(() => {
     if (!sb) return;
@@ -22,20 +24,30 @@ export default function Account({ locale }: { locale: Locale }) {
     return () => data.subscription.unsubscribe();
   }, [sb]);
 
-  // On sign-in: pull server progress, merge, push the merged result.
+  // On sign-in and whenever the connection comes back: pull server progress,
+  // merge, push the merged result. Offline changes stay on the device until then.
   useEffect(() => {
     const uid = session?.user.id;
     if (!uid) return;
-    pull(uid)
-      .then(() => push(uid))
-      .then(() => setStatus('ok'))
-      .catch(() => setStatus('error'));
+    const sync = () => {
+      if (!navigator.onLine) return;
+      pull(uid)
+        .then(() => push(uid))
+        .then(() => setStatus('ok'))
+        .catch(() => setStatus('error'));
+    };
+    sync();
     const onChange = () => {
       if (timer.current) clearTimeout(timer.current);
+      if (!navigator.onLine) return;
       timer.current = setTimeout(() => push(uid).then(() => setStatus('ok')).catch(() => setStatus('error')), 1500);
     };
     window.addEventListener('awm-progress', onChange);
-    return () => window.removeEventListener('awm-progress', onChange);
+    window.addEventListener('online', sync);
+    return () => {
+      window.removeEventListener('awm-progress', onChange);
+      window.removeEventListener('online', sync);
+    };
   }, [session?.user.id]);
 
   if (!sb) return null;
@@ -47,8 +59,14 @@ export default function Account({ locale }: { locale: Locale }) {
         <p>
           {d.signedInAs} <strong>{session.user.email}</strong>
         </p>
-        {status === 'ok' && <p className="small">{d.syncOk}</p>}
-        {status === 'error' && <p className="small">{d.syncError}</p>}
+        {!online ? (
+          <p className="small">{d.syncOffline}</p>
+        ) : (
+          <>
+            {status === 'ok' && <p className="small">{d.syncOk}</p>}
+            {status === 'error' && <p className="small">{d.syncError}</p>}
+          </>
+        )}
         <div className="hero-actions">
           <button className="btn secondary" onClick={() => sb.auth.signOut()}>
             {d.signOut}

@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/audio-manifest.mjs",
     "build": "next build",
+    "postbuild": "node scripts/sw-precache.mjs",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit"
   },
