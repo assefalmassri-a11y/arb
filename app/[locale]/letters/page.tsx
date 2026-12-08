@@ -1,5 +1,6 @@
 import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
-import { ALPHABET, LATIN_GUIDE, forms } from '@/lib/alphabet';
+import { ALPHABET, LATIN_GUIDE } from '@/lib/alphabet';
+import LetterPositions from '@/components/LetterPositions';
 
 export default async function Letters({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -11,7 +12,6 @@ export default async function Letters({ params }: { params: Promise<{ locale: Lo
       <p className="muted">{d.lettersIntro}</p>
       <div className="letter-grid">
         {ALPHABET.map((l) => {
-          const f = forms(l);
           return (
             <article key={l.char} className="letter-card">
               <div className="letter-head">
@@ -23,18 +23,8 @@ export default async function Letters({ params }: { params: Promise<{ locale: Lo
                 </span>
               </div>
               <p className="small">{tx(l.hint, locale)}</p>
-              <dl className="forms" dir="rtl">
-                {(['isolated', 'initial', 'medial', 'final'] as const).map((k) => (
-                  <div key={k}>
-                    <dt className="small muted" dir={locale === 'ar' ? 'rtl' : 'ltr'}>{d[k]}</dt>
-                    <dd className="ar" lang="ar">{f[k]}</dd>
-                  </div>
-                ))}
-              </dl>
+              <LetterPositions letter={l} locale={locale} />
               {!l.joins && <p className="small note">{d.nonJoining}</p>}
-              <p className="small example">
-                {d.example}: <span className="ar" lang="ar">{l.example.ar}</span> <em>{l.example.latin}</em> · {tx(l.example, gl)}
-              </p>
             </article>
           );
         })}
