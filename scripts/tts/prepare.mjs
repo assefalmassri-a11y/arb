@@ -1,5 +1,6 @@
 // Writes the text to send to the voice: scripts/tts/batches.json, ~25 items per batch.
-// Usage: node scripts/tts/prepare.mjs <items.json>   (items from lib/recording-items.ts)
+// Usage: node scripts/tts/prepare.mjs <items.json> [id-regex]   (items from lib/recording-items.ts)
+// With an id-regex only the matching items are prepared (to redo some of them).
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const items = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -14,7 +15,8 @@ function speech(item) {
   return /[.!?؟…]$/.test(t) ? t : t + '.';
 }
 
-const all = items.map((i) => ({ id: i.id, text: speech(i) }));
+const only = process.argv[3] ? new RegExp(process.argv[3]) : null;
+const all = items.filter((i) => !only || only.test(i.id)).map((i) => ({ id: i.id, text: speech(i) }));
 const batches = [];
 for (let i = 0; i < all.length; i += BATCH) {
   const b = all.slice(i, i + BATCH);

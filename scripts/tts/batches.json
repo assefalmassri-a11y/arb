@@ -2,1496 +2,191 @@
  {
   "items": [
    {
-    "id": "marhaba",
-    "text": "مرحباً.",
-    "words": 1
-   },
-   {
-    "id": "ahlen",
-    "text": "أهلاً.",
-    "words": 1
-   },
-   {
-    "id": "kifak",
-    "text": "كيف حالك؟",
-    "words": 2
-   },
-   {
-    "id": "mnih",
-    "text": "بخير.",
-    "words": 1
-   },
-   {
-    "id": "hamdilla",
-    "text": "الحمد لله.",
-    "words": 2
-   },
-   {
-    "id": "maasalame",
-    "text": "مع السلامة.",
-    "words": 2
-   },
-   {
-    "id": "l01-hello.d0",
-    "text": "مرحباً!",
-    "words": 1
-   },
-   {
-    "id": "l01-hello.d1",
-    "text": "أهلاً! كيف حالك؟",
-    "words": 3
-   },
-   {
-    "id": "l01-hello.d2",
-    "text": "بخير، الحمد لله.",
-    "words": 3
-   },
-   {
-    "id": "l01-hello.d3",
-    "text": "مع السلامة!",
-    "words": 2
-   },
-   {
-    "id": "shu-ismak",
-    "text": "ما اسمُكَ؟",
-    "words": 2
-   },
-   {
-    "id": "ana-ismi",
-    "text": "اسمي...",
-    "words": 1
-   },
-   {
-    "id": "min-wen",
-    "text": "من أين أنت؟",
-    "words": 3
-   },
-   {
-    "id": "ana-min",
-    "text": "أنا من...",
-    "words": 2
-   },
-   {
-    "id": "tsharrafna",
-    "text": "تشرّفنا.",
-    "words": 1
-   },
-   {
-    "id": "ahla-w-sahla",
-    "text": "أهلاً وسهلاً.",
-    "words": 2
-   },
-   {
-    "id": "l02-intro.d0",
-    "text": "أهلاً وسهلاً! ما اسمُكَ؟",
-    "words": 4
-   },
-   {
-    "id": "l02-intro.d1",
-    "text": "اسمي مارك. أنا من السويد.",
-    "words": 5
-   },
-   {
-    "id": "l02-intro.d2",
-    "text": "تشرّفنا!",
-    "words": 1
-   },
-   {
-    "id": "eh",
-    "text": "نعم.",
-    "words": 1
-   },
-   {
-    "id": "la",
-    "text": "لا.",
-    "words": 1
-   },
-   {
-    "id": "shukran",
-    "text": "شكراً.",
-    "words": 1
-   },
-   {
-    "id": "law-samaht",
-    "text": "من فضلك.",
-    "words": 2
-   },
-   {
-    "id": "afwan",
-    "text": "عفواً.",
-    "words": 1
-   },
-   {
-    "id": "mashi",
-    "text": "حسناً.",
-    "words": 1
-   }
-  ],
-  "prompt": "مرحباً.\n\nأهلاً.\n\nكيف حالك؟\n\nبخير.\n\nالحمد لله.\n\nمع السلامة.\n\nمرحباً!\n\nأهلاً! كيف حالك؟\n\nبخير، الحمد لله.\n\nمع السلامة!\n\nما اسمُكَ؟\n\nاسمي...\n\nمن أين أنت؟\n\nأنا من...\n\nتشرّفنا.\n\nأهلاً وسهلاً.\n\nأهلاً وسهلاً! ما اسمُكَ؟\n\nاسمي مارك. أنا من السويد.\n\nتشرّفنا!\n\nنعم.\n\nلا.\n\nشكراً.\n\nمن فضلك.\n\nعفواً.\n\nحسناً."
- },
- {
-  "items": [
-   {
-    "id": "yalla",
-    "text": "هيّا.",
-    "words": 1
-   },
-   {
-    "id": "l03-everyday.d0",
-    "text": "هل تريد شاياً؟",
-    "words": 3
-   },
-   {
-    "id": "l03-everyday.d1",
-    "text": "نعم، شكراً!",
-    "words": 2
-   },
-   {
-    "id": "l03-everyday.d2",
-    "text": "عفواً. هيّا!",
-    "words": 2
-   },
-   {
     "id": "letter-alif",
-    "text": "ألف.",
-    "words": 1
+    "text": "أَلِف، أَ.",
+    "words": 2
    },
    {
     "id": "letter-bā",
-    "text": "باء.",
-    "words": 1
+    "text": "باء، بَ.",
+    "words": 2
    },
    {
     "id": "letter-tā",
-    "text": "تاء.",
-    "words": 1
+    "text": "تاء، تَ.",
+    "words": 2
    },
    {
     "id": "letter-thā",
-    "text": "ثاء.",
-    "words": 1
+    "text": "ثاء، ثَ.",
+    "words": 2
    },
    {
     "id": "letter-jīm",
-    "text": "جيم.",
-    "words": 1
+    "text": "جِيم، جَ.",
+    "words": 2
    },
    {
     "id": "letter-ḥā",
-    "text": "حاء.",
-    "words": 1
+    "text": "حاء، حَ.",
+    "words": 2
    },
    {
     "id": "letter-khā",
-    "text": "خاء.",
-    "words": 1
+    "text": "خاء، خَ.",
+    "words": 2
    },
    {
     "id": "letter-dāl",
-    "text": "دال.",
-    "words": 1
+    "text": "دال، دَ.",
+    "words": 2
    },
    {
     "id": "letter-dhāl",
-    "text": "ذال.",
-    "words": 1
+    "text": "ذال، ذَ.",
+    "words": 2
    },
    {
     "id": "letter-rā",
-    "text": "راء.",
-    "words": 1
+    "text": "راء، رَ.",
+    "words": 2
    },
    {
     "id": "letter-zāy",
-    "text": "زاي.",
-    "words": 1
+    "text": "زاي، زَ.",
+    "words": 2
    },
    {
     "id": "letter-sīn",
-    "text": "سين.",
-    "words": 1
+    "text": "سِين، سَ.",
+    "words": 2
    },
    {
     "id": "letter-shīn",
-    "text": "شين.",
-    "words": 1
+    "text": "شِين، شَ.",
+    "words": 2
    },
    {
     "id": "letter-ṣād",
-    "text": "صاد.",
-    "words": 1
+    "text": "صاد، صَ.",
+    "words": 2
    },
    {
     "id": "letter-ḍād",
-    "text": "ضاد.",
-    "words": 1
+    "text": "ضاد، ضَ.",
+    "words": 2
    },
    {
     "id": "letter-ṭā",
-    "text": "طاء.",
-    "words": 1
+    "text": "طاء، طَ.",
+    "words": 2
    },
    {
     "id": "letter-ẓā",
-    "text": "ظاء.",
-    "words": 1
+    "text": "ظاء، ظَ.",
+    "words": 2
    },
    {
     "id": "letter-ʿayn",
-    "text": "عين.",
-    "words": 1
+    "text": "عَيْن، عَ.",
+    "words": 2
    },
    {
     "id": "letter-ghayn",
-    "text": "غين.",
-    "words": 1
+    "text": "غَيْن، غَ.",
+    "words": 2
    },
    {
     "id": "letter-fā",
-    "text": "فاء.",
-    "words": 1
+    "text": "فاء، فَ.",
+    "words": 2
    },
    {
     "id": "letter-qāf",
-    "text": "قاف.",
-    "words": 1
+    "text": "قاف، قَ.",
+    "words": 2
+   },
+   {
+    "id": "letter-kāf",
+    "text": "كاف، كَ.",
+    "words": 2
+   },
+   {
+    "id": "letter-lām",
+    "text": "لام، لَ.",
+    "words": 2
+   },
+   {
+    "id": "letter-mīm",
+    "text": "مِيم، مَ.",
+    "words": 2
+   },
+   {
+    "id": "letter-nūn",
+    "text": "نُون، نَ.",
+    "words": 2
    }
   ],
-  "prompt": "هيّا.\n\nهل تريد شاياً؟\n\nنعم، شكراً!\n\nعفواً. هيّا!\n\nألف.\n\nباء.\n\nتاء.\n\nثاء.\n\nجيم.\n\nحاء.\n\nخاء.\n\nدال.\n\nذال.\n\nراء.\n\nزاي.\n\nسين.\n\nشين.\n\nصاد.\n\nضاد.\n\nطاء.\n\nظاء.\n\nعين.\n\nغين.\n\nفاء.\n\nقاف."
+  "prompt": "أَلِف، أَ.\n\nباء، بَ.\n\nتاء، تَ.\n\nثاء، ثَ.\n\nجِيم، جَ.\n\nحاء، حَ.\n\nخاء، خَ.\n\nدال، دَ.\n\nذال، ذَ.\n\nراء، رَ.\n\nزاي، زَ.\n\nسِين، سَ.\n\nشِين، شَ.\n\nصاد، صَ.\n\nضاد، ضَ.\n\nطاء، طَ.\n\nظاء، ظَ.\n\nعَيْن، عَ.\n\nغَيْن، غَ.\n\nفاء، فَ.\n\nقاف، قَ.\n\nكاف، كَ.\n\nلام، لَ.\n\nمِيم، مَ.\n\nنُون، نَ."
  },
  {
   "items": [
    {
-    "id": "letter-kāf",
-    "text": "كاف.",
-    "words": 1
-   },
-   {
-    "id": "letter-lām",
-    "text": "لام.",
-    "words": 1
-   },
-   {
-    "id": "letter-mīm",
-    "text": "ميم.",
-    "words": 1
-   },
-   {
-    "id": "letter-nūn",
-    "text": "نون.",
-    "words": 1
-   },
-   {
     "id": "letter-hā",
-    "text": "هاء.",
-    "words": 1
+    "text": "هاء، هَ.",
+    "words": 2
    },
    {
     "id": "letter-wāw",
-    "text": "واو.",
-    "words": 1
+    "text": "واو، وَ.",
+    "words": 2
    },
    {
     "id": "letter-yā",
-    "text": "ياء.",
-    "words": 1
-   },
-   {
-    "id": "p-i",
-    "text": "أنا.",
-    "words": 1
-   },
-   {
-    "id": "p-you-m",
-    "text": "أنتَ.",
-    "words": 1
-   },
-   {
-    "id": "p-you-f",
-    "text": "أنتِ.",
-    "words": 1
-   },
-   {
-    "id": "p-he",
-    "text": "هو.",
-    "words": 1
-   },
-   {
-    "id": "p-she",
-    "text": "هي.",
-    "words": 1
-   },
-   {
-    "id": "p-we",
-    "text": "نحن.",
-    "words": 1
-   },
-   {
-    "id": "p-you-pl",
-    "text": "أنتم.",
-    "words": 1
-   },
-   {
-    "id": "p-they",
-    "text": "هم.",
-    "words": 1
+    "text": "ياء، يَ.",
+    "words": 2
    },
    {
     "id": "m-fatha",
-    "text": "بَ.",
-    "words": 1
+    "text": "فَتْحَة، بَ.",
+    "words": 2
    },
    {
     "id": "m-damma",
-    "text": "بُ.",
-    "words": 1
+    "text": "ضَمَّة، بُ.",
+    "words": 2
    },
    {
     "id": "m-kasra",
-    "text": "بِ.",
-    "words": 1
+    "text": "كَسْرَة، بِ.",
+    "words": 2
    },
    {
     "id": "m-sukun",
-    "text": "أَبْ.",
-    "words": 1
+    "text": "سُكُون، أَبْ.",
+    "words": 2
    },
    {
     "id": "m-shadda",
-    "text": "حُبّ.",
-    "words": 1
+    "text": "شَدَّة، حُبّ.",
+    "words": 2
    },
    {
     "id": "m-taa",
-    "text": "تاء مربوطة.",
+    "text": "تاء مَرْبُوطَة.",
     "words": 2
    },
    {
     "id": "m-hamza",
-    "text": "همزة.",
+    "text": "هَمْزَة.",
     "words": 1
    },
    {
     "id": "m-alif-m",
-    "text": "ألف مقصورة.",
+    "text": "أَلِف مَقْصُورَة.",
     "words": 2
-   },
-   {
-    "id": "rw-door",
-    "text": "باب.",
-    "words": 1
-   },
-   {
-    "id": "rw-house",
-    "text": "بيت.",
-    "words": 1
    }
   ],
-  "prompt": "كاف.\n\nلام.\n\nميم.\n\nنون.\n\nهاء.\n\nواو.\n\nياء.\n\nأنا.\n\nأنتَ.\n\nأنتِ.\n\nهو.\n\nهي.\n\nنحن.\n\nأنتم.\n\nهم.\n\nبَ.\n\nبُ.\n\nبِ.\n\nأَبْ.\n\nحُبّ.\n\nتاء مربوطة.\n\nهمزة.\n\nألف مقصورة.\n\nباب.\n\nبيت."
- },
- {
-  "items": [
-   {
-    "id": "rw-book",
-    "text": "كتاب.",
-    "words": 1
-   },
-   {
-    "id": "rw-water",
-    "text": "ماء.",
-    "words": 1
-   },
-   {
-    "id": "rw-boy",
-    "text": "ولد.",
-    "words": 1
-   },
-   {
-    "id": "rw-girl",
-    "text": "بنت.",
-    "words": 1
-   },
-   {
-    "id": "n0",
-    "text": "صفر.",
-    "words": 1
-   },
-   {
-    "id": "n1",
-    "text": "واحد.",
-    "words": 1
-   },
-   {
-    "id": "n2",
-    "text": "اثنان.",
-    "words": 1
-   },
-   {
-    "id": "n3",
-    "text": "ثلاثة.",
-    "words": 1
-   },
-   {
-    "id": "n4",
-    "text": "أربعة.",
-    "words": 1
-   },
-   {
-    "id": "n5",
-    "text": "خمسة.",
-    "words": 1
-   },
-   {
-    "id": "n6",
-    "text": "ستة.",
-    "words": 1
-   },
-   {
-    "id": "n7",
-    "text": "سبعة.",
-    "words": 1
-   },
-   {
-    "id": "n8",
-    "text": "ثمانية.",
-    "words": 1
-   },
-   {
-    "id": "n9",
-    "text": "تسعة.",
-    "words": 1
-   },
-   {
-    "id": "n10",
-    "text": "عشرة.",
-    "words": 1
-   },
-   {
-    "id": "n11",
-    "text": "أحد عشر.",
-    "words": 2
-   },
-   {
-    "id": "n12",
-    "text": "اثنا عشر.",
-    "words": 2
-   },
-   {
-    "id": "n15",
-    "text": "خمسة عشر.",
-    "words": 2
-   },
-   {
-    "id": "n20",
-    "text": "عشرون.",
-    "words": 1
-   },
-   {
-    "id": "n30",
-    "text": "ثلاثون.",
-    "words": 1
-   },
-   {
-    "id": "n50",
-    "text": "خمسون.",
-    "words": 1
-   },
-   {
-    "id": "n100",
-    "text": "مئة.",
-    "words": 1
-   },
-   {
-    "id": "n-howmany",
-    "text": "كم؟",
-    "words": 1
-   },
-   {
-    "id": "l-numbers-100.d0",
-    "text": "كم عمرُكَ؟",
-    "words": 2
-   },
-   {
-    "id": "l-numbers-100.d1",
-    "text": "عمري ثلاثون سنة.",
-    "words": 3
-   }
-  ],
-  "prompt": "كتاب.\n\nماء.\n\nولد.\n\nبنت.\n\nصفر.\n\nواحد.\n\nاثنان.\n\nثلاثة.\n\nأربعة.\n\nخمسة.\n\nستة.\n\nسبعة.\n\nثمانية.\n\nتسعة.\n\nعشرة.\n\nأحد عشر.\n\nاثنا عشر.\n\nخمسة عشر.\n\nعشرون.\n\nثلاثون.\n\nخمسون.\n\nمئة.\n\nكم؟\n\nكم عمرُكَ؟\n\nعمري ثلاثون سنة."
- },
- {
-  "items": [
-   {
-    "id": "c-red",
-    "text": "أحمر.",
-    "words": 1
-   },
-   {
-    "id": "c-blue",
-    "text": "أزرق.",
-    "words": 1
-   },
-   {
-    "id": "c-green",
-    "text": "أخضر.",
-    "words": 1
-   },
-   {
-    "id": "c-yellow",
-    "text": "أصفر.",
-    "words": 1
-   },
-   {
-    "id": "c-white",
-    "text": "أبيض.",
-    "words": 1
-   },
-   {
-    "id": "c-black",
-    "text": "أسود.",
-    "words": 1
-   },
-   {
-    "id": "l-colours.d0",
-    "text": "ما لونُ سيارتِكَ؟",
-    "words": 3
-   },
-   {
-    "id": "l-colours.d1",
-    "text": "سيارتي بيضاء.",
-    "words": 2
-   },
-   {
-    "id": "f-family",
-    "text": "عائلة.",
-    "words": 1
-   },
-   {
-    "id": "f-mum",
-    "text": "أمّ.",
-    "words": 1
-   },
-   {
-    "id": "f-dad",
-    "text": "أَب.",
-    "words": 1
-   },
-   {
-    "id": "f-brother",
-    "text": "أخي.",
-    "words": 1
-   },
-   {
-    "id": "f-sister",
-    "text": "أختي.",
-    "words": 1
-   },
-   {
-    "id": "f-son",
-    "text": "ابني.",
-    "words": 1
-   },
-   {
-    "id": "f-daughter",
-    "text": "ابنتي.",
-    "words": 1
-   },
-   {
-    "id": "l-family.d0",
-    "text": "مَن هذا؟",
-    "words": 2
-   },
-   {
-    "id": "l-family.d1",
-    "text": "هذا أخي، وهذه أختي.",
-    "words": 4
-   },
-   {
-    "id": "a-cat",
-    "text": "قطّة.",
-    "words": 1
-   },
-   {
-    "id": "a-dog",
-    "text": "كلب.",
-    "words": 1
-   },
-   {
-    "id": "a-bird",
-    "text": "عصفور.",
-    "words": 1
-   },
-   {
-    "id": "a-horse",
-    "text": "حصان.",
-    "words": 1
-   },
-   {
-    "id": "a-fish",
-    "text": "سمكة.",
-    "words": 1
-   },
-   {
-    "id": "a-cow",
-    "text": "بقرة.",
-    "words": 1
-   },
-   {
-    "id": "fv-apple",
-    "text": "تفّاحة.",
-    "words": 1
-   },
-   {
-    "id": "fv-banana",
-    "text": "موزة.",
-    "words": 1
-   }
-  ],
-  "prompt": "أحمر.\n\nأزرق.\n\nأخضر.\n\nأصفر.\n\nأبيض.\n\nأسود.\n\nما لونُ سيارتِكَ؟\n\nسيارتي بيضاء.\n\nعائلة.\n\nأمّ.\n\nأَب.\n\nأخي.\n\nأختي.\n\nابني.\n\nابنتي.\n\nمَن هذا؟\n\nهذا أخي، وهذه أختي.\n\nقطّة.\n\nكلب.\n\nعصفور.\n\nحصان.\n\nسمكة.\n\nبقرة.\n\nتفّاحة.\n\nموزة."
- },
- {
-  "items": [
-   {
-    "id": "fv-orange",
-    "text": "برتقالة.",
-    "words": 1
-   },
-   {
-    "id": "fv-tomato",
-    "text": "طماطم.",
-    "words": 1
-   },
-   {
-    "id": "fv-cucumber",
-    "text": "خيار.",
-    "words": 1
-   },
-   {
-    "id": "fv-potato",
-    "text": "بطاطس.",
-    "words": 1
-   },
-   {
-    "id": "fd-bread",
-    "text": "خبز.",
-    "words": 1
-   },
-   {
-    "id": "fd-water",
-    "text": "ماء.",
-    "words": 1
-   },
-   {
-    "id": "fd-coffee",
-    "text": "قهوة.",
-    "words": 1
-   },
-   {
-    "id": "fd-tea",
-    "text": "شاي.",
-    "words": 1
-   },
-   {
-    "id": "fd-milk",
-    "text": "حليب.",
-    "words": 1
-   },
-   {
-    "id": "fd-cheese",
-    "text": "جبن.",
-    "words": 1
-   },
-   {
-    "id": "fd-olives",
-    "text": "زيتون.",
-    "words": 1
-   },
-   {
-    "id": "wt-want",
-    "text": "أريد.",
-    "words": 1
-   },
-   {
-    "id": "wt-dontwant",
-    "text": "لا أريد.",
-    "words": 2
-   },
-   {
-    "id": "wt-youwant",
-    "text": "هل تريد؟",
-    "words": 2
-   },
-   {
-    "id": "wt-what",
-    "text": "ماذا تريد؟",
-    "words": 2
-   },
-   {
-    "id": "wt-glass",
-    "text": "كوب ماء.",
-    "words": 2
-   },
-   {
-    "id": "wt-cup",
-    "text": "فنجان قهوة.",
-    "words": 2
-   },
-   {
-    "id": "l-want.d0",
-    "text": "ماذا تريد؟ قهوة؟",
-    "words": 3
-   },
-   {
-    "id": "l-want.d1",
-    "text": "لا، شكراً. لا أريد قهوة.",
-    "words": 5
-   },
-   {
-    "id": "l-want.d2",
-    "text": "أريد كوب ماء من فضلك.",
-    "words": 5
-   },
-   {
-    "id": "h-house",
-    "text": "بيت.",
-    "words": 1
-   },
-   {
-    "id": "h-room",
-    "text": "غرفة.",
-    "words": 1
-   },
-   {
-    "id": "h-door",
-    "text": "باب.",
-    "words": 1
-   },
-   {
-    "id": "h-window",
-    "text": "نافذة.",
-    "words": 1
-   },
-   {
-    "id": "h-kitchen",
-    "text": "مطبخ.",
-    "words": 1
-   }
-  ],
-  "prompt": "برتقالة.\n\nطماطم.\n\nخيار.\n\nبطاطس.\n\nخبز.\n\nماء.\n\nقهوة.\n\nشاي.\n\nحليب.\n\nجبن.\n\nزيتون.\n\nأريد.\n\nلا أريد.\n\nهل تريد؟\n\nماذا تريد؟\n\nكوب ماء.\n\nفنجان قهوة.\n\nماذا تريد؟ قهوة؟\n\nلا، شكراً. لا أريد قهوة.\n\nأريد كوب ماء من فضلك.\n\nبيت.\n\nغرفة.\n\nباب.\n\nنافذة.\n\nمطبخ."
- },
- {
-  "items": [
-   {
-    "id": "h-bathroom",
-    "text": "حمّام.",
-    "words": 1
-   },
-   {
-    "id": "h-bed",
-    "text": "سرير.",
-    "words": 1
-   },
-   {
-    "id": "b-hand",
-    "text": "يَد.",
-    "words": 1
-   },
-   {
-    "id": "b-head",
-    "text": "رأس.",
-    "words": 1
-   },
-   {
-    "id": "b-eye",
-    "text": "عين.",
-    "words": 1
-   },
-   {
-    "id": "b-leg",
-    "text": "رِجل.",
-    "words": 1
-   },
-   {
-    "id": "b-shirt",
-    "text": "قميص.",
-    "words": 1
-   },
-   {
-    "id": "b-trousers",
-    "text": "بنطال.",
-    "words": 1
-   },
-   {
-    "id": "b-shoe",
-    "text": "حذاء.",
-    "words": 1
-   },
-   {
-    "id": "t-today",
-    "text": "اليوم.",
-    "words": 1
-   },
-   {
-    "id": "t-tomorrow",
-    "text": "غداً.",
-    "words": 1
-   },
-   {
-    "id": "t-yesterday",
-    "text": "أمس.",
-    "words": 1
-   },
-   {
-    "id": "t-now",
-    "text": "الآن.",
-    "words": 1
-   },
-   {
-    "id": "t-morning",
-    "text": "الصباح.",
-    "words": 1
-   },
-   {
-    "id": "t-evening",
-    "text": "المساء.",
-    "words": 1
-   },
-   {
-    "id": "t-whattime",
-    "text": "كم الساعة؟",
-    "words": 2
-   },
-   {
-    "id": "l-time.d0",
-    "text": "كم الساعة الآن؟",
-    "words": 3
-   },
-   {
-    "id": "l-time.d1",
-    "text": "الساعة العاشرة صباحاً.",
-    "words": 3
-   },
-   {
-    "id": "l-time.d2",
-    "text": "أراك غداً!",
-    "words": 2
-   },
-   {
-    "id": "q-what",
-    "text": "ماذا.",
-    "words": 1
-   },
-   {
-    "id": "q-who",
-    "text": "مَنْ.",
-    "words": 1
-   },
-   {
-    "id": "q-where",
-    "text": "أين.",
-    "words": 1
-   },
-   {
-    "id": "q-why",
-    "text": "لماذا.",
-    "words": 1
-   },
-   {
-    "id": "q-how",
-    "text": "كيف.",
-    "words": 1
-   },
-   {
-    "id": "q-when",
-    "text": "متى.",
-    "words": 1
-   }
-  ],
-  "prompt": "حمّام.\n\nسرير.\n\nيَد.\n\nرأس.\n\nعين.\n\nرِجل.\n\nقميص.\n\nبنطال.\n\nحذاء.\n\nاليوم.\n\nغداً.\n\nأمس.\n\nالآن.\n\nالصباح.\n\nالمساء.\n\nكم الساعة؟\n\nكم الساعة الآن؟\n\nالساعة العاشرة صباحاً.\n\nأراك غداً!\n\nماذا.\n\nمَنْ.\n\nأين.\n\nلماذا.\n\nكيف.\n\nمتى."
- },
- {
-  "items": [
-   {
-    "id": "l-questions.d0",
-    "text": "إلى أين أنت ذاهب؟",
-    "words": 4
-   },
-   {
-    "id": "l-questions.d1",
-    "text": "إلى السوق. لماذا؟",
-    "words": 3
-   },
-   {
-    "id": "l-questions.d2",
-    "text": "متى ستعود؟",
-    "words": 2
-   },
-   {
-    "id": "pos-mybook",
-    "text": "كتابي.",
-    "words": 1
-   },
-   {
-    "id": "pos-yourbook",
-    "text": "كتابُكَ.",
-    "words": 1
-   },
-   {
-    "id": "pos-hisbook",
-    "text": "كتابه.",
-    "words": 1
-   },
-   {
-    "id": "pos-herbook",
-    "text": "كتابها.",
-    "words": 1
-   },
-   {
-    "id": "pos-this-m",
-    "text": "هذا.",
-    "words": 1
-   },
-   {
-    "id": "pos-this-f",
-    "text": "هذه.",
-    "words": 1
-   },
-   {
-    "id": "pos-mybag",
-    "text": "حقيبتي.",
-    "words": 1
-   },
-   {
-    "id": "l-possession.d0",
-    "text": "هل هذا كتابُكَ؟",
-    "words": 3
-   },
-   {
-    "id": "l-possession.d1",
-    "text": "نعم، هذا كتابي. وهذه حقيبتي.",
-    "words": 5
-   },
-   {
-    "id": "mk-howmuch",
-    "text": "بكم هذا؟",
-    "words": 2
-   },
-   {
-    "id": "mk-expensive",
-    "text": "غالٍ.",
-    "words": 1
-   },
-   {
-    "id": "mk-cheap",
-    "text": "رخيص.",
-    "words": 1
-   },
-   {
-    "id": "mk-kilo",
-    "text": "كيلو.",
-    "words": 1
-   },
-   {
-    "id": "mk-lira",
-    "text": "ليرة.",
-    "words": 1
-   },
-   {
-    "id": "mk-give",
-    "text": "أعطني.",
-    "words": 1
-   },
-   {
-    "id": "mk-enough",
-    "text": "يكفي.",
-    "words": 1
-   },
-   {
-    "id": "l-market.d0",
-    "text": "بكم كيلو الطماطم؟",
-    "words": 3
-   },
-   {
-    "id": "l-market.d1",
-    "text": "بخمسين ليرة.",
-    "words": 2
-   },
-   {
-    "id": "l-market.d2",
-    "text": "غالٍ! أعطني نصف كيلو.",
-    "words": 4
-   },
-   {
-    "id": "rs-order",
-    "text": "أريد أن أطلب.",
-    "words": 3
-   },
-   {
-    "id": "rs-menu",
-    "text": "قائمة الطعام.",
-    "words": 2
-   },
-   {
-    "id": "rs-bill",
-    "text": "الحساب من فضلك.",
-    "words": 3
-   }
-  ],
-  "prompt": "إلى أين أنت ذاهب؟\n\nإلى السوق. لماذا؟\n\nمتى ستعود؟\n\nكتابي.\n\nكتابُكَ.\n\nكتابه.\n\nكتابها.\n\nهذا.\n\nهذه.\n\nحقيبتي.\n\nهل هذا كتابُكَ؟\n\nنعم، هذا كتابي. وهذه حقيبتي.\n\nبكم هذا؟\n\nغالٍ.\n\nرخيص.\n\nكيلو.\n\nليرة.\n\nأعطني.\n\nيكفي.\n\nبكم كيلو الطماطم؟\n\nبخمسين ليرة.\n\nغالٍ! أعطني نصف كيلو.\n\nأريد أن أطلب.\n\nقائمة الطعام.\n\nالحساب من فضلك."
- },
- {
-  "items": [
-   {
-    "id": "rs-tasty",
-    "text": "لذيذ.",
-    "words": 1
-   },
-   {
-    "id": "rs-enjoy",
-    "text": "بالهناء والشفاء.",
-    "words": 2
-   },
-   {
-    "id": "rs-full",
-    "text": "شبعتُ.",
-    "words": 1
-   },
-   {
-    "id": "l-restaurant.d0",
-    "text": "أهلاً! ماذا تحب أن تطلب؟",
-    "words": 5
-   },
-   {
-    "id": "l-restaurant.d1",
-    "text": "أريد فلافل وكوب شاي.",
-    "words": 4
-   },
-   {
-    "id": "l-restaurant.d2",
-    "text": "بالهناء والشفاء!",
-    "words": 2
-   },
-   {
-    "id": "l-restaurant.d3",
-    "text": "لذيذ جداً. الحساب من فضلك.",
-    "words": 5
-   },
-   {
-    "id": "dr-station",
-    "text": "أين المحطة؟",
-    "words": 2
-   },
-   {
-    "id": "dr-right",
-    "text": "يمين.",
-    "words": 1
-   },
-   {
-    "id": "dr-left",
-    "text": "يسار.",
-    "words": 1
-   },
-   {
-    "id": "dr-straight",
-    "text": "إلى الأمام.",
-    "words": 2
-   },
-   {
-    "id": "dr-near",
-    "text": "قريب.",
-    "words": 1
-   },
-   {
-    "id": "dr-far",
-    "text": "بعيد.",
-    "words": 1
-   },
-   {
-    "id": "l-directions.d0",
-    "text": "من فضلك، أين المحطة؟",
-    "words": 4
-   },
-   {
-    "id": "l-directions.d1",
-    "text": "امشِ إلى الأمام، ثم إلى اليمين. إنها قريبة.",
-    "words": 8
-   },
-   {
-    "id": "v-go",
-    "text": "أذهب.",
-    "words": 1
-   },
-   {
-    "id": "v-went",
-    "text": "ذهبتُ.",
-    "words": 1
-   },
-   {
-    "id": "v-willgo",
-    "text": "سأذهب.",
-    "words": 1
-   },
-   {
-    "id": "v-studying",
-    "text": "أدرس.",
-    "words": 1
-   },
-   {
-    "id": "v-eat",
-    "text": "آكل.",
-    "words": 1
-   },
-   {
-    "id": "v-drink",
-    "text": "أشرب.",
-    "words": 1
-   },
-   {
-    "id": "v-dontknow",
-    "text": "لا أعرف.",
-    "words": 2
-   },
-   {
-    "id": "l-verbs.d0",
-    "text": "ماذا تفعل؟",
-    "words": 2
-   },
-   {
-    "id": "l-verbs.d1",
-    "text": "أدرس العربية. أمس ذهبتُ إلى المدرسة.",
-    "words": 6
-   },
-   {
-    "id": "l-verbs.d2",
-    "text": "وغداً؟",
-    "words": 1
-   }
-  ],
-  "prompt": "لذيذ.\n\nبالهناء والشفاء.\n\nشبعتُ.\n\nأهلاً! ماذا تحب أن تطلب؟\n\nأريد فلافل وكوب شاي.\n\nبالهناء والشفاء!\n\nلذيذ جداً. الحساب من فضلك.\n\nأين المحطة؟\n\nيمين.\n\nيسار.\n\nإلى الأمام.\n\nقريب.\n\nبعيد.\n\nمن فضلك، أين المحطة؟\n\nامشِ إلى الأمام، ثم إلى اليمين. إنها قريبة.\n\nأذهب.\n\nذهبتُ.\n\nسأذهب.\n\nأدرس.\n\nآكل.\n\nأشرب.\n\nلا أعرف.\n\nماذا تفعل؟\n\nأدرس العربية. أمس ذهبتُ إلى المدرسة.\n\nوغداً؟"
- },
- {
-  "items": [
-   {
-    "id": "l-verbs.d3",
-    "text": "غداً سأذهب إلى العمل.",
-    "words": 4
-   },
-   {
-    "id": "l-review.d0",
-    "text": "مرحباً! اسمي سارة. ما اسمُكَ؟",
-    "words": 5
-   },
-   {
-    "id": "l-review.d1",
-    "text": "أهلاً! اسمي مارك. أين المطعم؟",
-    "words": 5
-   },
-   {
-    "id": "l-review.d2",
-    "text": "إلى الأمام، ثم إلى اليسار.",
-    "words": 5
-   },
-   {
-    "id": "l-review.d3",
-    "text": "شكراً! أريد قهوة، بكم هي؟",
-    "words": 5
-   },
-   {
-    "id": "tx-free",
-    "text": "هل أنت متاح؟",
-    "words": 3
-   },
-   {
-    "id": "tx-take-me",
-    "text": "خذني إلى...",
-    "words": 2
-   },
-   {
-    "id": "tx-stop",
-    "text": "توقّف هنا.",
-    "words": 2
-   },
-   {
-    "id": "tx-slowly",
-    "text": "على مَهلِكَ.",
-    "words": 2
-   },
-   {
-    "id": "tx-change",
-    "text": "هل معكَ فكّة؟",
-    "words": 3
-   },
-   {
-    "id": "tx-pleasure",
-    "text": "بكل سرور.",
-    "words": 2
-   },
-   {
-    "id": "l-taxi.d0",
-    "text": "مرحباً، هل أنت متاح؟",
-    "words": 4
-   },
-   {
-    "id": "l-taxi.d1",
-    "text": "نعم، تفضّل. إلى أين؟",
-    "words": 4
-   },
-   {
-    "id": "l-taxi.d2",
-    "text": "خذني إلى المدينة القديمة من فضلك.",
-    "words": 6
-   },
-   {
-    "id": "l-taxi.d3",
-    "text": "بكل سرور.",
-    "words": 2
-   },
-   {
-    "id": "l-taxi.d4",
-    "text": "توقّف هنا. كم الأجرة؟",
-    "words": 4
-   },
-   {
-    "id": "l-taxi.d5",
-    "text": "عشرون ألفاً.",
-    "words": 2
-   },
-   {
-    "id": "nb-neighbour",
-    "text": "جار، جارة.",
-    "words": 2
-   },
-   {
-    "id": "nb-welcome",
-    "text": "أهلاً وسهلاً.",
-    "words": 2
-   },
-   {
-    "id": "nb-honoured",
-    "text": "تشرّفنا.",
-    "words": 1
-   },
-   {
-    "id": "nb-need",
-    "text": "إذا احتجت شيئاً...",
-    "words": 3
-   },
-   {
-    "id": "nb-door",
-    "text": "بابنا مفتوح.",
-    "words": 2
-   },
-   {
-    "id": "nb-thanks",
-    "text": "شكراً جزيلاً.",
-    "words": 2
-   },
-   {
-    "id": "l-neighbours.d0",
-    "text": "مساء الخير! أنا جاركم الجديد.",
-    "words": 5
-   },
-   {
-    "id": "l-neighbours.d1",
-    "text": "أهلاً وسهلاً! تشرّفنا. من أين أنت؟",
-    "words": 6
-   }
-  ],
-  "prompt": "غداً سأذهب إلى العمل.\n\nمرحباً! اسمي سارة. ما اسمُكَ؟\n\nأهلاً! اسمي مارك. أين المطعم؟\n\nإلى الأمام، ثم إلى اليسار.\n\nشكراً! أريد قهوة، بكم هي؟\n\nهل أنت متاح؟\n\nخذني إلى...\n\nتوقّف هنا.\n\nعلى مَهلِكَ.\n\nهل معكَ فكّة؟\n\nبكل سرور.\n\nمرحباً، هل أنت متاح؟\n\nنعم، تفضّل. إلى أين؟\n\nخذني إلى المدينة القديمة من فضلك.\n\nبكل سرور.\n\nتوقّف هنا. كم الأجرة؟\n\nعشرون ألفاً.\n\nجار، جارة.\n\nأهلاً وسهلاً.\n\nتشرّفنا.\n\nإذا احتجت شيئاً...\n\nبابنا مفتوح.\n\nشكراً جزيلاً.\n\nمساء الخير! أنا جاركم الجديد.\n\nأهلاً وسهلاً! تشرّفنا. من أين أنت؟"
- },
- {
-  "items": [
-   {
-    "id": "l-neighbours.d2",
-    "text": "من السويد، لكنني أحب هذه المدينة كثيراً.",
-    "words": 7
-   },
-   {
-    "id": "l-neighbours.d3",
-    "text": "إذا احتجت شيئاً، بابنا مفتوح.",
-    "words": 5
-   },
-   {
-    "id": "l-neighbours.d4",
-    "text": "شكراً جزيلاً!",
-    "words": 2
-   },
-   {
-    "id": "ph-pharmacy",
-    "text": "صيدلية.",
-    "words": 1
-   },
-   {
-    "id": "ph-sick",
-    "text": "مريض، مريضة.",
-    "words": 2
-   },
-   {
-    "id": "ph-hurts",
-    "text": "رأسي يؤلمني.",
-    "words": 2
-   },
-   {
-    "id": "ph-fever",
-    "text": "حمّى.",
-    "words": 1
-   },
-   {
-    "id": "ph-pill",
-    "text": "حبّة.",
-    "words": 1
-   },
-   {
-    "id": "ph-get-well",
-    "text": "سلامتُكَ.",
-    "words": 1
-   },
-   {
-    "id": "l-pharmacy.d0",
-    "text": "أهلاً، ممّ تشكو؟",
-    "words": 3
-   },
-   {
-    "id": "l-pharmacy.d1",
-    "text": "رأسي يؤلمني، وعندي حمّى.",
-    "words": 4
-   },
-   {
-    "id": "l-pharmacy.d2",
-    "text": "خذ هذا الدواء، حبّة كل ثماني ساعات.",
-    "words": 7
-   },
-   {
-    "id": "l-pharmacy.d3",
-    "text": "شكراً جزيلاً.",
-    "words": 2
-   },
-   {
-    "id": "l-pharmacy.d4",
-    "text": "سلامتُكَ!",
-    "words": 1
-   },
-   {
-    "id": "tel-hello",
-    "text": "ألو.",
-    "words": 1
-   },
-   {
-    "id": "tel-who",
-    "text": "مَن المتكلّم؟",
-    "words": 2
-   },
-   {
-    "id": "tel-moment",
-    "text": "لحظة من فضلك.",
-    "words": 3
-   },
-   {
-    "id": "tel-cant-hear",
-    "text": "لا أسمعُكَ.",
-    "words": 2
-   },
-   {
-    "id": "tel-call-later",
-    "text": "سأتصل بِكَ لاحقاً.",
-    "words": 3
-   },
-   {
-    "id": "tel-bye",
-    "text": "إلى اللقاء.",
-    "words": 2
-   },
-   {
-    "id": "l-phone.d0",
-    "text": "ألو، مرحباً!",
-    "words": 2
-   },
-   {
-    "id": "l-phone.d1",
-    "text": "أهلاً! مَن المتكلّم؟",
-    "words": 3
-   },
-   {
-    "id": "l-phone.d2",
-    "text": "أنا سارة. أين أنت؟",
-    "words": 4
-   },
-   {
-    "id": "l-phone.d3",
-    "text": "لا أسمعُكِ جيداً... سأتصل بكِ لاحقاً.",
-    "words": 6
-   },
-   {
-    "id": "l-phone.d4",
-    "text": "حسناً، إلى اللقاء!",
-    "words": 3
-   }
-  ],
-  "prompt": "من السويد، لكنني أحب هذه المدينة كثيراً.\n\nإذا احتجت شيئاً، بابنا مفتوح.\n\nشكراً جزيلاً!\n\nصيدلية.\n\nمريض، مريضة.\n\nرأسي يؤلمني.\n\nحمّى.\n\nحبّة.\n\nسلامتُكَ.\n\nأهلاً، ممّ تشكو؟\n\nرأسي يؤلمني، وعندي حمّى.\n\nخذ هذا الدواء، حبّة كل ثماني ساعات.\n\nشكراً جزيلاً.\n\nسلامتُكَ!\n\nألو.\n\nمَن المتكلّم؟\n\nلحظة من فضلك.\n\nلا أسمعُكَ.\n\nسأتصل بِكَ لاحقاً.\n\nإلى اللقاء.\n\nألو، مرحباً!\n\nأهلاً! مَن المتكلّم؟\n\nأنا سارة. أين أنت؟\n\nلا أسمعُكِ جيداً... سأتصل بكِ لاحقاً.\n\nحسناً، إلى اللقاء!"
- },
- {
-  "items": [
-   {
-    "id": "vs-come-in",
-    "text": "تفضّل.",
-    "words": 1
-   },
-   {
-    "id": "vs-welcome",
-    "text": "أهلاً بِكَ.",
-    "words": 2
-   },
-   {
-    "id": "vs-coffee",
-    "text": "هل تشرب قهوة؟",
-    "words": 3
-   },
-   {
-    "id": "vs-no-sugar",
-    "text": "بدون سكّر.",
-    "words": 2
-   },
-   {
-    "id": "vs-must-go",
-    "text": "يجب أن أذهب.",
-    "words": 3
-   },
-   {
-    "id": "vs-early",
-    "text": "ما زال الوقت مبكّراً.",
-    "words": 4
-   },
-   {
-    "id": "l-visit.d0",
-    "text": "تفضّل، أهلاً بِكَ!",
-    "words": 3
-   },
-   {
-    "id": "l-visit.d1",
-    "text": "أهلاً بكم، شكراً على الدعوة.",
-    "words": 5
-   },
-   {
-    "id": "l-visit.d2",
-    "text": "هل تشرب قهوة أم شاياً؟",
-    "words": 5
-   },
-   {
-    "id": "l-visit.d3",
-    "text": "قهوة، لكن بدون سكّر.",
-    "words": 4
-   },
-   {
-    "id": "l-visit.d4",
-    "text": "حسناً، يجب أن أذهب.",
-    "words": 4
-   },
-   {
-    "id": "l-visit.d5",
-    "text": "ما زال الوقت مبكّراً! ابقَ قليلاً.",
-    "words": 6
-   }
-  ],
-  "prompt": "تفضّل.\n\nأهلاً بِكَ.\n\nهل تشرب قهوة؟\n\nبدون سكّر.\n\nيجب أن أذهب.\n\nما زال الوقت مبكّراً.\n\nتفضّل، أهلاً بِكَ!\n\nأهلاً بكم، شكراً على الدعوة.\n\nهل تشرب قهوة أم شاياً؟\n\nقهوة، لكن بدون سكّر.\n\nحسناً، يجب أن أذهب.\n\nما زال الوقت مبكّراً! ابقَ قليلاً."
+  "prompt": "هاء، هَ.\n\nواو، وَ.\n\nياء، يَ.\n\nفَتْحَة، بَ.\n\nضَمَّة، بُ.\n\nكَسْرَة، بِ.\n\nسُكُون، أَبْ.\n\nشَدَّة، حُبّ.\n\nتاء مَرْبُوطَة.\n\nهَمْزَة.\n\nأَلِف مَقْصُورَة."
  }
 ]
