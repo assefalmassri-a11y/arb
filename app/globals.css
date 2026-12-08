@@ -343,3 +343,48 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ---------- Points & streak ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm, none);
+}
+.stat-icon { font-size: 1.4rem; filter: grayscale(1); opacity: 0.6; }
+.stat.hot .stat-icon, .stat:nth-child(2) .stat-icon { filter: none; opacity: 1; }
+.stat-num { font-size: 1.5rem; font-weight: 800; }
+.stat-label { color: var(--muted); font-size: 0.9rem; }
+.stat.goal { flex-direction: column; align-items: stretch; gap: 6px; }
+.stat.goal .bar { margin: 0; flex: none; }
+.xp-earned {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin: 4px 0 16px;
+}
+.streak-chip {
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat.goal { grid-column: 1 / -1; }
+}
+.done-screen .stats { text-align: start; max-width: 640px; margin: 0 auto 20px; }

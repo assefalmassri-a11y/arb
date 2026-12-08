@@ -18,6 +18,13 @@ export function merge(local: Progress, lessons: { lesson_id: string; best_score:
   return out;
 }
 
+/** Per-day points: keep the higher number for each day. */
+export function mergeXp(a: Record<string, number> = {}, b: Record<string, number> = {}) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = Math.max(out[k] ?? 0, Number(v) || 0);
+  return out;
+}
+
 export async function pull(userId: string) {
   const sb = supabase();
   if (!sb) return;
@@ -26,7 +33,11 @@ export async function pull(userId: string) {
     sb.from('review_items').select('item_id,stage,due_at,updated_at').eq('user_id', userId),
   ]);
   if (l.error || r.error) throw l.error ?? r.error;
-  save(merge(loadProgress(), l.data ?? [], r.data ?? []));
+  const merged = merge(loadProgress(), l.data ?? [], r.data ?? []);
+  // Points live in profiles.xp; skip quietly if that column isn't there yet.
+  const x = await sb.from('profiles').select('xp').eq('id', userId).maybeSingle();
+  if (!x.error && x.data?.xp) merged.xp = mergeXp(merged.xp, x.data.xp as Record<string, number>);
+  save(merged);
 }
 
 export async function push(userId: string) {
@@ -54,5 +65,8 @@ export async function push(userId: string) {
   if (reviews.length) {
     const { error } = await sb.from('review_items').upsert(reviews);
     if (error) throw error;
+  }
+  if (p.xp && Object.keys(p.xp).length) {
+    await sb.from('profiles').update({ xp: p.xp, updated_at: new Date().toISOString() }).eq('id', userId);
   }
 }

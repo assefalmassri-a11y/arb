@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import { lessonById, ALL_WORDS, LESSONS } from '@/lib/lessons';
 import { buildSteps, type Step } from '@/lib/exercises';
+import Stats from './Stats';
 import { completeLesson, setPrefs, useProgress } from '@/lib/progress';
 import WordCard from './WordCard';
 import ChoiceQuestion from './ChoiceQuestion';
@@ -25,6 +26,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
   const [firstTry, setFirstTry] = useState({ right: 0, total: 0 });
   const [requeued, setRequeued] = useState<Set<Step>>(new Set());
   const [finished, setFinished] = useState(false);
+  const [earned, setEarned] = useState(0);
 
   // Build steps on the client only so the random order doesn't break hydration.
   useEffect(() => {
@@ -43,7 +45,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
 
   function advance() {
     if (idx + 1 >= queue.length) {
-      completeLesson(lesson.id, score, results);
+      setEarned(completeLesson(lesson.id, score, results));
       setFinished(true);
     } else setIdx(idx + 1);
   }
@@ -65,7 +67,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
     setFirstTry(ft);
     setResults(res);
     if (idx + 1 >= q.length) {
-      completeLesson(lesson.id, ft.total ? Math.round((ft.right / ft.total) * 100) : 100, res);
+      setEarned(completeLesson(lesson.id, ft.total ? Math.round((ft.right / ft.total) * 100) : 100, res));
       setFinished(true);
     } else setIdx(idx + 1);
   }
@@ -80,6 +82,8 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
         <p className="score">
           {d.score}: <strong>{score}%</strong>
         </p>
+        {earned > 0 && <p className="xp-earned">+{earned} {d.xp}</p>}
+        <Stats locale={locale} />
         <div className="hero-actions">
           {nextLesson && (
             <Link className="btn primary" href={`/${locale}/lesson/${nextLesson.id}/`}>

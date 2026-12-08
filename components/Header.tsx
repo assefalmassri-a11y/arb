@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LOCALES, LOCALE_NAMES, t, type Locale } from '@/lib/i18n';
-import { useProgress, dueWordIds } from '@/lib/progress';
+import { useProgress, dueWordIds, stats } from '@/lib/progress';
 import { BASE } from '@/lib/base';
 import ThemeToggle from './ThemeToggle';
 
@@ -12,6 +12,7 @@ export default function Header({ locale }: { locale: Locale }) {
   const path = usePathname() || `/${locale}/`;
   const progress = useProgress();
   const due = progress ? dueWordIds(progress).length : 0;
+  const streak = progress ? stats(progress).streak : 0;
   const rest = path.replace(/^\/(en|sv|ar|de|fr|ru|uk)(?=\/|$)/, '') || '/';
   const nav = [
     { href: `/${locale}/learn/`, label: d.learn },
@@ -34,6 +35,11 @@ export default function Header({ locale }: { locale: Locale }) {
           ))}
         </nav>
         <div className="header-tools">
+          {streak > 0 && (
+            <Link href={`/${locale}/learn/`} className="streak-chip" title={`${streak} ${d.streakDays}`}>
+              🔥 {streak}
+            </Link>
+          )}
           <ThemeToggle label={d.theme} />
           <label className="lang-select">
           <span className="sr-only">{d.language}</span>
