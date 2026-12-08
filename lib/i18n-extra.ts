@@ -105,6 +105,17 @@ export const de: Dict = {
   speakCompare: 'Spiel beide ab und vergleiche. Versuch es, bis es gleich klingt.',
   speakSelf: 'Hör dich an und vergleiche mit der lateinischen Umschrift.',
   skip: 'Überspringen',
+  stories: 'Geschichten',
+  storiesIntro: 'Kurze, leichte Geschichten auf Hocharabisch mit Audio. Tippe auf ein Wort, um seine Bedeutung zu sehen.',
+  playStory: 'Geschichte abspielen',
+  stopStory: 'Stopp',
+  tapWord: 'Tippe auf ein Wort, um seine Bedeutung zu sehen.',
+  finishStory: 'Ich habe die Geschichte gelesen',
+  storyRead: 'Gelesen',
+  allStories: 'Alle Geschichten',
+  sentences: 'Sätze',
+  earned: 'Punkte',
+  closeWord: 'Schließen',
 };
 
 export const fr: Dict = {
@@ -210,6 +221,17 @@ export const fr: Dict = {
   speakCompare: 'Écoute les deux et compare. Recommence jusqu’à ce que ça sonne pareil.',
   speakSelf: 'Réécoute-toi et compare avec la transcription latine.',
   skip: 'Passer',
+  stories: 'Histoires',
+  storiesIntro: 'De courtes histoires faciles en arabe standard, avec audio. Touchez un mot pour voir ce qu’il veut dire.',
+  playStory: 'Écouter l’histoire',
+  stopStory: 'Arrêter',
+  tapWord: 'Touchez un mot pour voir ce qu’il veut dire.',
+  finishStory: 'J’ai lu l’histoire',
+  storyRead: 'Lue',
+  allStories: 'Toutes les histoires',
+  sentences: 'phrases',
+  earned: 'points',
+  closeWord: 'Fermer',
 };
 
 export const ru: Dict = {
@@ -315,6 +337,17 @@ export const ru: Dict = {
   speakCompare: 'Прослушай оба и сравни. Пробуй, пока не будет звучать похоже.',
   speakSelf: 'Прослушай себя и сравни с латинской записью.',
   skip: 'Пропустить',
+  stories: 'Рассказы',
+  storiesIntro: 'Короткие лёгкие рассказы на литературном арабском с аудио. Нажмите на слово, чтобы увидеть его значение.',
+  playStory: 'Слушать рассказ',
+  stopStory: 'Стоп',
+  tapWord: 'Нажмите на слово, чтобы увидеть его значение.',
+  finishStory: 'Я прочитал(а) рассказ',
+  storyRead: 'Прочитано',
+  allStories: 'Все рассказы',
+  sentences: 'предложений',
+  earned: 'очков',
+  closeWord: 'Закрыть',
 };
 
 export const uk: Dict = {
@@ -420,4 +453,15 @@ export const uk: Dict = {
   speakCompare: 'Прослухай обидва й порівняй. Пробуй, доки не звучатиме схоже.',
   speakSelf: 'Прослухай себе й порівняй із латинським записом.',
   skip: 'Пропустити',
+  stories: 'Оповідання',
+  storiesIntro: 'Короткі легкі оповідання літературною арабською з аудіо. Натисніть на слово, щоб побачити його значення.',
+  playStory: 'Слухати оповідання',
+  stopStory: 'Стоп',
+  tapWord: 'Натисніть на слово, щоб побачити його значення.',
+  finishStory: 'Я прочитав(ла) оповідання',
+  storyRead: 'Прочитано',
+  allStories: 'Усі оповідання',
+  sentences: 'речень',
+  earned: 'балів',
+  closeWord: 'Закрити',
 };
