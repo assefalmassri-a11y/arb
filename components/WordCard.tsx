@@ -1,7 +1,7 @@
 'use client';
 import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import type { Word } from '@/lib/lessons';
-import { forms } from '@/lib/alphabet';
+import LetterPositions from './LetterPositions';
 
 export default function WordCard({
   word,
@@ -18,7 +18,6 @@ export default function WordCard({
   const gl = glossLocale(locale);
   if (word.letter) {
     const l = word.letter;
-    const f = forms(l);
     return (
       <div className="word-card">
         <p className="eyebrow">{d.learnWord}</p>
@@ -27,14 +26,8 @@ export default function WordCard({
           {l.nameLatin} · <strong>{l.sound}</strong>
         </div>
         <p>{tx(l.hint, locale)}</p>
-        <div className="forms-row ar" lang="ar" dir="rtl">
-          {(['initial', 'medial', 'final'] as const).map((k) => (
-            <span key={k} title={d[k]}>{f[k]}</span>
-          ))}
-        </div>
-        <p className="small">
-          {d.example}: <span className="ar" lang="ar">{l.example.ar}</span> · <em>{l.example.latin}</em> · {tx(l.example, gl)}
-        </p>
+        <LetterPositions letter={l} locale={locale} />
+        {!l.joins && <p className="small note">{d.nonJoining}</p>}
         <p className="muted small">{d.audioSoon}</p>
       </div>
     );
