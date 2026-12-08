@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { t, type Locale } from '@/lib/i18n';
+import { t, tx, type Locale } from '@/lib/i18n';
 import { LESSONS } from '@/lib/lessons';
 import { useProgress, resetProgress } from '@/lib/progress';
 import Account from './Account';
@@ -22,9 +22,9 @@ export default function LessonPath({ locale }: { locale: Locale }) {
             <>
               <span className="path-num">{rec ? '✓' : l.number}</span>
               <span className="path-text">
-                <strong>{l.title[locale]}</strong>
+                <strong>{tx(l.title, locale)}</strong>
                 <span className="muted small">
-                  {l.objective[locale]} · {l.minutes} {d.minutes}
+                  {tx(l.objective, locale)} · {l.minutes} {d.minutes}
                 </span>
               </span>
               <span className="path-state small">

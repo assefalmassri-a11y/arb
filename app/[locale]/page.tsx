@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { t, type Locale } from '@/lib/i18n';
+import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import { LESSONS } from '@/lib/lessons';
 import ContinueButton from '@/components/ContinueButton';
 
@@ -29,7 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
         <div className="hero-card" aria-hidden>
           <div className="ar big" lang="ar" dir="rtl">مرحبا! كيفك؟</div>
           <div className="latin">marḥaba! kīfak?</div>
-          <div className="gloss">{locale === 'sv' ? 'Hej! Hur mår du?' : 'Hello! How are you?'}</div>
+          <div className="gloss">{tx({ en: 'Hi! How are you?', sv: 'Hej! Hur mår du?' }, glossLocale(locale))}</div>
         </div>
       </section>
       <section className="features">
@@ -45,7 +45,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
         <ol className="mini-path">
           {LESSONS.map((l) => (
             <li key={l.id}>
-              <span className="num">{l.number}</span> {l.title[locale]}
+              <span className="num">{l.number}</span> {tx(l.title, locale)}
             </li>
           ))}
         </ol>

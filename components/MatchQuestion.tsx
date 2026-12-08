@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { t, glossLocale, type Locale } from '@/lib/i18n';
+import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import type { Word } from '@/lib/lessons';
 import { rng, shuffle } from '@/lib/exercises';
 
@@ -24,7 +24,7 @@ export default function MatchQuestion({
   const [miss, setMiss] = useState<string | null>(null);
   const [mistakes, setMistakes] = useState(0);
   const done = matched.length === words.length;
-  const label = (w: Word) => (w.letter ? w.latin : w[gl]);
+  const label = (w: Word) => (w.letter ? w.latin : tx(w, gl));
 
   function pickRight(id: string) {
     if (!sel) return;
