@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { t, tx, type Locale } from '@/lib/i18n';
 import { LESSONS } from '@/lib/lessons';
+import { LIFE_LESSONS } from '@/lib/lessons-life';
 import { useProgress, resetProgress } from '@/lib/progress';
 import Account from './Account';
 import Stats from './Stats';
@@ -36,6 +37,7 @@ export default function LessonPath({ locale }: { locale: Locale }) {
           );
           return (
             <li key={l.id} className={`path-item ${state}`}>
+              {l.id === LIFE_LESSONS[0].id && <h2 className="path-section">{d.lifeSection}</h2>}
               {open ? (
                 <Link href={`/${locale}/lesson/${l.id}/`}>{body}</Link>
               ) : (
