@@ -1,0 +1,53 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { LOCALES, LOCALE_NAMES, t, type Locale } from '@/lib/i18n';
+import { useProgress, dueWordIds } from '@/lib/progress';
+import { BASE } from '@/lib/base';
+
+export default function Header({ locale }: { locale: Locale }) {
+  const d = t(locale);
+  const path = usePathname() || `/${locale}/`;
+  const progress = useProgress();
+  const due = progress ? dueWordIds(progress).length : 0;
+  const rest = path.replace(/^\/(en|sv|ar)/, '') || '/';
+  const nav = [
+    { href: `/${locale}/learn/`, label: d.learn },
+    { href: `/${locale}/letters/`, label: d.letters },
+    { href: `/${locale}/review/`, label: d.review, badge: due },
+  ];
+  return (
+    <header className="header">
+      <div className="container header-inner">
+        <Link href={`/${locale}/`} className="logo">
+          <span className="logo-mark" aria-hidden>ع</span>
+          <span>{d.appName}</span>
+        </Link>
+        <nav className="nav" aria-label="Main">
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} className={path.startsWith(n.href) ? 'active' : ''}>
+              {n.label}
+              {n.badge ? <span className="badge">{n.badge}</span> : null}
+            </Link>
+          ))}
+        </nav>
+        <label className="lang-select">
+          <span className="sr-only">{d.language}</span>
+          <select
+            value={locale}
+            onChange={(e) => {
+              window.location.href = `${BASE}/${e.target.value}${rest}`;
+            }}
+          >
+            {LOCALES.map((l) => (
+              <option key={l} value={l}>
+                {LOCALE_NAMES[l]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </header>
+  );
+}

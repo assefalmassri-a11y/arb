@@ -1,0 +1,104 @@
+import type { Lesson, Word } from './lessons';
+import type { GlossLocale } from './i18n';
+
+export type Choice = { id: string; label: string; arabic: boolean };
+
+export type Step =
+  | { type: 'learn'; word: Word }
+  | { type: 'dialogue' }
+  | { type: 'choice'; prompt: 'whatMeans' | 'howSay' | 'whichLetter'; word: Word; show: string; showArabic: boolean; choices: Choice[]; answer: string }
+  | { type: 'match'; words: Word[] };
+
+/** Small seeded PRNG so a lesson's order is stable during one attempt. */
+export function rng(seed: number) {
+  let s = seed >>> 0 || 1;
+  return () => {
+    s ^= s << 13;
+    s ^= s >>> 17;
+    s ^= s << 5;
+    return ((s >>> 0) % 100000) / 100000;
+  };
+}
+
+export function shuffle<T>(arr: T[], rand: () => number): T[] {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickDistractors(word: Word, pool: Word[], n: number, rand: () => number) {
+  return shuffle(
+    pool.filter((x) => x.id !== word.id),
+    rand,
+  ).slice(0, n);
+}
+
+export function meaningQuestion(word: Word, pool: Word[], gl: GlossLocale, rand: () => number): Step {
+  const opts = shuffle([word, ...pickDistractors(word, pool, 3, rand)], rand);
+  return {
+    type: 'choice',
+    prompt: 'whatMeans',
+    word,
+    show: word.ar,
+    showArabic: true,
+    choices: opts.map((o) => ({ id: o.id, label: o[gl], arabic: false })),
+    answer: word.id,
+  };
+}
+
+function sayQuestion(word: Word, pool: Word[], gl: GlossLocale, rand: () => number): Step {
+  const opts = shuffle([word, ...pickDistractors(word, pool, 3, rand)], rand);
+  return {
+    type: 'choice',
+    prompt: 'howSay',
+    word,
+    show: word[gl],
+    showArabic: false,
+    choices: opts.map((o) => ({ id: o.id, label: o.ar, arabic: true })),
+    answer: word.id,
+  };
+}
+
+export function letterQuestion(word: Word, pool: Word[], rand: () => number): Step {
+  const opts = shuffle([word, ...pickDistractors(word, pool, 3, rand)], rand);
+  return {
+    type: 'choice',
+    prompt: 'whichLetter',
+    word,
+    show: word.latin,
+    showArabic: false,
+    choices: opts.map((o) => ({ id: o.id, label: o.ar, arabic: true })),
+    answer: word.id,
+  };
+}
+
+/** Builds the full step list for one attempt at a lesson. */
+export function buildSteps(lesson: Lesson, gl: GlossLocale, seed: number): Step[] {
+  const rand = rng(seed);
+  const steps: Step[] = lesson.words.map((word) => ({ type: 'learn', word }));
+  if (lesson.dialogue) steps.push({ type: 'dialogue' });
+
+  const pool = lesson.words;
+  const practice: Step[] = [];
+  if (lesson.kind === 'letters') {
+    for (const word of pool) practice.push(letterQuestion(word, pool, rand));
+    // Example-word meaning check using the letter's example word.
+    const examples: Word[] = pool.map((x) => ({
+      id: `${x.id}-ex`,
+      ar: x.letter!.example.ar,
+      latin: x.letter!.example.latin,
+      en: x.letter!.example.en,
+      sv: x.letter!.example.sv,
+    }));
+    practice.push({ type: 'match', words: shuffle(pool, rand).slice(0, 4) });
+    for (const ex of shuffle(examples, rand).slice(0, 2)) practice.push(meaningQuestion(ex, examples, gl, rand));
+  } else {
+    for (const word of pool) practice.push(meaningQuestion(word, pool, gl, rand));
+    for (const word of shuffle(pool, rand).slice(0, 3)) practice.push(sayQuestion(word, pool, gl, rand));
+    practice.push({ type: 'match', words: shuffle(pool, rand).slice(0, 4) });
+  }
+  return [...steps, ...shuffle(practice, rand)];
+}

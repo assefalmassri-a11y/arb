@@ -1,0 +1,86 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { Session } from '@supabase/supabase-js';
+import { t, type Locale } from '@/lib/i18n';
+import { supabase } from '@/lib/supabase';
+import { pull, push } from '@/lib/sync';
+
+/** Sign-in by email link and two-way progress sync. Renders nothing without Supabase settings. */
+export default function Account({ locale }: { locale: Locale }) {
+  const d = t(locale);
+  const sb = supabase();
+  const [session, setSession] = useState<Session | null>(null);
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sent' | 'ok' | 'error'>('idle');
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (!sb) return;
+    sb.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = sb.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, [sb]);
+
+  // On sign-in: pull server progress, merge, push the merged result.
+  useEffect(() => {
+    const uid = session?.user.id;
+    if (!uid) return;
+    pull(uid)
+      .then(() => push(uid))
+      .then(() => setStatus('ok'))
+      .catch(() => setStatus('error'));
+    const onChange = () => {
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(() => push(uid).then(() => setStatus('ok')).catch(() => setStatus('error')), 1500);
+    };
+    window.addEventListener('awm-progress', onChange);
+    return () => window.removeEventListener('awm-progress', onChange);
+  }, [session?.user.id]);
+
+  if (!sb) return null;
+
+  if (session) {
+    return (
+      <section className="card account">
+        <h2>{d.account}</h2>
+        <p>
+          {d.signedInAs} <strong>{session.user.email}</strong>
+        </p>
+        {status === 'ok' && <p className="small">{d.syncOk}</p>}
+        {status === 'error' && <p className="small">{d.syncError}</p>}
+        <button className="btn secondary" onClick={() => sb.auth.signOut()}>
+          {d.signOut}
+        </button>
+      </section>
+    );
+  }
+  return (
+    <section className="card account">
+      <h2>{d.signIn}</h2>
+      {status === 'sent' ? (
+        <p>{d.linkSent}</p>
+      ) : (
+        <form
+          className="signin"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const { error } = await sb.auth.signInWithOtp({
+              email,
+              options: { emailRedirectTo: `${window.location.origin}/${locale}/learn/` },
+            });
+            setStatus(error ? 'error' : 'sent');
+          }}
+        >
+          <label>
+            <span className="sr-only">{d.emailLabel}</span>
+            <input type="email" required placeholder={d.emailLabel} value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" />
+          </label>
+          <button className="btn primary" type="submit">
+            {d.sendLink}
+          </button>
+          {status === 'error' && <p className="small">{d.syncError}</p>}
+        </form>
+      )}
+    </section>
+  );
+}
