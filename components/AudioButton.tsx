@@ -1,11 +1,15 @@
 'use client';
 import { useState } from 'react';
-import { hasAudio, playAudio } from '@/lib/audio';
+import { playAudio, useCanPlay } from '@/lib/audio';
 
-/** A small 🔊 button; renders nothing until a recording exists for this id. */
-export default function AudioButton({ id, label, big = false }: { id: string; label: string; big?: boolean }) {
+/**
+ * A 🔊 button: plays the recording for this id, or the device's Arabic voice
+ * reading `text`. Renders nothing when neither is available.
+ */
+export default function AudioButton({ id, text, label, big = false }: { id: string; text: string; label: string; big?: boolean }) {
   const [playing, setPlaying] = useState(false);
-  if (!hasAudio(id)) return null;
+  const ok = useCanPlay(id);
+  if (!ok) return null;
   return (
     <button
       type="button"
@@ -15,9 +19,9 @@ export default function AudioButton({ id, label, big = false }: { id: string; la
       onClick={async () => {
         setPlaying(true);
         try {
-          await playAudio(id);
+          await playAudio(id, text);
         } finally {
-          setTimeout(() => setPlaying(false), 400);
+          setTimeout(() => setPlaying(false), 300);
         }
       }}
     >

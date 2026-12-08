@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import type { Word } from '@/lib/lessons';
-import { hasAudio } from '@/lib/audio';
+import { canPlay, spokenText } from '@/lib/audio';
 import AudioButton from './AudioButton';
 
 /**
@@ -56,7 +56,7 @@ export default function SpeakPractice({ word, locale, showLatin, onDone }: { wor
       <p className="eyebrow">{d.speakPrompt}</p>
       <div className="word-line">
         <div className="ar big" lang="ar" dir="rtl">{word.ar}</div>
-        <AudioButton id={word.id} label={d.nativeVoice} big />
+        <AudioButton id={word.id} text={spokenText(word)} label={d.nativeVoice} big />
       </div>
       {showLatin && <div className="latin">{word.latin}</div>}
       <div className="gloss">{tx(word, glossLocale(locale))}</div>
@@ -75,7 +75,7 @@ export default function SpeakPractice({ word, locale, showLatin, onDone }: { wor
           )}
         </div>
       )}
-      {state === 'done' && <p className="muted small">{hasAudio(word.id) ? d.speakCompare : d.speakSelf}</p>}
+      {state === 'done' && <p className="muted small">{canPlay(word.id) ? d.speakCompare : d.speakSelf}</p>}
 
       <div className="actions">
         <button className={`btn ${state === 'done' ? 'primary' : 'secondary'}`} onClick={onDone}>

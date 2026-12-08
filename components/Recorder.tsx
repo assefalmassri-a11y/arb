@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { t, type Locale } from '@/lib/i18n';
-import { hasAudio } from '@/lib/audio';
+import { hasRecording } from '@/lib/audio';
 import { recordingGroups, type RecordItem } from '@/lib/recording-items';
 import { clipIds, deleteClip, getClip, putClip } from '@/lib/recordings-store';
 import { makeZip } from '@/lib/zip';
@@ -123,7 +123,7 @@ export default function Recorder({ locale }: { locale: Locale }) {
                     </span>
                   </span>
                   <span className="rec-actions">
-                    {hasAudio(it.id) && <span className="small muted">{d.onSite}</span>}
+                    {hasRecording(it.id) && <span className="small muted">{d.onSite}</span>}
                     <button
                       className={`btn ${recording ? 'danger' : 'secondary'}`}
                       disabled={!!active && !recording}
