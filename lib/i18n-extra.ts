@@ -88,6 +88,16 @@ export const de: Dict = {
   goalDone: 'Tagesziel erreicht. Super!',
   goalHint: 'Mach eine Lektion oder Wiederholung, um deine Serie zu halten.',
   lifeSection: 'Gespräche aus dem Alltag',
+  play: 'Anhören',
+  recordTitle: 'Audio aufnehmen',
+  recordIntro: 'Für die syrische Sprecherin oder den Sprecher, die den Kurs aufnehmen. Sprich jedes Wort und jeden Satz natürlich im Damaszener Dialekt, in einem ruhigen Raum. Die Aufnahmen bleiben in diesem Browser, bis du sie als eine ZIP-Datei herunterlädst.',
+  record: 'Aufnehmen',
+  stop: 'Stopp',
+  recorded: 'Aufgenommen',
+  downloadAll: 'Alles herunterladen (ZIP)',
+  micBlocked: 'Das Mikrofon ist blockiert. Erlaube es im Browser und versuche es erneut.',
+  deleteClip: 'Aufnahme löschen',
+  onSite: 'Auf der Seite',
 };
 
 export const fr: Dict = {
@@ -176,6 +186,16 @@ export const fr: Dict = {
   goalDone: 'Objectif du jour atteint. Bravo !',
   goalHint: 'Fais une leçon ou une révision pour garder ta série.',
   lifeSection: 'Conversations de la vie courante',
+  play: 'Écouter',
+  recordTitle: 'Enregistrer l’audio',
+  recordIntro: 'Pour la personne syrienne qui enregistre le cours. Dis chaque mot ou réplique naturellement, en dialecte de Damas, dans une pièce calme. Les enregistrements restent dans ce navigateur jusqu’à ce que tu les télécharges en un seul fichier zip.',
+  record: 'Enregistrer',
+  stop: 'Arrêter',
+  recorded: 'Enregistré',
+  downloadAll: 'Tout télécharger (zip)',
+  micBlocked: 'Le micro est bloqué. Autorise-le dans le navigateur et réessaie.',
+  deleteClip: 'Supprimer l’enregistrement',
+  onSite: 'Sur le site',
 };
 
 export const ru: Dict = {
@@ -264,6 +284,16 @@ export const ru: Dict = {
   goalDone: 'Цель на сегодня выполнена. Отлично!',
   goalHint: 'Пройди урок или повторение, чтобы не прервать серию.',
   lifeSection: 'Разговоры из жизни',
+  play: 'Слушать',
+  recordTitle: 'Запись звука',
+  recordIntro: 'Для носителя сирийского диалекта, который записывает курс. Произносите каждое слово или реплику естественно, на дамасском диалекте, в тихой комнате. Записи хранятся в этом браузере, пока вы не скачаете их одним zip-файлом.',
+  record: 'Записать',
+  stop: 'Стоп',
+  recorded: 'Записано',
+  downloadAll: 'Скачать всё (zip)',
+  micBlocked: 'Микрофон заблокирован. Разрешите его в браузере и попробуйте снова.',
+  deleteClip: 'Удалить запись',
+  onSite: 'Уже на сайте',
 };
 
 export const uk: Dict = {
@@ -352,4 +382,14 @@ export const uk: Dict = {
   goalDone: 'Мету на сьогодні виконано. Чудово!',
   goalHint: 'Пройди урок або повторення, щоб не перервати серію.',
   lifeSection: 'Розмови з життя',
+  play: 'Слухати',
+  recordTitle: 'Запис звуку',
+  recordIntro: 'Для носія сирійського діалекту, який записує курс. Вимовляйте кожне слово чи репліку природно, дамаським діалектом, у тихій кімнаті. Записи зберігаються в цьому браузері, доки ви не завантажите їх одним zip-файлом.',
+  record: 'Записати',
+  stop: 'Стоп',
+  recorded: 'Записано',
+  downloadAll: 'Завантажити все (zip)',
+  micBlocked: 'Мікрофон заблоковано. Дозвольте його в браузері й спробуйте знову.',
+  deleteClip: 'Видалити запис',
+  onSite: 'Уже на сайті',
 };

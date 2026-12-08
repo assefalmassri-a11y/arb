@@ -34,7 +34,7 @@ export default function LetterPositions({ letter, locale }: { letter: Letter; lo
               <td className="word">
                 <MarkedWord marked={marked} />
                 <span className="small">
-                  <em className="latin-inline">{latin}</em> · {tx({ en, sv }, gl)}
+                  <bdi className="latin-inline">{latin}</bdi> · <bdi>{tx({ en, sv }, gl)}</bdi>
                 </span>
               </td>
             </tr>

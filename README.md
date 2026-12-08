@@ -34,14 +34,20 @@ Without these settings the app runs in device-only mode and the sign-in box is h
 
 | Path | What |
 |---|---|
-| `lib/lessons.ts` | Lesson content (words, dialogues) |
+| `lib/lessons.ts` | Lesson order; lessons 1–10 content |
+| `lib/lessons-level1.ts` | Lessons 11–30 content |
+| `lib/lessons-life.ts` | Real-life dialogue lessons (taxi, neighbours…) |
+| `lib/lesson-helpers.ts` | Shared builders for lesson content |
 | `lib/alphabet.ts` | 28 letters, shapes, Latin spelling guide |
+| `lib/letter-examples.ts` | Example word for each letter position |
 | `lib/exercises.ts` | Builds the exercise steps for a lesson |
-| `lib/progress.ts` | Local progress and spaced-review schedule |
+| `lib/progress.ts` | Local progress, spaced-review schedule, points and streak |
+| `lib/audio.ts`, `public/audio/` | Recorded audio (see `docs/AUDIO.md`) |
 | `lib/sync.ts` | Supabase sync |
 | `lib/i18n.ts`, `lib/i18n-extra.ts` | Interface text (en, sv, ar, de, fr, ru, uk) |
 | `lib/translations/` | Lesson translations for de, fr, ru, uk, keyed by the English text |
 | `docs/plan/` | Original project plan |
 | `docs/PLAN-CHANGES.md` | What changed from the plan and why |
+| `docs/AUDIO.md` | How to record and publish the audio |
 
-Content is a draft. It needs review by a native Syrian teacher before publishing, and audio recordings are not included yet.
+Content is a draft. It needs review by a native Syrian teacher before publishing, and audio is recorded through the recording page (`docs/AUDIO.md`).
