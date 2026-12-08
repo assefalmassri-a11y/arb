@@ -139,6 +139,15 @@ const en = {
   micBlocked: 'The microphone is blocked. Allow it in the browser and try again.',
   deleteClip: 'Delete recording',
   onSite: 'On the site',
+  listenPick: 'What did you hear?',
+  speakPrompt: 'Say it out loud',
+  recordYourself: 'Record yourself',
+  recordAgain: 'Record again',
+  yourVoice: 'Your voice',
+  nativeVoice: 'Syrian speaker',
+  speakCompare: 'Play both and compare. Try again until they sound alike.',
+  speakSelf: 'Play it back and compare with the Latin spelling.',
+  skip: 'Skip',
 };
 
 export type Dict = typeof en;
@@ -239,6 +248,15 @@ const sv: Dict = {
   micBlocked: 'Mikrofonen är blockerad. Tillåt den i webbläsaren och försök igen.',
   deleteClip: 'Ta bort inspelning',
   onSite: 'Finns på sajten',
+  listenPick: 'Vad hörde du?',
+  speakPrompt: 'Säg det högt',
+  recordYourself: 'Spela in dig själv',
+  recordAgain: 'Spela in igen',
+  yourVoice: 'Din röst',
+  nativeVoice: 'Syrisk talare',
+  speakCompare: 'Spela båda och jämför. Försök igen tills de låter lika.',
+  speakSelf: 'Lyssna och jämför med den latinska stavningen.',
+  skip: 'Hoppa över',
 };
 
 const ar: Dict = {
@@ -336,6 +354,15 @@ const ar: Dict = {
   micBlocked: 'المايك مسكّر. اسمح فيه من المتصفح وجرّب مرة تانية.',
   deleteClip: 'امسح التسجيل',
   onSite: 'موجود عالموقع',
+  listenPick: 'شو سمعت؟',
+  speakPrompt: 'قولها بصوت عالي',
+  recordYourself: 'سجّل صوتك',
+  recordAgain: 'سجّل مرة تانية',
+  yourVoice: 'صوتك',
+  nativeVoice: 'الصوت السوري',
+  speakCompare: 'اسمع التنين وقارن. جرّب لحتى يصيروا متل بعض.',
+  speakSelf: 'اسمع حالك وقارن مع اللفظ اللاتيني.',
+  skip: 'تخطّى',
 };
 
 const DICTS: Record<Locale, Dict> = { en, sv, ar, de, fr, ru, uk };

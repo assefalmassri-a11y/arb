@@ -98,6 +98,15 @@ export const de: Dict = {
   micBlocked: 'Das Mikrofon ist blockiert. Erlaube es im Browser und versuche es erneut.',
   deleteClip: 'Aufnahme löschen',
   onSite: 'Auf der Seite',
+  listenPick: 'Was hast du gehört?',
+  speakPrompt: 'Sag es laut',
+  recordYourself: 'Nimm dich auf',
+  recordAgain: 'Nochmal aufnehmen',
+  yourVoice: 'Deine Stimme',
+  nativeVoice: 'Syrischer Sprecher',
+  speakCompare: 'Spiel beide ab und vergleiche. Versuch es, bis es gleich klingt.',
+  speakSelf: 'Hör dich an und vergleiche mit der lateinischen Umschrift.',
+  skip: 'Überspringen',
 };
 
 export const fr: Dict = {
@@ -196,6 +205,15 @@ export const fr: Dict = {
   micBlocked: 'Le micro est bloqué. Autorise-le dans le navigateur et réessaie.',
   deleteClip: 'Supprimer l’enregistrement',
   onSite: 'Sur le site',
+  listenPick: 'Qu’as-tu entendu ?',
+  speakPrompt: 'Dis-le à voix haute',
+  recordYourself: 'Enregistre-toi',
+  recordAgain: 'Réenregistrer',
+  yourVoice: 'Ta voix',
+  nativeVoice: 'Locuteur syrien',
+  speakCompare: 'Écoute les deux et compare. Recommence jusqu’à ce que ça sonne pareil.',
+  speakSelf: 'Réécoute-toi et compare avec la transcription latine.',
+  skip: 'Passer',
 };
 
 export const ru: Dict = {
@@ -294,6 +312,15 @@ export const ru: Dict = {
   micBlocked: 'Микрофон заблокирован. Разрешите его в браузере и попробуйте снова.',
   deleteClip: 'Удалить запись',
   onSite: 'Уже на сайте',
+  listenPick: 'Что ты услышал?',
+  speakPrompt: 'Скажи вслух',
+  recordYourself: 'Запиши себя',
+  recordAgain: 'Записать снова',
+  yourVoice: 'Твой голос',
+  nativeVoice: 'Сирийский диктор',
+  speakCompare: 'Прослушай оба и сравни. Пробуй, пока не будет звучать похоже.',
+  speakSelf: 'Прослушай себя и сравни с латинской записью.',
+  skip: 'Пропустить',
 };
 
 export const uk: Dict = {
@@ -392,4 +419,13 @@ export const uk: Dict = {
   micBlocked: 'Мікрофон заблоковано. Дозвольте його в браузері й спробуйте знову.',
   deleteClip: 'Видалити запис',
   onSite: 'Уже на сайті',
+  listenPick: 'Що ти почув?',
+  speakPrompt: 'Скажи вголос',
+  recordYourself: 'Запиши себе',
+  recordAgain: 'Записати знову',
+  yourVoice: 'Твій голос',
+  nativeVoice: 'Сирійський диктор',
+  speakCompare: 'Прослухай обидва й порівняй. Пробуй, доки не звучатиме схоже.',
+  speakSelf: 'Прослухай себе й порівняй із латинським записом.',
+  skip: 'Пропустити',
 };

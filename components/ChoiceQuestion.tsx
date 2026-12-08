@@ -1,7 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { t, type Locale } from '@/lib/i18n';
 import type { Step } from '@/lib/exercises';
+import { playAudio } from '@/lib/audio';
+import AudioButton from './AudioButton';
 
 type ChoiceStep = Extract<Step, { type: 'choice' }>;
 
@@ -21,12 +23,27 @@ export default function ChoiceQuestion({
   const answered = picked !== null;
   const correct = picked === step.answer;
   const answerLabel = step.choices.find((c) => c.id === step.answer)?.label;
+  const listening = step.prompt === 'listenPick';
+  useEffect(() => {
+    if (listening) playAudio(step.word.id).catch(() => {});
+  }, [listening, step.word.id]);
   return (
     <div className="question">
       <p className="eyebrow">{d[step.prompt]}</p>
-      <div className={step.showArabic ? 'ar big' : 'prompt'} lang={step.showArabic ? 'ar' : undefined} dir={step.showArabic ? 'rtl' : undefined}>
-        {step.show}
-      </div>
+      {listening ? (
+        <div className="listen-prompt">
+          <AudioButton id={step.word.id} label={d.play} big />
+          {answered && (
+            <div className="ar big" lang="ar" dir="rtl">
+              {step.word.ar}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className={step.showArabic ? 'ar big' : 'prompt'} lang={step.showArabic ? 'ar' : undefined} dir={step.showArabic ? 'rtl' : undefined}>
+          {step.show}
+        </div>
+      )}
       {step.showArabic && showLatin && step.prompt === 'whatMeans' && <div className="latin">{step.word.latin}</div>}
       <div className="choices" role="radiogroup">
         {step.choices.map((c, i) => {
@@ -43,7 +60,7 @@ export default function ChoiceQuestion({
               onClick={() => setPicked(c.id)}
             >
               <span className="key" aria-hidden>{i + 1}</span>
-              <bdi>{c.label}</bdi>
+              <bdi dir="auto">{c.label}</bdi>
               {state === 'right' && <span className="mark" aria-label={d.correct}> ✓</span>}
               {state === 'wrong' && <span className="mark"> ✗</span>}
             </button>

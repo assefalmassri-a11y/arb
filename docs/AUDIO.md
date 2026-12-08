@@ -28,3 +28,12 @@ File names are ids: a word's id (`marhaba.webm`) or a dialogue line
 mp3 / m4a / webm / ogg / wav works.
 
 Recordings are cached for offline use by the service worker.
+
+## Where audio is used
+
+- 🔊 on word cards, letter cards and dialogue lines.
+- **Listening** ("What did you hear?"): up to 3 per lesson, only for words
+  that have a recording, so they appear automatically as recordings arrive.
+- **Speaking**: one word per phrase lesson. The learner records themselves
+  and plays it next to the Syrian recording (or the Latin spelling when there
+  is none yet). Self-check only, never scored, and can be skipped.

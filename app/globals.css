@@ -420,3 +420,10 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 .rec-text .ar { font-size: 1.5rem; }
 .rec-actions { display: flex; align-items: center; gap: 8px; }
 .btn.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+/* ---------- Listening and speaking ---------- */
+.listen-prompt { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 16px 0; }
+.listen-prompt .audio-btn.big { width: 88px; height: 88px; font-size: 2.4rem; }
+.speak { text-align: center; }
+.speak-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 8px; }
+.btn.mic { min-width: 200px; }
