@@ -1,0 +1,32 @@
+name: Import generated audio
+
+# Cuts the batch recordings listed in scripts/tts/jobs.json into public/audio/<id>.mp3
+# and commits them to the same branch. See docs/AUDIO.md.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [scripts/tts/jobs.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: node scripts/tts/import.mjs
+      - run: node scripts/audio-manifest.mjs
+      # The download links in jobs.json expire after a few hours, so it is removed once used.
+      - run: |
+          git rm -q scripts/tts/jobs.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio lib/audio-manifest.json
+          git commit -m "Add generated Fusha audio"
+          git push
