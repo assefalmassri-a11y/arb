@@ -1,13 +1,34 @@
-export const LOCALES = ['en', 'sv', 'ar'] as const;
+import deTr from './translations/de.json';
+import frTr from './translations/fr.json';
+import ruTr from './translations/ru.json';
+import ukTr from './translations/uk.json';
+import { de, fr, ru, uk } from './i18n-extra';
+
+export const LOCALES = ['en', 'sv', 'ar', 'de', 'fr', 'ru', 'uk'] as const;
 export type Locale = (typeof LOCALES)[number];
-/** Learner-facing languages for translations (Arabic UI users see English glosses). */
-export type GlossLocale = 'en' | 'sv';
+/** Language of the translation shown under Arabic (Arabic-UI learners get English). */
+export type GlossLocale = Exclude<Locale, 'ar'>;
 
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: 'English',
   sv: 'Svenska',
   ar: 'العربية',
+  de: 'Deutsch',
+  fr: 'Français',
+  ru: 'Русский',
+  uk: 'Українська',
 };
+
+/** Lesson content is written in en/sv (and sometimes ar); other languages are keyed by the English text. */
+const CONTENT: Partial<Record<Locale, Record<string, string>>> = { de: deTr, fr: frTr, ru: ruTr, uk: ukTr };
+
+type Texts = { en: string; sv?: string; ar?: string };
+
+/** A content string in the given language, falling back to English. */
+export function tx(o: Texts, locale: Locale): string {
+  if (locale === 'en' || locale === 'sv' || locale === 'ar') return o[locale] ?? o.en;
+  return CONTENT[locale]?.[o.en] ?? o.en;
+}
 
 export function isLocale(x: string): x is Locale {
   return (LOCALES as readonly string[]).includes(x);
@@ -19,7 +40,7 @@ export function dir(locale: Locale): 'rtl' | 'ltr' {
 
 /** Which translation to show under an Arabic word. Arabic-UI learners get English. */
 export function glossLocale(locale: Locale): GlossLocale {
-  return locale === 'sv' ? 'sv' : 'en';
+  return locale === 'ar' ? 'en' : locale;
 }
 
 const en = {
@@ -263,7 +284,7 @@ const ar: Dict = {
   deleteFailed: 'ما قدرنا نحذف الحساب. جرّب مرة تانية.',
 };
 
-const DICTS: Record<Locale, Dict> = { en, sv, ar };
+const DICTS: Record<Locale, Dict> = { en, sv, ar, de, fr, ru, uk };
 
 export function t(locale: Locale): Dict {
   return DICTS[locale];

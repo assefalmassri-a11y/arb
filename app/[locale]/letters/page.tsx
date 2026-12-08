@@ -1,10 +1,10 @@
-import { t, type Locale } from '@/lib/i18n';
+import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import { ALPHABET, LATIN_GUIDE, forms } from '@/lib/alphabet';
 
 export default async function Letters({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const d = t(locale);
-  const gl = locale === 'sv' ? 'sv' : 'en';
+  const gl = glossLocale(locale);
   return (
     <>
       <h1>{d.lettersTitle}</h1>
@@ -22,7 +22,7 @@ export default async function Letters({ params }: { params: Promise<{ locale: Lo
                   <span className="sound">{l.sound}</span>
                 </span>
               </div>
-              <p className="small">{l.hint[locale]}</p>
+              <p className="small">{tx(l.hint, locale)}</p>
               <dl className="forms" dir="rtl">
                 {(['isolated', 'initial', 'medial', 'final'] as const).map((k) => (
                   <div key={k}>
@@ -33,7 +33,7 @@ export default async function Letters({ params }: { params: Promise<{ locale: Lo
               </dl>
               {!l.joins && <p className="small note">{d.nonJoining}</p>}
               <p className="small example">
-                {d.example}: <span className="ar" lang="ar">{l.example.ar}</span> <em>{l.example.latin}</em> · {l.example[gl]}
+                {d.example}: <span className="ar" lang="ar">{l.example.ar}</span> <em>{l.example.latin}</em> · {tx(l.example, gl)}
               </p>
             </article>
           );
@@ -47,7 +47,7 @@ export default async function Letters({ params }: { params: Promise<{ locale: Lo
               <tr key={g.sym}>
                 <th>{g.sym}</th>
                 <td className="ar" lang="ar">{g.ar}</td>
-                <td>{g[gl]}</td>
+                <td>{tx(g, gl)}</td>
               </tr>
             ))}
           </tbody>

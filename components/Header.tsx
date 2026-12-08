@@ -11,7 +11,7 @@ export default function Header({ locale }: { locale: Locale }) {
   const path = usePathname() || `/${locale}/`;
   const progress = useProgress();
   const due = progress ? dueWordIds(progress).length : 0;
-  const rest = path.replace(/^\/(en|sv|ar)/, '') || '/';
+  const rest = path.replace(/^\/(en|sv|ar|de|fr|ru|uk)(?=\/|$)/, '') || '/';
   const nav = [
     { href: `/${locale}/learn/`, label: d.learn },
     { href: `/${locale}/letters/`, label: d.letters },

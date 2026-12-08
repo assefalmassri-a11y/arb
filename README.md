@@ -1,6 +1,6 @@
 # عربي معي · Arabic With Me
 
-Learn spoken Syrian (Levantine) Arabic from zero. A website and installable web app (PWA) in English, Swedish and Arabic.
+Learn spoken Syrian (Levantine) Arabic from zero. A website and installable web app (PWA) in English, Swedish, Arabic, German, French, Russian and Ukrainian.
 
 ## What's in it
 
@@ -39,7 +39,8 @@ Without these settings the app runs in device-only mode and the sign-in box is h
 | `lib/exercises.ts` | Builds the exercise steps for a lesson |
 | `lib/progress.ts` | Local progress and spaced-review schedule |
 | `lib/sync.ts` | Supabase sync |
-| `lib/i18n.ts` | Interface text (en / sv / ar) |
+| `lib/i18n.ts`, `lib/i18n-extra.ts` | Interface text (en, sv, ar, de, fr, ru, uk) |
+| `lib/translations/` | Lesson translations for de, fr, ru, uk, keyed by the English text |
 | `docs/plan/` | Original project plan |
 | `docs/PLAN-CHANGES.md` | What changed from the plan and why |
 

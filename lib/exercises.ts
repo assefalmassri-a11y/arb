@@ -1,5 +1,5 @@
 import type { Lesson, Word } from './lessons';
-import type { GlossLocale } from './i18n';
+import { tx, type GlossLocale } from './i18n';
 
 export type Choice = { id: string; label: string; arabic: boolean };
 
@@ -44,7 +44,7 @@ export function meaningQuestion(word: Word, pool: Word[], gl: GlossLocale, rand:
     word,
     show: word.ar,
     showArabic: true,
-    choices: opts.map((o) => ({ id: o.id, label: o[gl], arabic: false })),
+    choices: opts.map((o) => ({ id: o.id, label: tx(o, gl), arabic: false })),
     answer: word.id,
   };
 }
@@ -55,7 +55,7 @@ function sayQuestion(word: Word, pool: Word[], gl: GlossLocale, rand: () => numb
     type: 'choice',
     prompt: 'howSay',
     word,
-    show: word[gl],
+    show: tx(word, gl),
     showArabic: false,
     choices: opts.map((o) => ({ id: o.id, label: o.ar, arabic: true })),
     answer: word.id,

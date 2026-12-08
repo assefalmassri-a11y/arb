@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { t, glossLocale, type Locale } from '@/lib/i18n';
+import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import { lessonById, ALL_WORDS, LESSONS } from '@/lib/lessons';
 import { buildSteps, type Step } from '@/lib/exercises';
 import { completeLesson, setPrefs, useProgress } from '@/lib/progress';
@@ -75,7 +75,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
   if (finished) {
     return (
       <div className="lesson done-screen">
-        <p className="eyebrow">{lesson.title[locale]}</p>
+        <p className="eyebrow">{tx(lesson.title, locale)}</p>
         <h1>{d.lessonDone} 🎉</h1>
         <p className="score">
           {d.score}: <strong>{score}%</strong>
@@ -83,7 +83,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
         <div className="hero-actions">
           {nextLesson && (
             <Link className="btn primary" href={`/${locale}/lesson/${nextLesson.id}/`}>
-              {d.next}: {nextLesson.title[locale]}
+              {d.next}: {tx(nextLesson.title, locale)}
             </Link>
           )}
           <button className="btn secondary" onClick={() => setAttempt((a) => a + 1)}>
@@ -111,9 +111,9 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
         </span>
       </div>
       <h1 className="lesson-title">
-        {d.lesson} {lesson.number}: {lesson.title[locale]}
+        {d.lesson} {lesson.number}: {tx(lesson.title, locale)}
       </h1>
-      {idx === 0 && <p className="muted">{lesson.objective[locale]}</p>}
+      {idx === 0 && <p className="muted">{tx(lesson.objective, locale)}</p>}
 
       <div className="toggles small">
         <label>
@@ -142,7 +142,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
               <div key={i} className={`bubble ${line.speaker === 'A' ? 'a' : 'b'}`}>
                 <div className="ar" lang="ar" dir="rtl">{line.ar}</div>
                 {showLatin && <div className="latin small">{line.latin}</div>}
-                {showGloss && <div className="gloss small">{line[gl]}</div>}
+                {showGloss && <div className="gloss small">{tx(line, gl)}</div>}
               </div>
             ))}
           </div>
