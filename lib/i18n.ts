@@ -121,6 +121,7 @@ const en = {
   deleteAccount: 'Delete account',
   deleteConfirm: 'Delete your account and all saved progress? This cannot be undone.',
   deleteFailed: 'Could not delete the account. Please try again.',
+  theme: 'Light or dark mode',
 };
 
 export type Dict = typeof en;
@@ -203,6 +204,7 @@ const sv: Dict = {
   deleteAccount: 'Radera konto',
   deleteConfirm: 'Radera ditt konto och alla sparade framsteg? Det går inte att ångra.',
   deleteFailed: 'Kunde inte radera kontot. Försök igen.',
+  theme: 'Ljust eller mörkt läge',
 };
 
 const ar: Dict = {
@@ -282,6 +284,7 @@ const ar: Dict = {
   deleteAccount: 'حذف الحساب',
   deleteConfirm: 'بدك تحذف حسابك وكل تقدمك المحفوظ؟ ما فيك ترجع عنها.',
   deleteFailed: 'ما قدرنا نحذف الحساب. جرّب مرة تانية.',
+  theme: 'الوضع الفاتح أو الغامق',
 };
 
 const DICTS: Record<Locale, Dict> = { en, sv, ar, de, fr, ru, uk };

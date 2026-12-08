@@ -80,6 +80,7 @@ export const de: Dict = {
   deleteAccount: 'Konto löschen',
   deleteConfirm: 'Konto und gesamten gespeicherten Fortschritt löschen? Das kann nicht rückgängig gemacht werden.',
   deleteFailed: 'Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal.',
+  theme: 'Heller oder dunkler Modus',
 };
 
 export const fr: Dict = {
@@ -160,6 +161,7 @@ export const fr: Dict = {
   deleteAccount: 'Supprimer le compte',
   deleteConfirm: 'Supprimer ton compte et toute ta progression ? C’est irréversible.',
   deleteFailed: 'Impossible de supprimer le compte. Réessaie.',
+  theme: 'Mode clair ou sombre',
 };
 
 export const ru: Dict = {
@@ -240,6 +242,7 @@ export const ru: Dict = {
   deleteAccount: 'Удалить аккаунт',
   deleteConfirm: 'Удалить аккаунт и весь сохранённый прогресс? Это нельзя отменить.',
   deleteFailed: 'Не удалось удалить аккаунт. Попробуйте ещё раз.',
+  theme: 'Светлая или тёмная тема',
 };
 
 export const uk: Dict = {
@@ -320,4 +323,5 @@ export const uk: Dict = {
   deleteAccount: 'Видалити обліковий запис',
   deleteConfirm: 'Видалити обліковий запис і весь збережений прогрес? Це не можна скасувати.',
   deleteFailed: 'Не вдалося видалити обліковий запис. Спробуйте ще раз.',
+  theme: 'Світла чи темна тема',
 };
