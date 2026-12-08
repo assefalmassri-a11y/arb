@@ -129,6 +129,16 @@ const en = {
   goalDone: 'Goal reached for today. Great work!',
   goalHint: 'Do a lesson or a review to keep your streak.',
   lifeSection: 'Real-life conversations',
+  play: 'Listen',
+  recordTitle: 'Record the audio',
+  recordIntro: 'For the Syrian speaker who records the course. Say each word or line naturally, in Damascene dialect, in a quiet room. Recordings stay in this browser until you download them as one zip file.',
+  record: 'Record',
+  stop: 'Stop',
+  recorded: 'Recorded',
+  downloadAll: 'Download all (zip)',
+  micBlocked: 'The microphone is blocked. Allow it in the browser and try again.',
+  deleteClip: 'Delete recording',
+  onSite: 'On the site',
 };
 
 export type Dict = typeof en;
@@ -219,6 +229,16 @@ const sv: Dict = {
   goalDone: 'Dagens mål klart. Bra jobbat!',
   goalHint: 'Gör en lektion eller repetition för att hålla din svit.',
   lifeSection: 'Samtal från vardagen',
+  play: 'Lyssna',
+  recordTitle: 'Spela in ljudet',
+  recordIntro: 'För den syriska talaren som spelar in kursen. Säg varje ord eller replik naturligt, på damaskusdialekt, i ett tyst rum. Inspelningarna stannar i den här webbläsaren tills du laddar ner dem som en zip-fil.',
+  record: 'Spela in',
+  stop: 'Stoppa',
+  recorded: 'Inspelat',
+  downloadAll: 'Ladda ner allt (zip)',
+  micBlocked: 'Mikrofonen är blockerad. Tillåt den i webbläsaren och försök igen.',
+  deleteClip: 'Ta bort inspelning',
+  onSite: 'Finns på sajten',
 };
 
 const ar: Dict = {
@@ -306,6 +326,16 @@ const ar: Dict = {
   goalDone: 'وصلت لهدف اليوم. عاشت إيدك!',
   goalHint: 'اعمل درس أو مراجعة لتحافظ على سلسلتك.',
   lifeSection: 'حوارات من الحياة',
+  play: 'اسمع',
+  recordTitle: 'تسجيل الصوت',
+  recordIntro: 'للشخص السوري يلي عم يسجّل الكورس. قول كل كلمة أو جملة بشكل طبيعي، باللهجة الشامية، بغرفة هادية. التسجيلات بتضل بهالمتصفح لحتى تنزّلها كلها بملف zip واحد.',
+  record: 'سجّل',
+  stop: 'وقّف',
+  recorded: 'مسجّل',
+  downloadAll: 'نزّل الكل (zip)',
+  micBlocked: 'المايك مسكّر. اسمح فيه من المتصفح وجرّب مرة تانية.',
+  deleteClip: 'امسح التسجيل',
+  onSite: 'موجود عالموقع',
 };
 
 const DICTS: Record<Locale, Dict> = { en, sv, ar, de, fr, ru, uk };
