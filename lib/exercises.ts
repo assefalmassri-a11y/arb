@@ -1,13 +1,16 @@
 import type { Lesson, Word } from './lessons';
 import { tx, type GlossLocale } from './i18n';
+import { hasAudio } from './audio';
 
 export type Choice = { id: string; label: string; arabic: boolean };
 
 export type Step =
   | { type: 'learn'; word: Word }
   | { type: 'dialogue' }
-  | { type: 'choice'; prompt: 'whatMeans' | 'howSay' | 'whichLetter'; word: Word; show: string; showArabic: boolean; choices: Choice[]; answer: string }
-  | { type: 'match'; words: Word[] };
+  | { type: 'choice'; prompt: 'whatMeans' | 'howSay' | 'whichLetter' | 'listenPick'; word: Word; show: string; showArabic: boolean; choices: Choice[]; answer: string }
+  | { type: 'match'; words: Word[] }
+  /** Say a word aloud, hear yourself next to the Syrian recording. Not scored. */
+  | { type: 'speak'; word: Word };
 
 /** Small seeded PRNG so a lesson's order is stable during one attempt. */
 export function rng(seed: number) {
@@ -62,6 +65,11 @@ function sayQuestion(word: Word, pool: Word[], gl: GlossLocale, rand: () => numb
   };
 }
 
+/** Hear the recording, pick the meaning. Only for words that have audio. */
+export function listenQuestion(word: Word, pool: Word[], gl: GlossLocale, rand: () => number): Step {
+  return { ...(meaningQuestion(word, pool, gl, rand) as Extract<Step, { type: 'choice' }>), prompt: 'listenPick', show: '' };
+}
+
 export function letterQuestion(word: Word, pool: Word[], rand: () => number): Step {
   const opts = shuffle([word, ...pickDistractors(word, pool, 3, rand)], rand);
   return {
@@ -99,6 +107,15 @@ export function buildSteps(lesson: Lesson, gl: GlossLocale, seed: number): Step[
     for (const word of pool) practice.push(meaningQuestion(word, pool, gl, rand));
     for (const word of shuffle(pool, rand).slice(0, 3)) practice.push(sayQuestion(word, pool, gl, rand));
     practice.push({ type: 'match', words: shuffle(pool, rand).slice(0, 4) });
+    // Listening: up to 3 words that have a recording.
+    for (const word of shuffle(pool.filter((x) => hasAudio(x.id)), rand).slice(0, 3)) practice.push(listenQuestion(word, pool, gl, rand));
   }
-  return [...steps, ...shuffle(practice, rand)];
+  const out = [...steps, ...shuffle(practice, rand)];
+  // Speaking: one word near the end, prefer one with a recording to compare against.
+  if (lesson.kind !== 'letters' && pool.length) {
+    const withAudio = pool.filter((x) => hasAudio(x.id));
+    const word = shuffle(withAudio.length ? withAudio : pool, rand)[0];
+    out.splice(out.length - 1, 0, { type: 'speak', word });
+  }
+  return out;
 }

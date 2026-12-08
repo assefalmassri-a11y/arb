@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { t, type Locale } from '@/lib/i18n';
-import { hasAudio, recordingGroups, type RecordItem } from '@/lib/audio';
+import { hasAudio } from '@/lib/audio';
+import { recordingGroups, type RecordItem } from '@/lib/recording-items';
 import { clipIds, deleteClip, getClip, putClip } from '@/lib/recordings-store';
 import { makeZip } from '@/lib/zip';
 

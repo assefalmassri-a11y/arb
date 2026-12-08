@@ -1,0 +1,87 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
+import type { Word } from '@/lib/lessons';
+import { hasAudio } from '@/lib/audio';
+import AudioButton from './AudioButton';
+
+/**
+ * Speaking practice: record yourself saying the word, then play your voice
+ * next to the Syrian recording. Self-check only, so it never changes the score.
+ */
+export default function SpeakPractice({ word, locale, showLatin, onDone }: { word: Word; locale: Locale; showLatin: boolean; onDone: () => void }) {
+  const d = t(locale);
+  const [state, setState] = useState<'idle' | 'recording' | 'done' | 'blocked'>('idle');
+  const [mine, setMine] = useState<string | null>(null);
+  const rec = useRef<MediaRecorder | null>(null);
+  const stream = useRef<MediaStream | null>(null);
+  const supported = typeof window !== 'undefined' && 'MediaRecorder' in window && !!navigator.mediaDevices?.getUserMedia;
+
+  useEffect(
+    () => () => {
+      stream.current?.getTracks().forEach((tr) => tr.stop());
+      if (mine) URL.revokeObjectURL(mine);
+    },
+    [mine],
+  );
+
+  async function start() {
+    try {
+      stream.current ??= await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      setState('blocked');
+      return;
+    }
+    const r = new MediaRecorder(stream.current);
+    const chunks: Blob[] = [];
+    r.ondataavailable = (e) => chunks.push(e.data);
+    r.onstop = () => {
+      const url = URL.createObjectURL(new Blob(chunks, { type: r.mimeType }));
+      setMine(url);
+      setState('done');
+      new Audio(url).play().catch(() => {});
+    };
+    rec.current = r;
+    r.start();
+    setState('recording');
+  }
+
+  function stop() {
+    rec.current?.stop();
+    rec.current = null;
+  }
+
+  return (
+    <div className="question speak">
+      <p className="eyebrow">{d.speakPrompt}</p>
+      <div className="word-line">
+        <div className="ar big" lang="ar" dir="rtl">{word.ar}</div>
+        <AudioButton id={word.id} label={d.nativeVoice} big />
+      </div>
+      {showLatin && <div className="latin">{word.latin}</div>}
+      <div className="gloss">{tx(word, glossLocale(locale))}</div>
+
+      {!supported || state === 'blocked' ? (
+        <p className="note small">{d.micBlocked}</p>
+      ) : (
+        <div className="speak-actions">
+          <button className={`btn ${state === 'recording' ? 'danger' : 'primary'} mic`} onClick={state === 'recording' ? stop : start}>
+            {state === 'recording' ? `■ ${d.stop}` : state === 'done' ? `🎙 ${d.recordAgain}` : `🎙 ${d.recordYourself}`}
+          </button>
+          {mine && (
+            <button className="btn secondary" onClick={() => new Audio(mine).play().catch(() => {})}>
+              ▶ {d.yourVoice}
+            </button>
+          )}
+        </div>
+      )}
+      {state === 'done' && <p className="muted small">{hasAudio(word.id) ? d.speakCompare : d.speakSelf}</p>}
+
+      <div className="actions">
+        <button className={`btn ${state === 'done' ? 'primary' : 'secondary'}`} onClick={onDone}>
+          {state === 'done' ? d.next : d.skip}
+        </button>
+      </div>
+    </div>
+  );
+}

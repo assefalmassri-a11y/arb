@@ -6,6 +6,7 @@ import { lessonById, ALL_WORDS, LESSONS } from '@/lib/lessons';
 import { buildSteps, type Step } from '@/lib/exercises';
 import Stats from './Stats';
 import AudioButton from './AudioButton';
+import SpeakPractice from './SpeakPractice';
 import { lineAudioId } from '@/lib/audio';
 import { completeLesson, setPrefs, useProgress } from '@/lib/progress';
 import WordCard from './WordCard';
@@ -163,6 +164,9 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
       )}
       {step?.type === 'choice' && (
         <ChoiceQuestion key={`${seed}-${idx}`} step={step} locale={locale} showLatin={showLatin} onDone={(c) => answer(step, c)} />
+      )}
+      {step?.type === 'speak' && (
+        <SpeakPractice key={`${seed}-${idx}`} word={step.word} locale={locale} showLatin={showLatin} onDone={advance} />
       )}
       {step?.type === 'match' && (
         <MatchQuestion key={`${seed}-${idx}`} words={step.words} locale={locale} seed={seed + idx} onDone={(c) => answer(step, c)} />
