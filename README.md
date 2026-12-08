@@ -5,10 +5,10 @@ Learn spoken Syrian (Levantine) Arabic from zero. A website and installable web 
 ## What's in it
 
 - Landing page, lesson path, lesson player, alphabet page and spaced review.
-- 10 lessons: greetings, introductions, everyday words, all 28 letters in six lessons, numbers 0–10.
+- 30 lessons: greetings, the 28 letters, pronouns, vowel marks, numbers to 100, everyday vocabulary, market, restaurant, directions, verbs and a final review.
 - Exercises: learn cards, short dialogues, multiple choice both ways, match the pairs, letter sounds.
 - Missed questions come back at the end of the lesson; missed words come back in review.
-- Progress is saved on the device. With Supabase configured, learners can sign in by email link and sync across devices.
+- Progress is saved on the device. With Supabase configured, learners can sign in by email link, sync across devices and delete their account.
 - Works offline after the first visit (service worker) and can be added to the home screen.
 
 ## Run it

@@ -4,6 +4,7 @@ import type { Session } from '@supabase/supabase-js';
 import { t, type Locale } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 import { pull, push } from '@/lib/sync';
+import { resetProgress } from '@/lib/progress';
 
 /** Sign-in by email link and two-way progress sync. Renders nothing without Supabase settings. */
 export default function Account({ locale }: { locale: Locale }) {
@@ -48,9 +49,24 @@ export default function Account({ locale }: { locale: Locale }) {
         </p>
         {status === 'ok' && <p className="small">{d.syncOk}</p>}
         {status === 'error' && <p className="small">{d.syncError}</p>}
-        <button className="btn secondary" onClick={() => sb.auth.signOut()}>
-          {d.signOut}
-        </button>
+        <div className="hero-actions">
+          <button className="btn secondary" onClick={() => sb.auth.signOut()}>
+            {d.signOut}
+          </button>
+          <button
+            className="linklike small"
+            onClick={async () => {
+              if (!confirm(d.deleteConfirm)) return;
+              // Server function deletes the auth user; progress rows cascade.
+              const { error } = await sb.rpc('delete_my_account');
+              if (error) return alert(d.deleteFailed);
+              await sb.auth.signOut();
+              resetProgress();
+            }}
+          >
+            {d.deleteAccount}
+          </button>
+        </div>
       </section>
     );
   }

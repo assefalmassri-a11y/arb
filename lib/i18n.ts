@@ -97,6 +97,9 @@ const en = {
   signOut: 'Sign out',
   syncOk: 'Progress synced across your devices.',
   syncError: 'Could not sync right now. Your progress is still saved on this device.',
+  deleteAccount: 'Delete account',
+  deleteConfirm: 'Delete your account and all saved progress? This cannot be undone.',
+  deleteFailed: 'Could not delete the account. Please try again.',
 };
 
 export type Dict = typeof en;
@@ -176,6 +179,9 @@ const sv: Dict = {
   signOut: 'Logga ut',
   syncOk: 'Framstegen synkas mellan dina enheter.',
   syncError: 'Kunde inte synka just nu. Framstegen finns kvar på den här enheten.',
+  deleteAccount: 'Radera konto',
+  deleteConfirm: 'Radera ditt konto och alla sparade framsteg? Det går inte att ångra.',
+  deleteFailed: 'Kunde inte radera kontot. Försök igen.',
 };
 
 const ar: Dict = {
@@ -252,6 +258,9 @@ const ar: Dict = {
   signOut: 'تسجيل خروج',
   syncOk: 'تقدمك متزامن على كل أجهزتك.',
   syncError: 'ما قدرنا نزامن هلق. تقدمك لسا محفوظ على هالجهاز.',
+  deleteAccount: 'حذف الحساب',
+  deleteConfirm: 'بدك تحذف حسابك وكل تقدمك المحفوظ؟ ما فيك ترجع عنها.',
+  deleteFailed: 'ما قدرنا نحذف الحساب. جرّب مرة تانية.',
 };
 
 const DICTS: Record<Locale, Dict> = { en, sv, ar };
