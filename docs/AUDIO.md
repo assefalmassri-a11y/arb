@@ -30,6 +30,28 @@ mp3 / m4a / webm / ogg / wav works.
 
 Recordings are cached for offline use by the service worker.
 
+## Generated voice (ElevenLabs)
+
+The current files in `public/audio/` are AI-generated Modern Standard Arabic,
+voice "Rawi – Calm & Clear Fusha Narrator", model `eleven_multilingual_v2`.
+A human recording with the same id replaces one simply by uploading it
+(delete the old `.mp3` if the new file has another extension).
+
+To generate again (for example after adding lessons):
+
+1. Dump the items with `lib/recording-items.ts` (`recordingGroups()`, flattened)
+   to a JSON file and run `node scripts/tts/prepare.mjs <items.json>`. It writes
+   `scripts/tts/batches.json`: 25 items per batch, each batch one text prompt.
+   `scripts/tts/overrides.json` holds what the voice should say when it differs
+   from the text shown (vowel marks such as كتابُكَ, letter-mark names).
+2. Generate each batch's `prompt` as one recording and note its download link
+   and word timestamps.
+3. Commit `scripts/tts/jobs.json` (`[{ "url", "words": [[start, end], ...] }]`,
+   one entry per batch) to a branch other than `main`. The **Import generated audio**
+   workflow cuts each batch at the quietest point between items
+   (`scripts/tts/import.mjs`), writes `public/audio/<id>.mp3`, rebuilds the
+   manifest, removes `jobs.json` and commits to that branch.
+
 ## Where audio is used
 
 - 🔊 on word cards, letter cards and dialogue lines.
