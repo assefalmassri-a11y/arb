@@ -43,7 +43,9 @@ To generate again (for example after adding lessons):
    to a JSON file and run `node scripts/tts/prepare.mjs <items.json>`. It writes
    `scripts/tts/batches.json`: 25 items per batch, each batch one text prompt.
    `scripts/tts/overrides.json` holds what the voice should say when it differs
-   from the text shown (vowel marks such as كتابُكَ, letter-mark names).
+   from the text shown (vowel marks such as كتابُكَ; letters say their name, then
+   their sound with fatḥa: "باء، بَ"; marks say their name, then an example).
+   Add an id regex to redo only some items: `prepare.mjs <items.json> '^(letter|m)-'`.
 2. Generate each batch's `prompt` as one recording and note its download link
    and word timestamps.
 3. Commit `scripts/tts/jobs.json` (`[{ "url", "words": [[start, end], ...] }]`,
