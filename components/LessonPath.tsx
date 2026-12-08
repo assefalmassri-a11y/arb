@@ -4,6 +4,7 @@ import { t, tx, type Locale } from '@/lib/i18n';
 import { LESSONS } from '@/lib/lessons';
 import { useProgress, resetProgress } from '@/lib/progress';
 import Account from './Account';
+import Stats from './Stats';
 
 export default function LessonPath({ locale }: { locale: Locale }) {
   const d = t(locale);
@@ -11,6 +12,7 @@ export default function LessonPath({ locale }: { locale: Locale }) {
   const firstOpen = p ? LESSONS.findIndex((l) => !p.lessons[l.id]) : 0;
   return (
     <>
+      <Stats locale={locale} />
       <Account locale={locale} />
       <ol className="path">
         {LESSONS.map((l, i) => {

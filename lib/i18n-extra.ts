@@ -81,6 +81,12 @@ export const de: Dict = {
   deleteConfirm: 'Konto und gesamten gespeicherten Fortschritt löschen? Das kann nicht rückgängig gemacht werden.',
   deleteFailed: 'Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal.',
   theme: 'Heller oder dunkler Modus',
+  yourStats: 'Dein Fortschritt',
+  streakDays: 'Tage in Folge',
+  xp: 'Punkte',
+  dailyGoal: 'Tagesziel',
+  goalDone: 'Tagesziel erreicht. Super!',
+  goalHint: 'Mach eine Lektion oder Wiederholung, um deine Serie zu halten.',
 };
 
 export const fr: Dict = {
@@ -162,6 +168,12 @@ export const fr: Dict = {
   deleteConfirm: 'Supprimer ton compte et toute ta progression ? C’est irréversible.',
   deleteFailed: 'Impossible de supprimer le compte. Réessaie.',
   theme: 'Mode clair ou sombre',
+  yourStats: 'Ta progression',
+  streakDays: 'jours d’affilée',
+  xp: 'points',
+  dailyGoal: 'Objectif du jour',
+  goalDone: 'Objectif du jour atteint. Bravo !',
+  goalHint: 'Fais une leçon ou une révision pour garder ta série.',
 };
 
 export const ru: Dict = {
@@ -243,6 +255,12 @@ export const ru: Dict = {
   deleteConfirm: 'Удалить аккаунт и весь сохранённый прогресс? Это нельзя отменить.',
   deleteFailed: 'Не удалось удалить аккаунт. Попробуйте ещё раз.',
   theme: 'Светлая или тёмная тема',
+  yourStats: 'Твой прогресс',
+  streakDays: 'дней подряд',
+  xp: 'очков',
+  dailyGoal: 'Цель на день',
+  goalDone: 'Цель на сегодня выполнена. Отлично!',
+  goalHint: 'Пройди урок или повторение, чтобы не прервать серию.',
 };
 
 export const uk: Dict = {
@@ -324,4 +342,10 @@ export const uk: Dict = {
   deleteConfirm: 'Видалити обліковий запис і весь збережений прогрес? Це не можна скасувати.',
   deleteFailed: 'Не вдалося видалити обліковий запис. Спробуйте ще раз.',
   theme: 'Світла чи темна тема',
+  yourStats: 'Твій прогрес',
+  streakDays: 'днів поспіль',
+  xp: 'балів',
+  dailyGoal: 'Мета на день',
+  goalDone: 'Мету на сьогодні виконано. Чудово!',
+  goalHint: 'Пройди урок або повторення, щоб не перервати серію.',
 };

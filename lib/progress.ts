@@ -13,6 +13,8 @@ export type Progress = {
   lessons: Record<string, { best: number; completedAt: number }>;
   review: Record<string, ReviewItem>;
   prefs: { showLatin: boolean; showGloss: boolean };
+  /** Points earned per local day, keyed YYYY-MM-DD. */
+  xp?: Record<string, number>;
 };
 
 const KEY = 'awm-progress-v1';
@@ -45,6 +47,40 @@ export function save(p: Progress) {
   window.dispatchEvent(new Event('awm-progress'));
 }
 
+/** Points needed each day to keep the streak goal. */
+export const DAILY_GOAL = 30;
+export const XP_LESSON = 10;
+export const XP_CORRECT = 2;
+
+export function dayKey(t = Date.now()): string {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export function addXp(p: Progress, n: number, now = Date.now()): Progress {
+  if (n <= 0) return p;
+  const k = dayKey(now);
+  const xp = { ...(p.xp ?? {}) };
+  xp[k] = (xp[k] ?? 0) + n;
+  return { ...p, xp };
+}
+
+/** Total points, today's points, and the run of days in a row with any points. */
+export function stats(p: Progress, now = Date.now()) {
+  const xp = p.xp ?? {};
+  const total = Object.values(xp).reduce((a, b) => a + b, 0);
+  const today = xp[dayKey(now)] ?? 0;
+  let streak = 0;
+  // A streak still counts if today is not done yet but yesterday was.
+  const d = new Date(now);
+  if (!today) d.setDate(d.getDate() - 1);
+  while ((xp[dayKey(d.getTime())] ?? 0) > 0) {
+    streak++;
+    d.setDate(d.getDate() - 1);
+  }
+  return { total, today, streak, goal: DAILY_GOAL };
+}
+
 export function scheduleReview(p: Progress, wordId: string, correct: boolean, now = Date.now()): Progress {
   const cur = p.review[wordId] ?? { stage: 0, due: now };
   const stage = correct ? Math.min(cur.stage + 1, INTERVALS_DAYS.length - 1) : 0;
@@ -52,8 +88,11 @@ export function scheduleReview(p: Progress, wordId: string, correct: boolean, no
   return { ...p, review: { ...p.review, [wordId]: { stage, due, t: now } } };
 }
 
-export function completeLesson(lessonId: string, score: number, results: Record<string, boolean>) {
+/** Saves the lesson and returns the points it earned. */
+export function completeLesson(lessonId: string, score: number, results: Record<string, boolean>): number {
   let p = loadProgress();
+  const earned = XP_LESSON + XP_CORRECT * Object.values(results).filter(Boolean).length;
+  p = addXp(p, earned);
   const prev = p.lessons[lessonId]?.best ?? 0;
   p = { ...p, lessons: { ...p.lessons, [lessonId]: { best: Math.max(prev, score), completedAt: Date.now() } } };
   for (const [id, ok] of Object.entries(results)) {
@@ -61,10 +100,11 @@ export function completeLesson(lessonId: string, score: number, results: Record<
     if (!p.review[id] || !ok) p = scheduleReview(p, id, ok);
   }
   save(p);
+  return earned;
 }
 
 export function recordReview(wordId: string, correct: boolean) {
-  save(scheduleReview(loadProgress(), wordId, correct));
+  save(addXp(scheduleReview(loadProgress(), wordId, correct), correct ? XP_CORRECT : 0));
 }
 
 export function setPrefs(prefs: Partial<Progress['prefs']>) {

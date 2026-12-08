@@ -122,6 +122,12 @@ const en = {
   deleteConfirm: 'Delete your account and all saved progress? This cannot be undone.',
   deleteFailed: 'Could not delete the account. Please try again.',
   theme: 'Light or dark mode',
+  yourStats: 'Your progress',
+  streakDays: 'days in a row',
+  xp: 'points',
+  dailyGoal: 'Daily goal',
+  goalDone: 'Goal reached for today. Great work!',
+  goalHint: 'Do a lesson or a review to keep your streak.',
 };
 
 export type Dict = typeof en;
@@ -205,6 +211,12 @@ const sv: Dict = {
   deleteConfirm: 'Radera ditt konto och alla sparade framsteg? Det går inte att ångra.',
   deleteFailed: 'Kunde inte radera kontot. Försök igen.',
   theme: 'Ljust eller mörkt läge',
+  yourStats: 'Dina framsteg',
+  streakDays: 'dagar i rad',
+  xp: 'poäng',
+  dailyGoal: 'Dagens mål',
+  goalDone: 'Dagens mål klart. Bra jobbat!',
+  goalHint: 'Gör en lektion eller repetition för att hålla din svit.',
 };
 
 const ar: Dict = {
@@ -285,6 +297,12 @@ const ar: Dict = {
   deleteConfirm: 'بدك تحذف حسابك وكل تقدمك المحفوظ؟ ما فيك ترجع عنها.',
   deleteFailed: 'ما قدرنا نحذف الحساب. جرّب مرة تانية.',
   theme: 'الوضع الفاتح أو الغامق',
+  yourStats: 'تقدّمك',
+  streakDays: 'يوم ورا بعض',
+  xp: 'نقطة',
+  dailyGoal: 'هدف اليوم',
+  goalDone: 'وصلت لهدف اليوم. عاشت إيدك!',
+  goalHint: 'اعمل درس أو مراجعة لتحافظ على سلسلتك.',
 };
 
 const DICTS: Record<Locale, Dict> = { en, sv, ar, de, fr, ru, uk };
