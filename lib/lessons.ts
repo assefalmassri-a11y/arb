@@ -1,4 +1,13 @@
 import { ALPHABET, Letter } from './alphabet';
+import {
+  PRONOUNS_LESSON,
+  MARKS_LESSON,
+  FIRST_WORDS_LESSON,
+  NUMBERS2_LESSON,
+  LEVEL1_LESSONS,
+  LEVEL2_LESSONS,
+  reviewLesson,
+} from './lessons-level1';
 
 type Tri = { en: string; sv: string; ar: string };
 
@@ -178,7 +187,30 @@ const NUMBERS: Lesson = {
   ],
 };
 
-export const LESSONS: Lesson[] = [...PHRASE_LESSONS, ...LETTER_LESSONS, NUMBERS];
+const ORDERED: Lesson[] = [
+  ...PHRASE_LESSONS,
+  ...LETTER_LESSONS,
+  PRONOUNS_LESSON,
+  MARKS_LESSON,
+  FIRST_WORDS_LESSON,
+  NUMBERS,
+  NUMBERS2_LESSON,
+  ...LEVEL1_LESSONS,
+  ...LEVEL2_LESSONS,
+];
+const byId = Object.fromEntries(ORDERED.flatMap((l) => l.words).map((x) => [x.id, x]));
+ORDERED.push(
+  reviewLesson((id) => {
+    if (!byId[id]) throw new Error(`review lesson: unknown word ${id}`);
+    return byId[id];
+  }),
+);
+
+/**
+ * All lessons in path order. Ids stay fixed so saved progress survives
+ * reordering; the displayed number comes from the position.
+ */
+export const LESSONS: Lesson[] = ORDERED.map((l, i) => ({ ...l, number: i + 1 }));
 
 export function lessonById(id: string) {
   return LESSONS.find((l) => l.id === id);
