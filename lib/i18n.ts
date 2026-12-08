@@ -128,6 +128,7 @@ const en = {
   dailyGoal: 'Daily goal',
   goalDone: 'Goal reached for today. Great work!',
   goalHint: 'Do a lesson or a review to keep your streak.',
+  lifeSection: 'Real-life conversations',
 };
 
 export type Dict = typeof en;
@@ -217,6 +218,7 @@ const sv: Dict = {
   dailyGoal: 'Dagens mål',
   goalDone: 'Dagens mål klart. Bra jobbat!',
   goalHint: 'Gör en lektion eller repetition för att hålla din svit.',
+  lifeSection: 'Samtal från vardagen',
 };
 
 const ar: Dict = {
@@ -303,6 +305,7 @@ const ar: Dict = {
   dailyGoal: 'هدف اليوم',
   goalDone: 'وصلت لهدف اليوم. عاشت إيدك!',
   goalHint: 'اعمل درس أو مراجعة لتحافظ على سلسلتك.',
+  lifeSection: 'حوارات من الحياة',
 };
 
 const DICTS: Record<Locale, Dict> = { en, sv, ar, de, fr, ru, uk };

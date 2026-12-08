@@ -87,6 +87,7 @@ export const de: Dict = {
   dailyGoal: 'Tagesziel',
   goalDone: 'Tagesziel erreicht. Super!',
   goalHint: 'Mach eine Lektion oder Wiederholung, um deine Serie zu halten.',
+  lifeSection: 'Gespräche aus dem Alltag',
 };
 
 export const fr: Dict = {
@@ -174,6 +175,7 @@ export const fr: Dict = {
   dailyGoal: 'Objectif du jour',
   goalDone: 'Objectif du jour atteint. Bravo !',
   goalHint: 'Fais une leçon ou une révision pour garder ta série.',
+  lifeSection: 'Conversations de la vie courante',
 };
 
 export const ru: Dict = {
@@ -261,6 +263,7 @@ export const ru: Dict = {
   dailyGoal: 'Цель на день',
   goalDone: 'Цель на сегодня выполнена. Отлично!',
   goalHint: 'Пройди урок или повторение, чтобы не прервать серию.',
+  lifeSection: 'Разговоры из жизни',
 };
 
 export const uk: Dict = {
@@ -348,4 +351,5 @@ export const uk: Dict = {
   dailyGoal: 'Мета на день',
   goalDone: 'Мету на сьогодні виконано. Чудово!',
   goalHint: 'Пройди урок або повторення, щоб не перервати серію.',
+  lifeSection: 'Розмови з життя',
 };

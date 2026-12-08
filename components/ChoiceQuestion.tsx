@@ -43,7 +43,7 @@ export default function ChoiceQuestion({
               onClick={() => setPicked(c.id)}
             >
               <span className="key" aria-hidden>{i + 1}</span>
-              {c.label}
+              <bdi>{c.label}</bdi>
               {state === 'right' && <span className="mark" aria-label={d.correct}> ✓</span>}
               {state === 'wrong' && <span className="mark"> ✗</span>}
             </button>

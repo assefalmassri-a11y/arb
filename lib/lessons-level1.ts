@@ -1,30 +1,16 @@
-import type { Lesson, Word, DialogueLine } from './lessons';
+import { w, d, lesson, type Tri } from './lesson-helpers';
+import type { Lesson, Word } from './lessons';
 
 /**
  * Lessons 11–20: everyday vocabulary from the curriculum (colours through pronouns).
  * Draft content: needs review by a native Syrian teacher and a Swedish translator.
  */
 
-type Tri = { en: string; sv: string; ar: string };
-
-const w = (id: string, ar: string, latin: string, en: string, sv: string, note?: Tri): Word => ({ id, ar, latin, en, sv, note });
-const d = (speaker: 'A' | 'B', ar: string, latin: string, en: string, sv: string): DialogueLine => ({ speaker, ar, latin, en, sv });
-
 const GENDER_NOTE: Tri = {
   en: 'First form to a man, second to a woman.',
   sv: 'Första formen till en man, andra till en kvinna.',
   ar: 'الأولى للمذكر والتانية للمؤنث.',
 };
-
-/** `number` is assigned from the lesson's position in LESSONS. */
-const lesson = (
-  slug: string,
-  minutes: number,
-  title: Tri,
-  objective: Tri,
-  words: Word[],
-  dialogue?: DialogueLine[],
-): Lesson => ({ id: `l-${slug}`, number: 0, kind: 'phrases', minutes, title, objective, words, dialogue });
 
 /** Moved to sit right after the letters, at the user's request. */
 export const PRONOUNS_LESSON: Lesson = lesson(

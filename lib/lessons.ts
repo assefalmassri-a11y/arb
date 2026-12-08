@@ -8,6 +8,7 @@ import {
   LEVEL2_LESSONS,
   reviewLesson,
 } from './lessons-level1';
+import { LIFE_LESSONS } from './lessons-life';
 
 type Tri = { en: string; sv: string; ar: string };
 
@@ -204,6 +205,7 @@ ORDERED.push(
     if (!byId[id]) throw new Error(`review lesson: unknown word ${id}`);
     return byId[id];
   }),
+  ...LIFE_LESSONS,
 );
 
 /**
