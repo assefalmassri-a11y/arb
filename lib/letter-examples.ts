@@ -48,3 +48,19 @@ export function splitMarked(s: string): [string, string, string] {
 export function plain(s: string) {
   return s.replace(/[[\]]/g, '');
 }
+
+/** Audio id of an example word, from its Latin spelling: "ḥalīb" -> "ex-halib". */
+export function exampleAudioId(latin: string) {
+  return 'ex-' + latin.normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase();
+}
+
+/** Every example word once, for audio. */
+export function letterExampleItems() {
+  const seen = new Map<string, { id: string; ar: string; latin: string; en: string }>();
+  for (const byPos of Object.values(LETTER_EXAMPLES))
+    for (const [marked, latin, en] of Object.values(byPos)) {
+      const id = exampleAudioId(latin);
+      if (!seen.has(id)) seen.set(id, { id, ar: plain(marked), latin, en });
+    }
+  return [...seen.values()];
+}

@@ -1,6 +1,7 @@
 import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import { forms, type Letter } from '@/lib/alphabet';
-import { LETTER_EXAMPLES, splitMarked, type PosKey } from '@/lib/letter-examples';
+import { LETTER_EXAMPLES, exampleAudioId, plain, splitMarked, type PosKey } from '@/lib/letter-examples';
+import AudioButton from './AudioButton';
 
 const POSITIONS: PosKey[] = ['isolated', 'initial', 'medial', 'final'];
 
@@ -32,7 +33,7 @@ export default function LetterPositions({ letter, locale }: { letter: Letter; lo
               <th scope="row" className="small muted">{d[k]}</th>
               <td className="ar shape" lang="ar" dir="rtl">{f[k]}</td>
               <td className="word">
-                <MarkedWord marked={marked} />
+                <MarkedWord marked={marked} /> <AudioButton id={exampleAudioId(latin)} text={plain(marked)} label={d.play} />
                 <span className="small">
                   <bdi className="latin-inline">{latin}</bdi> · <bdi>{tx({ en, sv }, gl)}</bdi>
                 </span>
