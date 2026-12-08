@@ -1,7 +1,7 @@
 {
   "name": "Arabic With Me · عربي معي",
   "short_name": "عربي معي",
-  "description": "Learn spoken Syrian Arabic from zero.",
+  "description": "Learn Standard Arabic (Fusha) from zero.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

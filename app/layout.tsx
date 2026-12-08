@@ -5,7 +5,7 @@ import { BASE } from '@/lib/base';
 
 export const metadata: Metadata = {
   title: 'Arabic With Me · عربي معي',
-  description: 'Learn spoken Syrian Arabic from zero, with short lessons, the alphabet and spaced review.',
+  description: 'Learn Standard Arabic (Fusha) from zero, with short lessons, the alphabet and spaced review.',
   manifest: `${BASE}/manifest.webmanifest`,
   icons: { icon: `${BASE}/icons/icon.svg`, apple: `${BASE}/icons/icon-192.png` },
   appleWebApp: { capable: true, title: 'عربي معي', statusBarStyle: 'default' },

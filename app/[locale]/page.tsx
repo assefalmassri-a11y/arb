@@ -27,8 +27,8 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           </div>
         </div>
         <div className="hero-card" aria-hidden>
-          <div className="ar big" lang="ar" dir="rtl">مرحبا! كيفك؟</div>
-          <div className="latin">marḥaba! kīfak?</div>
+          <div className="ar big" lang="ar" dir="rtl">مرحباً! كيف حالك؟</div>
+          <div className="latin">marḥaban! kayfa ḥāluka?</div>
           <div className="gloss">{tx({ en: 'Hi! How are you?', sv: 'Hej! Hur mår du?' }, glossLocale(locale))}</div>
         </div>
       </section>

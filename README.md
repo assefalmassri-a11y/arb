@@ -1,6 +1,6 @@
 # عربي معي · Arabic With Me
 
-Learn spoken Syrian (Levantine) Arabic from zero. A website and installable web app (PWA) in English, Swedish, Arabic, German, French, Russian and Ukrainian.
+Learn Modern Standard Arabic (Fusha) from zero. A website and installable web app (PWA) in English, Swedish, Arabic, German, French, Russian and Ukrainian.
 
 ## What's in it
 
@@ -50,4 +50,4 @@ Without these settings the app runs in device-only mode and the sign-in box is h
 | `docs/PLAN-CHANGES.md` | What changed from the plan and why |
 | `docs/AUDIO.md` | How to record and publish the audio |
 
-Content is a draft. It needs review by a native Syrian teacher before publishing, and audio is recorded through the recording page (`docs/AUDIO.md`).
+Content is a draft. It needs review by an Arabic teacher before publishing, and audio is recorded through the recording page (`docs/AUDIO.md`).
