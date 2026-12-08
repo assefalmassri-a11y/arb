@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { LOCALES, LOCALE_NAMES, t, type Locale } from '@/lib/i18n';
 import { useProgress, dueWordIds } from '@/lib/progress';
 import { BASE } from '@/lib/base';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header({ locale }: { locale: Locale }) {
   const d = t(locale);
@@ -32,7 +33,9 @@ export default function Header({ locale }: { locale: Locale }) {
             </Link>
           ))}
         </nav>
-        <label className="lang-select">
+        <div className="header-tools">
+          <ThemeToggle label={d.theme} />
+          <label className="lang-select">
           <span className="sr-only">{d.language}</span>
           <select
             value={locale}
@@ -47,6 +50,7 @@ export default function Header({ locale }: { locale: Locale }) {
             ))}
           </select>
         </label>
+        </div>
       </div>
     </header>
   );
