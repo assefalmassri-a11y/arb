@@ -1,8 +1,10 @@
 # Audio (Damascene recordings)
 
-Every word and every dialogue line can have a real recording. Nothing is
-synthesised: browser text-to-speech speaks Modern Standard Arabic, not the
-Damascene dialect this course teaches.
+Every word and every dialogue line can have a real recording. Until it has
+one, the 🔊 button reads it with the device's own Arabic voice (Web Speech
+API). That voice speaks Modern Standard Arabic, not Damascene, and quality
+depends on the phone or computer; devices with no Arabic voice show no button.
+A recording always wins over the device voice.
 
 ## Recording
 
@@ -32,8 +34,8 @@ Recordings are cached for offline use by the service worker.
 ## Where audio is used
 
 - 🔊 on word cards, letter cards and dialogue lines.
-- **Listening** ("What did you hear?"): up to 3 per lesson, only for words
-  that have a recording, so they appear automatically as recordings arrive.
+- **Listening** ("What did you hear?"): up to 3 per lesson, for words that
+  have a recording or when the device has an Arabic voice.
 - **Speaking**: one word per phrase lesson. The learner records themselves
   and plays it next to the Syrian recording (or the Latin spelling when there
   is none yet). Self-check only, never scored, and can be skipped.

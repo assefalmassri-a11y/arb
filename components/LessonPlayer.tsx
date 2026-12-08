@@ -148,7 +148,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
             {lesson.dialogue.map((line, i) => (
               <div key={i} className={`bubble ${line.speaker === 'A' ? 'a' : 'b'}`}>
                 <div className="ar" lang="ar" dir="rtl">
-                  {line.ar} <AudioButton id={lineAudioId(lesson.id, i)} label={d.play} />
+                  {line.ar} <AudioButton id={lineAudioId(lesson.id, i)} text={line.ar} label={d.play} />
                 </div>
                 {showLatin && <div className="latin small">{line.latin}</div>}
                 {showGloss && <div className="gloss small">{tx(line, gl)}</div>}

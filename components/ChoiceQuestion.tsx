@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { t, type Locale } from '@/lib/i18n';
 import type { Step } from '@/lib/exercises';
-import { playAudio } from '@/lib/audio';
+import { playAudio, spokenText } from '@/lib/audio';
 import AudioButton from './AudioButton';
 
 type ChoiceStep = Extract<Step, { type: 'choice' }>;
@@ -25,14 +25,14 @@ export default function ChoiceQuestion({
   const answerLabel = step.choices.find((c) => c.id === step.answer)?.label;
   const listening = step.prompt === 'listenPick';
   useEffect(() => {
-    if (listening) playAudio(step.word.id).catch(() => {});
-  }, [listening, step.word.id]);
+    if (listening) playAudio(step.word.id, spokenText(step.word)).catch(() => {});
+  }, [listening, step.word]);
   return (
     <div className="question">
       <p className="eyebrow">{d[step.prompt]}</p>
       {listening ? (
         <div className="listen-prompt">
-          <AudioButton id={step.word.id} label={d.play} big />
+          <AudioButton id={step.word.id} text={spokenText(step.word)} label={d.play} big />
           {answered && (
             <div className="ar big" lang="ar" dir="rtl">
               {step.word.ar}

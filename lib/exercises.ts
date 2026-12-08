@@ -1,6 +1,6 @@
 import type { Lesson, Word } from './lessons';
 import { tx, type GlossLocale } from './i18n';
-import { hasAudio } from './audio';
+import { canPlay, hasRecording } from './audio';
 
 export type Choice = { id: string; label: string; arabic: boolean };
 
@@ -108,12 +108,12 @@ export function buildSteps(lesson: Lesson, gl: GlossLocale, seed: number): Step[
     for (const word of shuffle(pool, rand).slice(0, 3)) practice.push(sayQuestion(word, pool, gl, rand));
     practice.push({ type: 'match', words: shuffle(pool, rand).slice(0, 4) });
     // Listening: up to 3 words that have a recording.
-    for (const word of shuffle(pool.filter((x) => hasAudio(x.id)), rand).slice(0, 3)) practice.push(listenQuestion(word, pool, gl, rand));
+    for (const word of shuffle(pool.filter((x) => canPlay(x.id)), rand).slice(0, 3)) practice.push(listenQuestion(word, pool, gl, rand));
   }
   const out = [...steps, ...shuffle(practice, rand)];
   // Speaking: one word near the end, prefer one with a recording to compare against.
   if (lesson.kind !== 'letters' && pool.length) {
-    const withAudio = pool.filter((x) => hasAudio(x.id));
+    const withAudio = pool.filter((x) => hasRecording(x.id));
     const word = shuffle(withAudio.length ? withAudio : pool, rand)[0];
     out.splice(out.length - 1, 0, { type: 'speak', word });
   }
