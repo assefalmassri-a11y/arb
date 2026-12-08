@@ -14,8 +14,10 @@ export default function StoryList({ locale }: { locale: Locale }) {
         const read = !!p?.lessons[s.id];
         return (
           <Link key={s.id} href={`/${locale}/stories/${s.id}/`} className={`card story-card ${read ? 'read' : ''}`}>
-            <span className="story-num">{i + 1}</span>
-            <span className="ar story-card-title" lang="ar" dir="rtl">{s.title.ar}</span>
+            <span className="story-card-head">
+              <span className="story-num">{i + 1}</span>
+              <span className="ar story-card-title" lang="ar" dir="rtl">{s.title.ar}</span>
+            </span>
             {locale !== 'ar' && <strong>{tx(s.title, locale)}</strong>}
             <span className="muted small">
               {tx(s.blurb, locale)} · {s.lines.length} {d.sentences}

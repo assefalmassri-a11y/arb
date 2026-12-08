@@ -58,7 +58,7 @@ export default function StoryReader({ story, locale }: { story: Story; locale: L
   return (
     <>
       <p className="muted">
-        <Link href={`/${locale}/stories/`}>← {d.allStories}</Link>
+        <Link href={`/${locale}/stories/`}>{locale === 'ar' ? '→' : '←'} {d.allStories}</Link>
       </p>
       <h1 className="story-title">
         <span className="ar" lang="ar" dir="rtl">{story.title.ar}</span>

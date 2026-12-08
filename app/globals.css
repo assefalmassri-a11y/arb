@@ -430,10 +430,11 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 
 /* ---------- Stories ---------- */
 .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
-.story-card { position: relative; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); transition: transform 0.15s, border-color 0.15s; }
+.story-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); transition: transform 0.15s, border-color 0.15s; }
 .story-card:hover { transform: translateY(-2px); border-color: var(--primary); }
 .story-card.read { border-color: var(--ok); }
-.story-num { position: absolute; inset-inline-end: 14px; top: 12px; color: var(--muted); font-weight: 700; }
+.story-card-head { display: flex; justify-content: flex-start; align-items: center; gap: 12px; }
+.story-num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 0.9rem; }
 .story-card-title { font-size: 1.6rem; line-height: 1.4; }
 .story-read { color: var(--ok); font-weight: 600; font-size: 0.9rem; }
 .story-title .ar { font-size: 2.2rem; }
