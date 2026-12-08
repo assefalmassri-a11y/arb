@@ -7,7 +7,7 @@ import AudioButton from './AudioButton';
 
 /**
  * Speaking practice: record yourself saying the word, then play your voice
- * next to the Syrian recording. Self-check only, so it never changes the score.
+ * next to the recording (or device voice). Self-check only, so it never changes the score.
  */
 export default function SpeakPractice({ word, locale, showLatin, onDone }: { word: Word; locale: Locale; showLatin: boolean; onDone: () => void }) {
   const d = t(locale);

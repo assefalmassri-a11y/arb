@@ -9,7 +9,7 @@ export type Step =
   | { type: 'dialogue' }
   | { type: 'choice'; prompt: 'whatMeans' | 'howSay' | 'whichLetter' | 'listenPick'; word: Word; show: string; showArabic: boolean; choices: Choice[]; answer: string }
   | { type: 'match'; words: Word[] }
-  /** Say a word aloud, hear yourself next to the Syrian recording. Not scored. */
+  /** Say a word aloud, hear yourself next to the recording. Not scored. */
   | { type: 'speak'; word: Word };
 
 /** Small seeded PRNG so a lesson's order is stable during one attempt. */
