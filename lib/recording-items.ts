@@ -1,5 +1,6 @@
 import { LESSONS } from './lessons';
 import { lineAudioId } from './audio';
+import { letterExampleItems } from './letter-examples';
 
 /** The list the recording page works through. */
 export type RecordItem = { id: string; ar: string; latin: string; en: string };
@@ -17,5 +18,5 @@ export function recordingGroups(): RecordGroup[] {
     }
     (l.dialogue ?? []).forEach((d, i) => items.push({ id: lineAudioId(l.id, i), ar: d.ar, latin: d.latin, en: d.en }));
     return { lessonId: l.id, number: l.number, title: l.title.en, items };
-  });
+  }).concat({ lessonId: 'letter-examples', number: LESSONS.length + 1, title: 'Letter examples', items: letterExampleItems() });
 }

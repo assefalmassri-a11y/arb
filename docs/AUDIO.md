@@ -56,7 +56,8 @@ To generate again (for example after adding lessons):
 
 ## Where audio is used
 
-- 🔊 on word cards, letter cards and dialogue lines.
+- 🔊 on word cards, letter cards, dialogue lines and the example words on the
+  letters page (`ex-<latin>`, e.g. `ex-halib.mp3`).
 - **Listening** ("What did you hear?"): up to 3 per lesson, for words that
   have a recording or when the device has an Arabic voice.
 - **Speaking**: one word per phrase lesson. The learner records themselves

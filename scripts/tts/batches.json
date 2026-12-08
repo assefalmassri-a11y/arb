@@ -2,191 +2,501 @@
  {
   "items": [
    {
-    "id": "letter-alif",
-    "text": "أَلِف، أَ.",
-    "words": 2
+    "id": "ex-dar",
+    "text": "دَار.",
+    "words": 1
    },
    {
-    "id": "letter-bā",
-    "text": "باء، بَ.",
-    "words": 2
+    "id": "ex-ism",
+    "text": "اِسْم.",
+    "words": 1
    },
    {
-    "id": "letter-tā",
-    "text": "تاء، تَ.",
-    "words": 2
+    "id": "ex-nar",
+    "text": "نَار.",
+    "words": 1
    },
    {
-    "id": "letter-thā",
-    "text": "ثاء، ثَ.",
-    "words": 2
+    "id": "ex-asa",
+    "text": "عَصَا.",
+    "words": 1
    },
    {
-    "id": "letter-jīm",
-    "text": "جِيم، جَ.",
-    "words": 2
+    "id": "ex-bab",
+    "text": "بَاب.",
+    "words": 1
    },
    {
-    "id": "letter-ḥā",
-    "text": "حاء، حَ.",
-    "words": 2
+    "id": "ex-bayt",
+    "text": "بَيْت.",
+    "words": 1
    },
    {
-    "id": "letter-khā",
-    "text": "خاء، خَ.",
-    "words": 2
+    "id": "ex-habib",
+    "text": "حَبِيب.",
+    "words": 1
    },
    {
-    "id": "letter-dāl",
-    "text": "دال، دَ.",
-    "words": 2
+    "id": "ex-kalb",
+    "text": "كَلْب.",
+    "words": 1
    },
    {
-    "id": "letter-dhāl",
-    "text": "ذال، ذَ.",
-    "words": 2
+    "id": "ex-banat",
+    "text": "بَنَات.",
+    "words": 1
    },
    {
-    "id": "letter-rā",
-    "text": "راء، رَ.",
-    "words": 2
+    "id": "ex-tuffaha",
+    "text": "تُفَّاحَة.",
+    "words": 1
    },
    {
-    "id": "letter-zāy",
-    "text": "زاي، زَ.",
-    "words": 2
+    "id": "ex-maktab",
+    "text": "مَكْتَب.",
+    "words": 1
    },
    {
-    "id": "letter-sīn",
-    "text": "سِين، سَ.",
-    "words": 2
+    "id": "ex-mirath",
+    "text": "مِيرَاث.",
+    "words": 1
    },
    {
-    "id": "letter-shīn",
-    "text": "شِين، شَ.",
-    "words": 2
+    "id": "ex-thum",
+    "text": "ثُوم.",
+    "words": 1
    },
    {
-    "id": "letter-ṣād",
-    "text": "صاد، صَ.",
-    "words": 2
+    "id": "ex-mithl",
+    "text": "مِثْل.",
+    "words": 1
    },
    {
-    "id": "letter-ḍād",
-    "text": "ضاد، ضَ.",
-    "words": 2
+    "id": "ex-thulth",
+    "text": "ثُلْث.",
+    "words": 1
    },
    {
-    "id": "letter-ṭā",
-    "text": "طاء، طَ.",
-    "words": 2
+    "id": "ex-taj",
+    "text": "تَاج.",
+    "words": 1
    },
    {
-    "id": "letter-ẓā",
-    "text": "ظاء، ظَ.",
-    "words": 2
+    "id": "ex-jubn",
+    "text": "جُبْن.",
+    "words": 1
    },
    {
-    "id": "letter-ʿayn",
-    "text": "عَيْن، عَ.",
-    "words": 2
+    "id": "ex-najma",
+    "text": "نَجْمَة.",
+    "words": 1
    },
    {
-    "id": "letter-ghayn",
-    "text": "غَيْن، غَ.",
-    "words": 2
+    "id": "ex-thalj",
+    "text": "ثَلْج.",
+    "words": 1
    },
    {
-    "id": "letter-fā",
-    "text": "فاء، فَ.",
-    "words": 2
+    "id": "ex-tuffah",
+    "text": "تُفَّاح.",
+    "words": 1
    },
    {
-    "id": "letter-qāf",
-    "text": "قاف، قَ.",
-    "words": 2
+    "id": "ex-halib",
+    "text": "حَلِيب.",
+    "words": 1
    },
    {
-    "id": "letter-kāf",
-    "text": "كاف، كَ.",
-    "words": 2
+    "id": "ex-bahr",
+    "text": "بَحْر.",
+    "words": 1
    },
    {
-    "id": "letter-lām",
-    "text": "لام، لَ.",
-    "words": 2
+    "id": "ex-milh",
+    "text": "مِلْح.",
+    "words": 1
    },
    {
-    "id": "letter-mīm",
-    "text": "مِيم، مَ.",
-    "words": 2
+    "id": "ex-tabbakh",
+    "text": "طَبَّاخ.",
+    "words": 1
    },
    {
-    "id": "letter-nūn",
-    "text": "نُون، نَ.",
-    "words": 2
+    "id": "ex-khubz",
+    "text": "خُبْز.",
+    "words": 1
    }
   ],
-  "prompt": "أَلِف، أَ.\n\nباء، بَ.\n\nتاء، تَ.\n\nثاء، ثَ.\n\nجِيم، جَ.\n\nحاء، حَ.\n\nخاء، خَ.\n\nدال، دَ.\n\nذال، ذَ.\n\nراء، رَ.\n\nزاي، زَ.\n\nسِين، سَ.\n\nشِين، شَ.\n\nصاد، صَ.\n\nضاد، ضَ.\n\nطاء، طَ.\n\nظاء، ظَ.\n\nعَيْن، عَ.\n\nغَيْن، غَ.\n\nفاء، فَ.\n\nقاف، قَ.\n\nكاف، كَ.\n\nلام، لَ.\n\nمِيم، مَ.\n\nنُون، نَ."
+  "prompt": "دَار.\n\nاِسْم.\n\nنَار.\n\nعَصَا.\n\nبَاب.\n\nبَيْت.\n\nحَبِيب.\n\nكَلْب.\n\nبَنَات.\n\nتُفَّاحَة.\n\nمَكْتَب.\n\nمِيرَاث.\n\nثُوم.\n\nمِثْل.\n\nثُلْث.\n\nتَاج.\n\nجُبْن.\n\nنَجْمَة.\n\nثَلْج.\n\nتُفَّاح.\n\nحَلِيب.\n\nبَحْر.\n\nمِلْح.\n\nطَبَّاخ.\n\nخُبْز."
  },
  {
   "items": [
    {
-    "id": "letter-hā",
-    "text": "هاء، هَ.",
-    "words": 2
-   },
-   {
-    "id": "letter-wāw",
-    "text": "واو، وَ.",
-    "words": 2
-   },
-   {
-    "id": "letter-yā",
-    "text": "ياء، يَ.",
-    "words": 2
-   },
-   {
-    "id": "m-fatha",
-    "text": "فَتْحَة، بَ.",
-    "words": 2
-   },
-   {
-    "id": "m-damma",
-    "text": "ضَمَّة، بُ.",
-    "words": 2
-   },
-   {
-    "id": "m-kasra",
-    "text": "كَسْرَة، بِ.",
-    "words": 2
-   },
-   {
-    "id": "m-sukun",
-    "text": "سُكُون، أَبْ.",
-    "words": 2
-   },
-   {
-    "id": "m-shadda",
-    "text": "شَدَّة، حُبّ.",
-    "words": 2
-   },
-   {
-    "id": "m-taa",
-    "text": "تاء مَرْبُوطَة.",
-    "words": 2
-   },
-   {
-    "id": "m-hamza",
-    "text": "هَمْزَة.",
+    "id": "ex-mikhadda",
+    "text": "مِخَدَّة.",
     "words": 1
    },
    {
-    "id": "m-alif-m",
-    "text": "أَلِف مَقْصُورَة.",
-    "words": 2
+    "id": "ex-matbakh",
+    "text": "مَطْبَخ.",
+    "words": 1
+   },
+   {
+    "id": "ex-ward",
+    "text": "وَرْد.",
+    "words": 1
+   },
+   {
+    "id": "ex-dukkan",
+    "text": "دُكَّان.",
+    "words": 1
+   },
+   {
+    "id": "ex-bidaya",
+    "text": "بِدَايَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-yad",
+    "text": "يَد.",
+    "words": 1
+   },
+   {
+    "id": "ex-dhura",
+    "text": "ذُرَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-dhahab",
+    "text": "ذَهَب.",
+    "words": 1
+   },
+   {
+    "id": "ex-tadhkira",
+    "text": "تَذْكِرَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-ladhidh",
+    "text": "لَذِيذ.",
+    "words": 1
+   },
+   {
+    "id": "ex-ras",
+    "text": "رَأْس.",
+    "words": 1
+   },
+   {
+    "id": "ex-bard",
+    "text": "بَرْد.",
+    "words": 1
+   },
+   {
+    "id": "ex-shahr",
+    "text": "شَهْر.",
+    "words": 1
+   },
+   {
+    "id": "ex-mawz",
+    "text": "مَوْز.",
+    "words": 1
+   },
+   {
+    "id": "ex-zayt",
+    "text": "زَيْت.",
+    "words": 1
+   },
+   {
+    "id": "ex-ghazal",
+    "text": "غَزَال.",
+    "words": 1
+   },
+   {
+    "id": "ex-dars",
+    "text": "دَرْس.",
+    "words": 1
+   },
+   {
+    "id": "ex-sayyara",
+    "text": "سَيَّارَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-masa",
+    "text": "مَسَاء.",
+    "words": 1
+   },
+   {
+    "id": "ex-shams",
+    "text": "شَمْس.",
+    "words": 1
+   },
+   {
+    "id": "ex-firash",
+    "text": "فِرَاش.",
+    "words": 1
+   },
+   {
+    "id": "ex-shay",
+    "text": "شَاي.",
+    "words": 1
+   },
+   {
+    "id": "ex-mishmish",
+    "text": "مِشْمِش.",
+    "words": 1
+   },
+   {
+    "id": "ex-rasas",
+    "text": "رَصَاص.",
+    "words": 1
+   },
+   {
+    "id": "ex-sabah",
+    "text": "صَبَاح.",
+    "words": 1
    }
   ],
-  "prompt": "هاء، هَ.\n\nواو، وَ.\n\nياء، يَ.\n\nفَتْحَة، بَ.\n\nضَمَّة، بُ.\n\nكَسْرَة، بِ.\n\nسُكُون، أَبْ.\n\nشَدَّة، حُبّ.\n\nتاء مَرْبُوطَة.\n\nهَمْزَة.\n\nأَلِف مَقْصُورَة."
+  "prompt": "مِخَدَّة.\n\nمَطْبَخ.\n\nوَرْد.\n\nدُكَّان.\n\nبِدَايَة.\n\nيَد.\n\nذُرَة.\n\nذَهَب.\n\nتَذْكِرَة.\n\nلَذِيذ.\n\nرَأْس.\n\nبَرْد.\n\nشَهْر.\n\nمَوْز.\n\nزَيْت.\n\nغَزَال.\n\nدَرْس.\n\nسَيَّارَة.\n\nمَسَاء.\n\nشَمْس.\n\nفِرَاش.\n\nشَاي.\n\nمِشْمِش.\n\nرَصَاص.\n\nصَبَاح."
+ },
+ {
+  "items": [
+   {
+    "id": "ex-basal",
+    "text": "بَصَل.",
+    "words": 1
+   },
+   {
+    "id": "ex-qamis",
+    "text": "قَمِيص.",
+    "words": 1
+   },
+   {
+    "id": "ex-ard",
+    "text": "أَرْض.",
+    "words": 1
+   },
+   {
+    "id": "ex-daw",
+    "text": "ضَوْء.",
+    "words": 1
+   },
+   {
+    "id": "ex-khudar",
+    "text": "خُضَار.",
+    "words": 1
+   },
+   {
+    "id": "ex-bayd",
+    "text": "بَيْض.",
+    "words": 1
+   },
+   {
+    "id": "ex-khayyat",
+    "text": "خَيَّاط.",
+    "words": 1
+   },
+   {
+    "id": "ex-tawila",
+    "text": "طَاوِلَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-khayt",
+    "text": "خَيْط.",
+    "words": 1
+   },
+   {
+    "id": "ex-malhuz",
+    "text": "مَلْحُوظ.",
+    "words": 1
+   },
+   {
+    "id": "ex-zarf",
+    "text": "ظَرْف.",
+    "words": 1
+   },
+   {
+    "id": "ex-nazzara",
+    "text": "نَظَّارَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-hazz",
+    "text": "حَظّ.",
+    "words": 1
+   },
+   {
+    "id": "ex-shari",
+    "text": "شَارِع.",
+    "words": 1
+   },
+   {
+    "id": "ex-aila",
+    "text": "عَائِلَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-milaqa",
+    "text": "مِلْعَقَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-rub",
+    "text": "رُبْع.",
+    "words": 1
+   },
+   {
+    "id": "ex-faragh",
+    "text": "فَرَاغ.",
+    "words": 1
+   },
+   {
+    "id": "ex-ghurfa",
+    "text": "غُرْفَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-shughl",
+    "text": "شُغْل.",
+    "words": 1
+   },
+   {
+    "id": "ex-mablagh",
+    "text": "مَبْلَغ.",
+    "words": 1
+   },
+   {
+    "id": "ex-kharuf",
+    "text": "خَرُوف.",
+    "words": 1
+   },
+   {
+    "id": "ex-finjan",
+    "text": "فِنْجَان.",
+    "words": 1
+   },
+   {
+    "id": "ex-sayf",
+    "text": "صَيْف.",
+    "words": 1
+   },
+   {
+    "id": "ex-suq",
+    "text": "سُوق.",
+    "words": 1
+   }
+  ],
+  "prompt": "بَصَل.\n\nقَمِيص.\n\nأَرْض.\n\nضَوْء.\n\nخُضَار.\n\nبَيْض.\n\nخَيَّاط.\n\nطَاوِلَة.\n\nخَيْط.\n\nمَلْحُوظ.\n\nظَرْف.\n\nنَظَّارَة.\n\nحَظّ.\n\nشَارِع.\n\nعَائِلَة.\n\nمِلْعَقَة.\n\nرُبْع.\n\nفَرَاغ.\n\nغُرْفَة.\n\nشُغْل.\n\nمَبْلَغ.\n\nخَرُوف.\n\nفِنْجَان.\n\nصَيْف.\n\nسُوق."
+ },
+ {
+  "items": [
+   {
+    "id": "ex-qahwa",
+    "text": "قَهْوَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-baqara",
+    "text": "بَقَرَة.",
+    "words": 1
+   },
+   {
+    "id": "ex-sadiq",
+    "text": "صَدِيق.",
+    "words": 1
+   },
+   {
+    "id": "ex-shubbak",
+    "text": "شُبَّاك.",
+    "words": 1
+   },
+   {
+    "id": "ex-kitab",
+    "text": "كِتَاب.",
+    "words": 1
+   },
+   {
+    "id": "ex-sikkin",
+    "text": "سِكِّين.",
+    "words": 1
+   },
+   {
+    "id": "ex-samak",
+    "text": "سَمَك.",
+    "words": 1
+   },
+   {
+    "id": "ex-burtuqal",
+    "text": "بُرْتُقَال.",
+    "words": 1
+   },
+   {
+    "id": "ex-laymun",
+    "text": "لَيْمُون.",
+    "words": 1
+   },
+   {
+    "id": "ex-tifl",
+    "text": "طِفْل.",
+    "words": 1
+   },
+   {
+    "id": "ex-yawm",
+    "text": "يَوْم.",
+    "words": 1
+   },
+   {
+    "id": "ex-ma",
+    "text": "مَاء.",
+    "words": 1
+   },
+   {
+    "id": "ex-qalam",
+    "text": "قَلَم.",
+    "words": 1
+   },
+   {
+    "id": "ex-bint",
+    "text": "بِنْت.",
+    "words": 1
+   },
+   {
+    "id": "ex-ayn",
+    "text": "عَيْن.",
+    "words": 1
+   },
+   {
+    "id": "ex-intibah",
+    "text": "اِنْتِبَاه.",
+    "words": 1
+   },
+   {
+    "id": "ex-huna",
+    "text": "هُنَا.",
+    "words": 1
+   },
+   {
+    "id": "ex-wajh",
+    "text": "وَجْه.",
+    "words": 1
+   },
+   {
+    "id": "ex-dawa",
+    "text": "دَوَاء.",
+    "words": 1
+   },
+   {
+    "id": "ex-hulw",
+    "text": "حُلْو.",
+    "words": 1
+   },
+   {
+    "id": "ex-kursi",
+    "text": "كُرْسِيّ.",
+    "words": 1
+   }
+  ],
+  "prompt": "قَهْوَة.\n\nبَقَرَة.\n\nصَدِيق.\n\nشُبَّاك.\n\nكِتَاب.\n\nسِكِّين.\n\nسَمَك.\n\nبُرْتُقَال.\n\nلَيْمُون.\n\nطِفْل.\n\nيَوْم.\n\nمَاء.\n\nقَلَم.\n\nبِنْت.\n\nعَيْن.\n\nاِنْتِبَاه.\n\nهُنَا.\n\nوَجْه.\n\nدَوَاء.\n\nحُلْو.\n\nكُرْسِيّ."
  }
 ]
