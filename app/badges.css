@@ -1,0 +1,49 @@
+/* ---------- Badges ---------- */
+.badge-count { font-weight: 700; margin: 0 0 14px; }
+.badge-grid {
+  list-style: none; padding: 0; margin: 0 0 24px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;
+}
+.badge-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-align: center; box-shadow: var(--shadow-sm, none);
+}
+.badge-card.earned { border-color: var(--gold); background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 14%, var(--surface)), var(--surface)); }
+.badge-icon {
+  font-size: 2rem; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--surface-2); line-height: 1;
+}
+.badge-card.earned .badge-icon { background: color-mix(in srgb, var(--gold) 28%, var(--surface)); box-shadow: 0 0 0 3px var(--gold); }
+.badge-card.locked .badge-icon { filter: grayscale(1); opacity: 0.55; }
+.badge-date { color: var(--ok); font-weight: 600; }
+.badge-progress { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: auto; }
+.badge-progress .bar { height: 8px; margin: 0; }
+.badge-progress .ltr { direction: ltr; unicode-bidi: isolate; color: var(--muted); }
+
+.stat-link { text-decoration: none; color: inherit; }
+.stat-link:hover { border-color: var(--gold); }
+.stat-link .stat-icon { filter: none; opacity: 1; }
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .stats .stat:not(.goal) { flex-direction: column; gap: 0; padding: 10px 6px; text-align: center; }
+  .stats .stat-label { font-size: 0.8rem; }
+}
+
+.badge-toast {
+  position: fixed; z-index: 50; inset-inline: 16px; bottom: 16px; margin-inline: auto; max-width: 420px;
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  background: var(--surface); color: var(--text); border: 2px solid var(--gold);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg);
+  animation: badge-pop 0.35s ease-out;
+}
+.badge-toast .badge-icon { flex: none; background: color-mix(in srgb, var(--gold) 28%, var(--surface)); }
+.badge-toast-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.badge-toast-text a { color: var(--primary); font-weight: 600; }
+.badge-toast-close {
+  flex: none; border: 0; background: none; color: var(--muted); font-size: 1.4rem;
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+}
+.badge-toast-close:hover { background: var(--surface-2); }
+@keyframes badge-pop { from { transform: translateY(20px) scale(0.95); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .badge-toast { animation: none; } }
