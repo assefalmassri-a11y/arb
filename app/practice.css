@@ -57,6 +57,19 @@
 .dictation-answer { display: flex; flex-direction: column; gap: 2px; }
 .dictation-answer .ar { font-size: 1.6rem; }
 
+/* Pronunciation check (components/PronounceCheck.tsx) */
+.pron-check { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 14px 0 4px; }
+.pron-check .btn.listening { animation: pron-pulse 1.2s ease-in-out infinite; }
+@keyframes pron-pulse { 50% { opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .pron-check .btn.listening { animation: none; } }
+.pron-result { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 14px; border-radius: 12px; }
+.pron-result.good { background: var(--ok-bg); color: var(--ok); }
+.pron-result.close { background: var(--accent-soft); }
+.pron-result.retry { background: var(--bad-bg); color: var(--bad); }
+.pron-result .small { color: var(--text); }
+.pron-privacy { margin: 0; font-size: 0.75rem; }
+.pron-result .ar { font-size: 1.15rem; }
+
 /* Level tests and certificate */
 .path-test .path-state { max-width: 12em; text-align: end; }
 .path-test .path-num { font-size: 1.1rem; }

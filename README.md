@@ -8,6 +8,7 @@ Learn Modern Standard Arabic (Fusha) from zero. A website and installable web ap
 - Short stories in Fusha with audio: every word can be tapped for its meaning (`/<lang>/stories/`).
 - Practice area (`/<lang>/practice/`): short grammar topics (masculine/feminine, pronoun endings, sun and moon letters, dual and plural), 12 common verbs conjugated in the past and present with a drill, and numbers 1–100, telling the time, days and months with generated drills.
 - Dictation (`/<lang>/dictation/`): hear a word and write it with an on-screen Arabic keyboard (vowel marks optional). "My mistakes" (`/<lang>/mistakes/`) lists every word answered wrong in lessons, review or dictation until it is answered right twice.
+- Pronunciation check (`/<lang>/pronounce/`, and a 🎤 button on every "Say it out loud" lesson step): the browser's speech recognition (Web Speech API, `ar-SA`) writes down what the learner said and it is compared with the word, ignoring vowel marks and hamza/tāʾ marbūṭa spelling. Works in Chrome, Edge, Samsung Internet and Safari; Firefox shows a fallback message. Misses are not added to "My mistakes".
 - Badges (`/<lang>/badges/`): 23 badges for finishing levels, streaks (3/7/30 days), words learned (25/100/200), points, stories, grammar, dictation and writing. They are worked out from the saved progress (no extra table, so they follow the account), kept once earned on the device (`awm-badges-v1`), and a note pops up when a new one is earned.
 - Levels (`lib/levels.ts`): the path is split into 3 levels, each ending with a 15-question test. Scoring 80% or more unlocks the next level and gives a printable certificate (`/<lang>/certificate/<n>/`). Accounts with all lessons unlocked skip the gate.
 - Letter writing practice: draw each letter with a finger or mouse, trace it first, then from memory; the drawing is checked against the letter's shape (`/<lang>/write/`).
@@ -72,6 +73,7 @@ where id = (select id from auth.users where email = '<name>@arabic-with-me.local
 | `lib/levels.ts` | Levels, level tests and what they unlock |
 | `lib/badges.ts` | Badge list and how each is earned (from progress); text in `lib/i18n-badges.ts` |
 | `lib/dictation.ts` | Dictation word choice, spelling check, keyboard rows |
+| `lib/pronounce.ts` | Speech recognition wrapper, pronunciation scoring, drill word choice |
 | `lib/quiz.ts` | Builds Practice questions (topics, verb, number and time drills) |
 | `lib/i18n-practice.ts` | Interface text for the Practice area (all 7 languages) |
 | `lib/progress.ts` | Local progress, spaced-review schedule, points and streak |
