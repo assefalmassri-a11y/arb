@@ -60,6 +60,11 @@ To generate again (for example after adding lessons):
 
 - 🔊 on word cards, letter cards, dialogue lines and the example words on the
   letters page (`ex-<latin>`, e.g. `ex-halib.mp3`).
+- **How it sounds** on each letter card: four tappable syllables with the
+  three short vowels and sukūn, e.g. بَ بِ بُ أَبْ (`lib/letter-sounds.ts`,
+  `components/LetterSounds.tsx`). Ids `snd-<key>-<a|i|u|0>`, e.g. `snd-b-a.mp3`.
+  Alif uses hamza (أَ إِ أُ) and long آ; و and ي with sukūn give aw / ay.
+  Use `letterSoundId(char, vowel)` to play one from other pages.
 - 🔊 on every story sentence, and **Play the story** reads them in turn
   (`<storyId>.s<index>`, e.g. `story-market.s0.mp3`). A tapped word in a story
   is read by the device voice (no file).

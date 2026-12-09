@@ -1,6 +1,7 @@
 import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import { ALPHABET, LATIN_GUIDE } from '@/lib/alphabet';
 import LetterPositions from '@/components/LetterPositions';
+import LetterSounds from '@/components/LetterSounds';
 
 export default async function Letters({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -23,6 +24,7 @@ export default async function Letters({ params }: { params: Promise<{ locale: Lo
                 </span>
               </div>
               <p className="small">{tx(l.hint, locale)}</p>
+              <LetterSounds letter={l} label={d.letterSound} />
               <LetterPositions letter={l} locale={locale} />
               {!l.joins && <p className="small note">{d.nonJoining}</p>}
             </article>
