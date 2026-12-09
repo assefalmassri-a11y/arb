@@ -29,3 +29,30 @@
 .verb-table td .latin { display: block; }
 .verb-form { display: inline-flex; align-items: center; gap: 6px; }
 .verb-form .ar { font-size: 1.45rem; }
+
+.miss-count { color: var(--bad); font-weight: 700; }
+
+/* Dictation */
+.dictation-input {
+  display: block; width: 100%; margin: 16px 0 12px; padding: 12px 16px; min-height: 64px;
+  font-family: var(--font-ar); font-size: 2rem; text-align: center;
+  background: var(--surface-2); color: var(--text); border: 2px solid var(--border); border-radius: 16px;
+}
+.dictation-input:focus { border-color: var(--primary); outline: none; }
+.dictation-input.exact, .dictation-input.close { border-color: var(--ok); background: var(--ok-bg); }
+.dictation-input.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.ar-keyboard { display: grid; gap: 6px; user-select: none; }
+.kb-row { display: flex; justify-content: center; gap: 6px; }
+.kb-key {
+  flex: 1 1 0; max-width: 52px; min-height: 46px; padding: 0;
+  font-family: var(--font-ar); font-size: 1.35rem; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 2px 0 var(--border); cursor: pointer;
+}
+.kb-key:hover:not(:disabled) { border-color: var(--primary); }
+.kb-key:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.kb-key:disabled { opacity: 0.5; cursor: default; }
+.kb-key.space { flex: 4 1 0; max-width: none; font-family: var(--font); font-size: 0.95rem; }
+.kb-key.wide { flex: 1.6 1 0; max-width: 90px; font-family: var(--font); font-size: 0.95rem; }
+.dictation-answer { display: flex; flex-direction: column; gap: 2px; }
+.dictation-answer .ar { font-size: 1.6rem; }

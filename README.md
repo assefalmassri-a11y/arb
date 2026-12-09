@@ -7,6 +7,7 @@ Learn Modern Standard Arabic (Fusha) from zero. A website and installable web ap
 - Landing page, lesson path, lesson player, alphabet page and spaced review.
 - Short stories in Fusha with audio: every word can be tapped for its meaning (`/<lang>/stories/`).
 - Practice area (`/<lang>/practice/`): short grammar topics (masculine/feminine, pronoun endings, sun and moon letters, dual and plural), 12 common verbs conjugated in the past and present with a drill, and numbers 1–100, telling the time, days and months with generated drills.
+- Dictation (`/<lang>/dictation/`): hear a word and write it with an on-screen Arabic keyboard (vowel marks optional). "My mistakes" (`/<lang>/mistakes/`) lists every word answered wrong in lessons, review or dictation until it is answered right twice.
 - Letter writing practice: draw each letter with a finger or mouse, trace it first, then from memory; the drawing is checked against the letter's shape (`/<lang>/write/`).
 - 30 lessons: greetings, the 28 letters, pronouns, vowel marks, numbers to 100, everyday vocabulary, market, restaurant, directions, verbs and a final review.
 - Exercises: learn cards, short dialogues, multiple choice both ways, match the pairs, letter sounds.
@@ -66,6 +67,7 @@ where id = (select id from auth.users where email = '<name>@arabic-with-me.local
 | `lib/grammar.ts` | Practice topics: rules, vowelled examples, exercises |
 | `lib/verbs.ts` | Verbs and the past/present conjugation builder |
 | `lib/numbers.ts` | Numbers 1–100 and clock times in words |
+| `lib/dictation.ts` | Dictation word choice, spelling check, keyboard rows |
 | `lib/quiz.ts` | Builds Practice questions (topics, verb, number and time drills) |
 | `lib/i18n-practice.ts` | Interface text for the Practice area (all 7 languages) |
 | `lib/progress.ts` | Local progress, spaced-review schedule, points and streak |

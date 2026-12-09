@@ -17,7 +17,13 @@ export type Progress = {
   unlockAll?: boolean;
   /** Points earned per local day, keyed YYYY-MM-DD. */
   xp?: Record<string, number>;
+  /** "My mistakes": words answered wrong, until answered right twice. Device only. */
+  mistakes?: Record<string, Mistake>;
 };
+/** n: times missed, t: last missed, ok: right answers since. */
+export type Mistake = { n: number; t: number; ok: number };
+/** Right answers in a row that take a word off the mistakes list. */
+export const MISTAKE_CLEAR = 2;
 
 const KEY = 'awm-progress-v1';
 const DAY = 24 * 60 * 60 * 1000;
@@ -93,6 +99,23 @@ export function scheduleReview(p: Progress, wordId: string, correct: boolean, no
 }
 
 /** Saves the lesson and returns the points it earned. */
+/** Updates the mistakes list for one answer: a miss adds the word, enough right answers remove it. */
+export function trackMistake(p: Progress, id: string, correct: boolean, now = Date.now()): Progress {
+  const all = { ...(p.mistakes ?? {}) };
+  const cur = all[id];
+  if (!correct) all[id] = { n: (cur?.n ?? 0) + 1, t: now, ok: 0 };
+  else if (cur) {
+    if (cur.ok + 1 >= MISTAKE_CLEAR) delete all[id];
+    else all[id] = { ...cur, ok: cur.ok + 1 };
+  } else return p;
+  return { ...p, mistakes: all };
+}
+
+/** Records an answer outside lessons and review (dictation, level tests): mistakes list only. */
+export function recordAnswer(id: string, correct: boolean) {
+  save(trackMistake(loadProgress(), id, correct));
+}
+
 export function completeLesson(lessonId: string, score: number, results: Record<string, boolean>): number {
   let p = loadProgress();
   const earned = XP_LESSON + XP_CORRECT * Object.values(results).filter(Boolean).length;
@@ -102,6 +125,7 @@ export function completeLesson(lessonId: string, score: number, results: Record<
   for (const [id, ok] of Object.entries(results)) {
     // Only add new words or reset missed ones; don't fast-forward words already in review.
     if (!p.review[id] || !ok) p = scheduleReview(p, id, ok);
+    p = trackMistake(p, id, ok);
   }
   save(p);
   return earned;
@@ -154,7 +178,7 @@ export function completeWriting(writeId: string, fromMemory: boolean): number {
 }
 
 export function recordReview(wordId: string, correct: boolean) {
-  save(addXp(scheduleReview(loadProgress(), wordId, correct), correct ? XP_CORRECT : 0));
+  save(trackMistake(addXp(scheduleReview(loadProgress(), wordId, correct), correct ? XP_CORRECT : 0), wordId, correct));
 }
 
 export function setPrefs(prefs: Partial<Progress['prefs']>) {
