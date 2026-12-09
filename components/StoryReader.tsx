@@ -6,6 +6,7 @@ import { bareWord, storyLineId, type Gloss, type Story } from '@/lib/stories';
 import { playAudio, stopAudio } from '@/lib/audio';
 import { completeStory, setPrefs, useProgress } from '@/lib/progress';
 import AudioButton from './AudioButton';
+import ReportButton from './ReportButton';
 
 /**
  * Reads a story sentence by sentence: 🔊 per sentence, "play the story" reads
@@ -84,6 +85,7 @@ export default function StoryReader({ story, locale }: { story: Story; locale: L
           <li key={i} className={`story-line ${active === i ? 'active' : ''}`}>
             <div className="story-line-ar">
               <AudioButton id={storyLineId(story.id, i)} text={line.ar} label={d.play} />
+              <ReportButton itemId={storyLineId(story.id, i)} locale={locale} />
               <p className="ar" lang="ar" dir="rtl">
                 {line.ar.split(' ').map((tok, j) => {
                   const g = story.glossary[bareWord(tok)];

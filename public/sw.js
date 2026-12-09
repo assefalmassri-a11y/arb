@@ -12,6 +12,7 @@ const PRECACHE = { version: 'dev', core: [], locales: {}, audio: [] }; // filled
 
 const FILES = 'awm-files';
 const RUNTIME = 'awm-runtime';
+const META = 'awm-meta'; // daily reminder settings (see lib/reminder.ts)
 const REV = 'x-awm-rev';
 // Paths are relative to the worker's scope, so it works under a sub-path too.
 const BASE = new URL(self.registration.scope).pathname; // e.g. '/' or '/arb/'
@@ -103,7 +104,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
       // Drop old caches and files that are no longer part of the site.
-      for (const k of await caches.keys()) if (k !== FILES && k !== RUNTIME) await caches.delete(k);
+      for (const k of await caches.keys()) if (k !== FILES && k !== RUNTIME && k !== META) await caches.delete(k);
       if (PRECACHE.version !== 'dev') {
         const cache = await caches.open(FILES);
         for (const req of await cache.keys()) if (!ALL.has(new URL(req.url).pathname)) await cache.delete(req);
@@ -117,6 +118,46 @@ self.addEventListener('message', (e) => {
   const msg = e.data || {};
   if (msg.type === 'cache-locale') e.waitUntil(cacheLocale(msg.locale));
   if (msg.type === 'skip-waiting') self.skipWaiting();
+  if (msg.type === 'reminder') e.waitUntil(setMeta({ hour: msg.hour, title: msg.title, body: msg.body }));
+  if (msg.type === 'studied') e.waitUntil(setMeta({ studied: msg.day }));
+});
+
+// ---------- Daily reminder ----------
+async function getMeta() {
+  const res = await (await caches.open(META)).match('meta');
+  return res ? res.json() : {};
+}
+async function setMeta(patch) {
+  const next = { ...(await getMeta()), ...patch };
+  await (await caches.open(META)).put('meta', new Response(JSON.stringify(next)));
+}
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+// The browser wakes the worker about once an hour or less; notify once a day,
+// after the chosen hour, and only if nothing was studied today.
+self.addEventListener('periodicsync', (e) => {
+  if (e.tag !== 'daily-reminder') return;
+  e.waitUntil(
+    (async () => {
+      const m = await getMeta();
+      const day = today();
+      if (m.hour == null || new Date().getHours() < m.hour || m.studied === day || m.notified === day) return;
+      await self.registration.showNotification(m.title || 'Arabic', { body: m.body || '', icon: abs('icons/icon-192.png'), tag: 'daily-reminder' });
+      await setMeta({ notified: day });
+    })(),
+  );
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(
+    (async () => {
+      const all = await self.clients.matchAll({ type: 'window' });
+      if (all[0]) return all[0].focus();
+      return self.clients.openWindow(BASE);
+    })(),
+  );
 });
 
 /** Answers a Range request (Safari asks for audio this way) from a full cached file. */
