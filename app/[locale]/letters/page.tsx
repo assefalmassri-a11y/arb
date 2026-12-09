@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import { ALPHABET, LATIN_GUIDE } from '@/lib/alphabet';
 import LetterPositions from '@/components/LetterPositions';
@@ -10,8 +11,13 @@ export default async function Letters({ params }: { params: Promise<{ locale: Lo
     <>
       <h1>{d.lettersTitle}</h1>
       <p className="muted">{d.lettersIntro}</p>
+      <p>
+        <Link href={`/${locale}/write/`} className="btn primary">
+          ✍️ {d.practiceWriting}
+        </Link>
+      </p>
       <div className="letter-grid">
-        {ALPHABET.map((l) => {
+        {ALPHABET.map((l, i) => {
           return (
             <article key={l.char} className="letter-card">
               <div className="letter-head">
@@ -25,6 +31,9 @@ export default async function Letters({ params }: { params: Promise<{ locale: Lo
               <p className="small">{tx(l.hint, locale)}</p>
               <LetterPositions letter={l} locale={locale} />
               {!l.joins && <p className="small note">{d.nonJoining}</p>}
+              <Link href={`/${locale}/write/?l=${i + 1}`} className="small write-link">
+                ✍️ {d.practiceWriting}
+              </Link>
             </article>
           );
         })}
