@@ -13,6 +13,8 @@ export type Progress = {
   lessons: Record<string, { best: number; completedAt: number }>;
   review: Record<string, ReviewItem>;
   prefs: { showLatin: boolean; showGloss: boolean };
+  /** Set from the account (profiles.unlock_all): every lesson is open. */
+  unlockAll?: boolean;
   /** Points earned per local day, keyed YYYY-MM-DD. */
   xp?: Record<string, number>;
   /** "My mistakes": words answered wrong, until answered right twice. Device only. */
