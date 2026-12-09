@@ -43,7 +43,7 @@ Without these settings the app runs in device-only mode and the sign-in box is h
 
 An account can have a username instead of an email: Supabase stores it as `<username>@arabic-with-me.local` (see `lib/auth.ts`), and the sign-in box has a "username and password" option. Admins (`profiles.is_admin`) see an overview of all learners; row-level security lets them read, not change, everyone's rows. Only the SQL editor can set `is_admin` or `username`; a trigger blocks it through the app. Any signed-in user can change their password from the account box.
 
-To open every lesson for one account (a tester or teacher), set `profiles.unlock_all = true` in the SQL editor; the app reads it on sign-in.
+Signed-in learners can open every lesson; without an account lessons unlock one by one. (`profiles.unlock_all` is no longer used.)
 
 To make another admin, create the user in Supabase Auth (Dashboard → Authentication → Add user, email `<name>@arabic-with-me.local`, auto-confirm), then run:
 
