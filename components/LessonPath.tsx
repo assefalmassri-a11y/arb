@@ -22,8 +22,8 @@ export default function LessonPath({ locale }: { locale: Locale }) {
       <ol className="path">
         {LESSONS.map((l, i) => {
           const rec = p?.lessons[l.id];
-          // Lessons unlock in order; done lessons and the next one are open.
-          const open = rec || i === firstOpen || firstOpen === -1;
+          // Lessons unlock in order; done lessons and the next one are open (all, if the account unlocks all).
+          const open = rec || p?.unlockAll || i === firstOpen || firstOpen === -1;
           const state = rec ? 'done' : open ? 'open' : 'locked';
           const body = (
             <>

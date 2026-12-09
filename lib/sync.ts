@@ -35,8 +35,9 @@ export async function pull(userId: string) {
   if (l.error || r.error) throw l.error ?? r.error;
   const merged = merge(loadProgress(), l.data ?? [], r.data ?? []);
   // Points live in profiles.xp; skip quietly if that column isn't there yet.
-  const x = await sb.from('profiles').select('xp').eq('id', userId).maybeSingle();
+  const x = await sb.from('profiles').select('xp,unlock_all').eq('id', userId).maybeSingle();
   if (!x.error && x.data?.xp) merged.xp = mergeXp(merged.xp, x.data.xp as Record<string, number>);
+  if (!x.error) merged.unlockAll = !!x.data?.unlock_all;
   save(merged);
 }
 
