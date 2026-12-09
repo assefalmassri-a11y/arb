@@ -4,7 +4,7 @@ import type { Session } from '@supabase/supabase-js';
 import { t, type Locale } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 import { pull, push } from '@/lib/sync';
-import { resetProgress } from '@/lib/progress';
+import { loadProgress, resetProgress, save } from '@/lib/progress';
 import { useOffline } from '@/lib/offline';
 import { displayName } from '@/lib/auth';
 import PasswordSignIn from './PasswordSignIn';
@@ -82,7 +82,15 @@ export default function Account({ locale }: { locale: Locale }) {
           </>
         )}
         <div className="hero-actions">
-          <button className="btn secondary" onClick={() => sb.auth.signOut()}>
+          <button
+            className="btn secondary"
+            onClick={async () => {
+              await sb.auth.signOut();
+              // "Open all lessons" belongs to the account, not the device.
+              const p = loadProgress();
+              if (p.unlockAll) save({ ...p, unlockAll: false });
+            }}
+          >
             {d.signOut}
           </button>
           <ChangePassword locale={locale} />
