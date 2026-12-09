@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import manifest from './audio-manifest.json';
 import { BASE } from './base';
 import type { Word } from './lessons';
+import { getSpeed, PLAYBACK_RATE, SPEECH_RATE } from './audio-speed';
 
 /**
  * Audio for words and dialogue lines.
@@ -82,7 +83,7 @@ function speak(text: string) {
       u.voice = voice;
       u.lang = voice.lang;
     } else u.lang = 'ar';
-    u.rate = 0.85;
+    u.rate = SPEECH_RATE[getSpeed()];
     u.onend = () => resolve();
     u.onerror = () => resolve();
     speechSynthesis.speak(u);
@@ -114,6 +115,9 @@ export async function playAudio(id: string, text: string, untilEnd = false) {
   const res = await fetch(url);
   const src = URL.createObjectURL(await res.blob());
   const audio = new Audio(src);
+  // Slow speed keeps the pitch so the voice still sounds natural.
+  audio.preservesPitch = true;
+  audio.playbackRate = PLAYBACK_RATE[getSpeed()];
   current = audio;
   const finished = new Promise<void>((resolve) => {
     audio.onended = () => {
