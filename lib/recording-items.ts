@@ -1,6 +1,7 @@
 import { LESSONS } from './lessons';
 import { lineAudioId } from './audio';
 import { letterExampleItems } from './letter-examples';
+import { letterSoundItems } from './letter-sounds';
 import { STORIES, storyLineId } from './stories';
 
 /** The list the recording page works through. */
@@ -28,5 +29,6 @@ export function recordingGroups(): RecordGroup[] {
         title: `Story: ${s.title.en}`,
         items: s.lines.map((l, i) => ({ id: storyLineId(s.id, i), ar: l.ar, latin: l.latin, en: l.en })),
       })),
-    );
+    )
+    .concat({ lessonId: 'letter-sounds', number: LESSONS.length + 2 + STORIES.length, title: 'Letter sounds', items: letterSoundItems() });
 }
