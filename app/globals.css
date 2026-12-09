@@ -318,6 +318,16 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 .letter-card p { margin: 6px 0; }
 .letter-head { display: flex; align-items: center; gap: 14px; }
 .letter-head .letter-big { font-size: 3.2rem; width: 64px; height: 64px; display: grid; place-items: center; background: var(--primary-soft); border-radius: 16px; }
+.letter-sounds { margin: 10px 0 4px; display: flex; flex-direction: column; gap: 6px; }
+.sound-chips { display: flex; gap: 6px; flex-wrap: wrap; direction: rtl; }
+.sound-chip {
+  display: flex; flex-direction: column; align-items: center; min-width: 52px; padding: 4px 10px 6px;
+  border: 1px solid var(--border); background: var(--surface-2); border-radius: 12px; cursor: pointer; color: inherit; font: inherit;
+}
+.sound-chip .ar { font-size: 1.6rem; line-height: 1.5; }
+.sound-chip .latin-inline { font-size: 0.8rem; }
+.sound-chip:hover { border-color: var(--primary); }
+.sound-chip.playing { background: var(--primary-soft); border-color: var(--primary); }
 .sound { font-style: italic; color: var(--latin); font-weight: 600; direction: ltr; unicode-bidi: isolate; }
 .guide { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .guide th { width: 4.5em; }
