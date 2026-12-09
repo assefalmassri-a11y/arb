@@ -65,6 +65,14 @@ export default function PracticeHub({ locale }: { locale: Locale }) {
             <span className="muted small">{p.dictationIntro}</span>
             {done('dictation') && <span className="story-read">✓ {p.doneMark}</span>}
           </Link>
+          <Link href={`/${locale}/pronounce/`} className={`card story-card ${done('pronounce') ? 'read' : ''}`}>
+            <span className="story-card-head">
+              <span className="story-num" aria-hidden>🎤</span>
+              <strong>{p.pronounce}</strong>
+            </span>
+            <span className="muted small">{p.pronounceIntro}</span>
+            {done('pronounce') && <span className="story-read">✓ {p.doneMark}</span>}
+          </Link>
         </div>
       </section>
       <section className="practice-section">
