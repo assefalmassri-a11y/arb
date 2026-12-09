@@ -7,7 +7,17 @@ export type Choice = { id: string; label: string; arabic: boolean };
 export type Step =
   | { type: 'learn'; word: Word }
   | { type: 'dialogue' }
-  | { type: 'choice'; prompt: 'whatMeans' | 'howSay' | 'whichLetter' | 'listenPick'; word: Word; show: string; showArabic: boolean; choices: Choice[]; answer: string }
+  | {
+      type: 'choice';
+      prompt: 'whatMeans' | 'howSay' | 'whichLetter' | 'listenPick';
+      /** Replaces the standard prompt text (Practice area questions). */
+      promptText?: string;
+      word: Word;
+      show: string;
+      showArabic: boolean;
+      choices: Choice[];
+      answer: string;
+    }
   | { type: 'match'; words: Word[] }
   /** Say a word aloud, hear yourself next to the recording. Not scored. */
   | { type: 'speak'; word: Word };

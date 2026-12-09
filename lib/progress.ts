@@ -118,6 +118,20 @@ export function completeStory(storyId: string): number {
   return first ? XP_STORY : 0;
 }
 
+/**
+ * Saves a Practice-area round (grammar topic, verb or number drill, level
+ * test) with the lessons, so it syncs the same way. Returns the points earned.
+ */
+export function completePractice(id: string, score: number, correct: number): number {
+  let p = loadProgress();
+  const earned = XP_LESSON + XP_CORRECT * correct;
+  p = addXp(p, earned);
+  const prev = p.lessons[id]?.best ?? 0;
+  p = { ...p, lessons: { ...p.lessons, [id]: { best: Math.max(prev, score), completedAt: Date.now() } } };
+  save(p);
+  return earned;
+}
+
 /** Best result kept for a written letter: traced over the guide, or written from memory. */
 export const WRITE_TRACED = 50;
 export const WRITE_MEMORY = 100;

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LOCALES, LOCALE_NAMES, t, type Locale } from '@/lib/i18n';
+import { tp } from '@/lib/i18n-practice';
 import { useProgress, dueWordIds, stats } from '@/lib/progress';
 import { BASE } from '@/lib/base';
 import { prepareOffline, useOffline } from '@/lib/offline';
@@ -24,6 +25,7 @@ export default function Header({ locale }: { locale: Locale }) {
     { href: `/${locale}/learn/`, label: d.learn },
     { href: `/${locale}/letters/`, label: d.letters },
     { href: `/${locale}/stories/`, label: d.stories },
+    { href: `/${locale}/practice/`, label: tp(locale).practice, also: ['grammar', 'verbs', 'dictation', 'mistakes'] },
     { href: `/${locale}/review/`, label: d.review, badge: due },
   ];
   return (
@@ -35,7 +37,7 @@ export default function Header({ locale }: { locale: Locale }) {
         </Link>
         <nav className="nav" aria-label="Main">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className={path.startsWith(n.href) ? 'active' : ''}>
+            <Link key={n.href} href={n.href} className={path.startsWith(n.href) || n.also?.some((x) => path.startsWith(`/${locale}/${x}/`)) ? 'active' : ''}>
               {n.label}
               {n.badge ? <span className="badge">{n.badge}</span> : null}
             </Link>
