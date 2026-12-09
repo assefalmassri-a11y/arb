@@ -6,14 +6,20 @@ import { supabase } from '@/lib/supabase';
 import { pull, push } from '@/lib/sync';
 import { resetProgress } from '@/lib/progress';
 import { useOffline } from '@/lib/offline';
+import { displayName } from '@/lib/auth';
+import PasswordSignIn from './PasswordSignIn';
+import ChangePassword from './ChangePassword';
+import AdminPanel from './AdminPanel';
 
-/** Sign-in by email link and two-way progress sync. Renders nothing without Supabase settings. */
+/** Sign-in (email link, or username + password) and two-way progress sync. Renders nothing without Supabase settings. */
 export default function Account({ locale }: { locale: Locale }) {
   const d = t(locale);
   const sb = supabase();
   const [session, setSession] = useState<Session | null>(null);
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sent' | 'ok' | 'error'>('idle');
+  const [withPassword, setWithPassword] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { online } = useOffline();
 
@@ -37,6 +43,12 @@ export default function Account({ locale }: { locale: Locale }) {
         .catch(() => setStatus('error'));
     };
     sync();
+    supabase()
+      ?.from('profiles')
+      .select('is_admin')
+      .eq('id', uid)
+      .maybeSingle()
+      .then(({ data }) => setIsAdmin(!!data?.is_admin));
     const onChange = () => {
       if (timer.current) clearTimeout(timer.current);
       if (!navigator.onLine) return;
@@ -57,8 +69,10 @@ export default function Account({ locale }: { locale: Locale }) {
       <section className="card account">
         <h2>{d.account}</h2>
         <p>
-          {d.signedInAs} <strong>{session.user.email}</strong>
+          {d.signedInAs} <strong dir="ltr">{displayName(session.user.email)}</strong>
+          {isAdmin && <span className="badge">{d.adminBadge}</span>}
         </p>
+        {isAdmin && <AdminPanel locale={locale} />}
         {!online ? (
           <p className="small">{d.syncOffline}</p>
         ) : (
@@ -71,6 +85,7 @@ export default function Account({ locale }: { locale: Locale }) {
           <button className="btn secondary" onClick={() => sb.auth.signOut()}>
             {d.signOut}
           </button>
+          <ChangePassword locale={locale} />
           <button
             className="linklike small"
             onClick={async () => {
@@ -91,7 +106,9 @@ export default function Account({ locale }: { locale: Locale }) {
   return (
     <section className="card account">
       <h2>{d.signIn}</h2>
-      {status === 'sent' ? (
+      {withPassword ? (
+        <PasswordSignIn locale={locale} />
+      ) : status === 'sent' ? (
         <p>{d.linkSent}</p>
       ) : (
         <form
@@ -115,6 +132,9 @@ export default function Account({ locale }: { locale: Locale }) {
           {status === 'error' && <p className="small">{d.syncError}</p>}
         </form>
       )}
+      <button className="linklike small" onClick={() => setWithPassword(!withPassword)}>
+        {withPassword ? d.useEmailLink : d.usePassword}
+      </button>
     </section>
   );
 }

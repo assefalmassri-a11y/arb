@@ -9,7 +9,7 @@ Learn Modern Standard Arabic (Fusha) from zero. A website and installable web ap
 - 30 lessons: greetings, the 28 letters, pronouns, vowel marks, numbers to 100, everyday vocabulary, market, restaurant, directions, verbs and a final review.
 - Exercises: learn cards, short dialogues, multiple choice both ways, match the pairs, letter sounds.
 - Missed questions come back at the end of the lesson; missed words come back in review.
-- Progress is saved on the device. With Supabase configured, learners can sign in by email link, sync across devices and delete their account.
+- Progress is saved on the device. With Supabase configured, learners can sign in by email link (or username and password), sync across devices and delete their account.
 - Installs like an app (install button on Android/desktop, Share → Add to Home Screen on iPhone) and works with no internet: the learner's language pages and all audio are saved on the first visit. Progress made offline syncs when the connection comes back.
 
 ## Run it
@@ -29,11 +29,22 @@ The build is a static export (`out/`), so it can be hosted on any static host (C
 ## Supabase (optional)
 
 1. Create a Supabase project.
-2. Run `supabase/migrations/20261201000000_init.sql` (SQL editor or `supabase db push`).
+2. Run the files in `supabase/migrations/` in order (SQL editor or `supabase db push`).
 3. Copy `.env.example` to `.env.local` and fill in the project URL and publishable key.
 4. In Supabase Auth settings, add your site URL to the redirect URLs.
 
 Without these settings the app runs in device-only mode and the sign-in box is hidden.
+
+### Admin and username accounts
+
+An account can have a username instead of an email: Supabase stores it as `<username>@arabic-with-me.local` (see `lib/auth.ts`), and the sign-in box has a "username and password" option. Admins (`profiles.is_admin`) see an overview of all learners; row-level security lets them read, not change, everyone's rows. Only the SQL editor can set `is_admin` or `username`; a trigger blocks it through the app. Any signed-in user can change their password from the account box.
+
+To make another admin, create the user in Supabase Auth (Dashboard → Authentication → Add user, email `<name>@arabic-with-me.local`, auto-confirm), then run:
+
+```sql
+update public.profiles set is_admin = true, username = '<name>'
+where id = (select id from auth.users where email = '<name>@arabic-with-me.local');
+```
 
 ## Where things are
 
@@ -50,6 +61,7 @@ Without these settings the app runs in device-only mode and the sign-in box is h
 | `lib/progress.ts` | Local progress, spaced-review schedule, points and streak |
 | `lib/audio.ts`, `public/audio/` | Recorded audio (see `docs/AUDIO.md`) |
 | `lib/sync.ts` | Supabase sync |
+| `lib/auth.ts` | Username sign-in (internal address) |
 | `lib/i18n.ts`, `lib/i18n-extra.ts` | Interface text (en, sv, ar, de, fr, ru, uk) |
 | `lib/translations/` | Lesson translations for de, fr, ru, uk, keyed by the English text |
 | `docs/plan/` | Original project plan |

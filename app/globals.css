@@ -335,6 +335,10 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
   width: 100%; font: inherit; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border);
   background: var(--surface-2); color: var(--text); min-height: 50px;
 }
+.account > .linklike { margin-top: 12px; }
+.admin-panel { background: var(--accent-soft); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; }
+.admin-panel h3 { margin: 0 0 6px; font-size: 1rem; }
+.admin-panel p { margin: 0; }
 
 .footer { color: var(--muted); font-size: 0.82rem; padding: 36px 16px; text-align: center; }
 
