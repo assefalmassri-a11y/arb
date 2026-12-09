@@ -62,7 +62,7 @@ export function meaningQuestion(word: Word, pool: Word[], gl: GlossLocale, rand:
   };
 }
 
-function sayQuestion(word: Word, pool: Word[], gl: GlossLocale, rand: () => number): Step {
+export function sayQuestion(word: Word, pool: Word[], gl: GlossLocale, rand: () => number): Step {
   const opts = shuffle([word, ...pickDistractors(word, pool, 3, rand)], rand);
   return {
     type: 'choice',

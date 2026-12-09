@@ -23,6 +23,7 @@ export default function Quiz({
   backHref,
   backLabel,
   end,
+  doneTitle,
 }: {
   locale: Locale;
   title: string;
@@ -34,6 +35,8 @@ export default function Quiz({
   backLabel: string;
   /** Extra content on the score screen (pass/fail, certificate link). */
   end?: (score: number) => ReactNode;
+  /** Heading on the score screen; "Practice complete" by default. */
+  doneTitle?: string;
 }) {
   const d = t(locale);
   const p = tp(locale);
@@ -56,7 +59,7 @@ export default function Quiz({
     return (
       <div className="lesson done-screen">
         <p className="eyebrow">{title}</p>
-        <h1>{p.practiceDone} 🎉</h1>
+        <h1>{doneTitle ?? `${p.practiceDone} 🎉`}</h1>
         <p className="score">
           {d.score}: <strong>{result.score}%</strong>
         </p>
