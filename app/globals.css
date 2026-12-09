@@ -335,6 +335,10 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
   width: 100%; font: inherit; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border);
   background: var(--surface-2); color: var(--text); min-height: 50px;
 }
+.account > .linklike { margin-top: 12px; }
+.admin-panel { background: var(--accent-soft); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; }
+.admin-panel h3 { margin: 0 0 6px; font-size: 1rem; }
+.admin-panel p { margin: 0; }
 
 .footer { color: var(--muted); font-size: 0.82rem; padding: 36px 16px; text-align: center; }
 
@@ -428,6 +432,14 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 .speak-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 8px; }
 .btn.mic { min-width: 200px; }
 
+/* Install and offline */
+.offline-card h2 { margin-top: 0; }
+.offline-line { display: flex; flex-direction: column; gap: 6px; margin-top: 12px !important; }
+.offline-line .btn { align-self: flex-start; }
+.offline-line.ok { color: var(--primary); font-weight: 600; }
+.offline-chip { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: var(--muted); color: var(--bg, #fff); }
+.offline-line .bar { flex: none; }
+.offline-card p + p { margin-top: 8px; }
 /* ---------- Stories ---------- */
 .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
 .story-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); transition: transform 0.15s, border-color 0.15s; }
@@ -495,3 +507,41 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 .write-link { display: inline-block; margin-top: 8px; color: var(--primary); font-weight: 600; text-decoration: none; }
 .write-link:hover { text-decoration: underline; }
 .write-card .feedback .write-next { flex-basis: 100%; margin-top: 0; }
+/* ───────────── Voice speed toggle ───────────── */
+.speed-btn {
+  min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  font: inherit; font-size: 0.9rem; font-weight: 700; transition: border-color 0.15s, background 0.15s;
+}
+.speed-btn:hover { border-color: var(--primary); }
+.speed-btn.on { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
+.speed-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.speed-value { direction: ltr; unicode-bidi: isolate; }
+@media (max-width: 640px) { .speed-btn { padding: 0 9px; } }
+
+/* ---------- Report button, reminder, admin ---------- */
+.report-btn {
+  border: 1px solid transparent; background: none; border-radius: 999px; width: 30px; height: 30px;
+  cursor: pointer; font-size: 0.9rem; color: var(--muted); vertical-align: middle; opacity: 0.6;
+}
+.report-btn:hover { opacity: 1; border-color: var(--border); }
+.report-btn.sent { color: var(--primary); opacity: 1; }
+.report-btn.error { color: var(--accent); opacity: 1; }
+.reminder-card h2 { margin-top: 0; }
+.reminder-card .hero-actions { align-items: center; margin-top: 12px; }
+.reminder-time select { font: inherit; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+.admin-panel .btn { margin-top: 10px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+.tab { font: inherit; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.table-scroll { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.admin-table th, .admin-table td { padding: 8px; border-bottom: 1px solid var(--border); text-align: start; white-space: nowrap; }
+.admin-table th { color: var(--muted); font-weight: 600; }
+.admin-table tr.idle, .report-list li.idle { opacity: 0.5; }
+.score-bar { display: inline-block; min-width: 90px; padding: 2px 8px; border-radius: 8px;
+  background: linear-gradient(90deg, var(--primary-soft) var(--score), transparent var(--score)); }
+.report-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.report-list li { border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; }
+.report-list p { margin: 6px 0; }
+.report-list .hero-actions { margin-top: 8px; align-items: center; }

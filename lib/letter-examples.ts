@@ -34,7 +34,7 @@ export const LETTER_EXAMPLES: Record<string, Record<PosKey, Ex>> = {
   م: { isolated: ['يو[م]', 'yawm', 'day', 'dag'], initial: ['[م]اء', 'māʾ', 'water', 'vatten'], medial: ['ش[م]س', 'shams', 'sun', 'sol'], final: ['قل[م]', 'qalam', 'pen', 'penna'] },
   ن: { isolated: ['دكّا[ن]', 'dukkān', 'small shop', 'liten affär'], initial: ['[ن]ار', 'nār', 'fire', 'eld'], medial: ['ب[ن]ت', 'bint', 'girl', 'flicka'], final: ['عي[ن]', 'ʿayn', 'eye', 'öga'] },
   ه: { isolated: ['انتبا[ه]', 'intibāh', 'attention', 'uppmärksamhet'], initial: ['[ه]نا', 'hunā', 'here', 'här'], medial: ['ق[ه]وة', 'qahwa', 'coffee', 'kaffe'], final: ['وج[ه]', 'wajh', 'face', 'ansikte'] },
-  و: { isolated: ['د[و]اء', 'dawāʾ', 'medicine', 'medicin'], initial: ['[و]رد', 'ward', 'roses', 'rosor'], medial: ['ي[و]م', 'yawm', 'day', 'dag'], final: ['حل[و]', 'ḥulw', 'sweet, nice', 'söt, fin'] },
+  و: { isolated: ['د[و]اء', 'dawāʾ', 'medicine', 'medicin'], initial: ['[و]رد', 'ward', 'roses', 'rosor'], medial: ['ي[و]م', 'yawm', 'day', 'dag'], final: ['حل[و]', 'ḥulw', 'sweet', 'söt'] },
   ي: { isolated: ['شا[ي]', 'shāy', 'tea', 'te'], initial: ['[ي]وم', 'yawm', 'day', 'dag'], medial: ['ب[ي]ت', 'bayt', 'house', 'hus'], final: ['كرس[ي]', 'kursī', 'chair', 'stol'] },
 };
 

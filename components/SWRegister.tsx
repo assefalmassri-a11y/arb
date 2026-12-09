@@ -1,12 +1,20 @@
 'use client';
 import { useEffect } from 'react';
-import { BASE } from '@/lib/base';
+import { initOffline } from '@/lib/offline';
+import { markStudiedToday } from '@/lib/reminder';
+import { loadProgress, stats } from '@/lib/progress';
 
+/** Starts offline support and install handling (see lib/offline.ts), and tells the
+ *  daily reminder (lib/reminder.ts) when the learner has already studied today. */
 export default function SWRegister() {
+  useEffect(() => initOffline(), []);
   useEffect(() => {
-    if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
-      navigator.serviceWorker.register(`${BASE}/sw.js`, { scope: `${BASE}/` }).catch(() => {});
-    }
+    const check = () => {
+      if (stats(loadProgress()).today > 0) markStudiedToday();
+    };
+    check();
+    window.addEventListener('awm-progress', check);
+    return () => window.removeEventListener('awm-progress', check);
   }, []);
   return null;
 }

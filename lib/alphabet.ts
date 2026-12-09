@@ -28,7 +28,7 @@ const L = (
 
 /** All 28 letters, in the order used by the curriculum. */
 export const ALPHABET: Letter[] = [
-  L('ا', 'ألف', 'alif', 'ā / a', false, ['Long “aa”, or carries a vowel at the start of a word', 'Långt ”aa”, eller bär en vokal i början av ord', 'ألف ممدودة، أو تحمل حركة في أول الكلمة'], ['أنا', 'ana', 'I', 'jag']),
+  L('ا', 'ألف', 'alif', 'ā / a', false, ['Long “aa”, or carries a vowel at the start of a word', 'Långt ”aa”, eller bär en vokal i början av ord', 'مدّ بالألف، أو تحمل الهمزة وحركتها في أول الكلمة'], ['أنا', 'ana', 'I', 'jag']),
   L('ب', 'باء', 'bāʾ', 'b', true, ['Like English b', 'Som svenskt b', 'مثل b'], ['بيت', 'bayt', 'house', 'hus']),
   L('ت', 'تاء', 'tāʾ', 't', true, ['Like English t', 'Som svenskt t', 'مثل t'], ['تفّاحة', 'tuffāḥa', 'apple', 'äpple']),
   L('ث', 'ثاء', 'thāʾ', 'th', true, ['“th” as in think', '”th” som engelska think', 'مثل th في كلمة think'], ['ثوم', 'thūm', 'garlic', 'vitlök']),
@@ -45,10 +45,10 @@ export const ALPHABET: Letter[] = [
   L('ض', 'ضاد', 'ḍād', 'ḍ', true, ['A heavy d', 'Ett tungt, mörkt d', 'دال مفخّمة'], ['ضوء', 'ḍawʾ', 'light', 'ljus']),
   L('ط', 'طاء', 'ṭāʾ', 'ṭ', true, ['A heavy t', 'Ett tungt, mörkt t', 'تاء مفخّمة'], ['طاولة', 'ṭāwila', 'table', 'bord']),
   L('ظ', 'ظاء', 'ẓāʾ', 'ẓ', true, ['A heavy “th” as in this', 'Ett tungt ”th” som i engelska this', 'ذال مفخّمة'], ['ظرف', 'ẓarf', 'envelope', 'kuvert']),
-  L('ع', 'عين', 'ʿayn', 'ʿ', true, ['A squeeze deep in the throat. Hard at first, keep listening', 'Ett tryck djupt i halsen. Svårt i början, fortsätt lyssna', 'صوت من عمق الحلق'], ['عائلة', 'ʿāʾila', 'family', 'familj']),
+  L('ع', 'عين', 'ʿayn', 'ʿ', true, ['A squeeze deep in the throat. Hard at first, keep listening', 'Ett tryck djupt i halsen. Svårt i början, fortsätt lyssna', 'صوت يخرج من وسط الحلق'], ['عائلة', 'ʿāʾila', 'family', 'familj']),
   L('غ', 'غين', 'ghayn', 'gh', true, ['Like a French r, gargled', 'Som ett franskt skorrande r', 'مثل r الفرنسية'], ['غرفة', 'ghurfa', 'room', 'rum']),
   L('ف', 'فاء', 'fāʾ', 'f', true, ['Like English f', 'Som svenskt f', 'مثل f'], ['فنجان', 'finjān', 'cup', 'kopp']),
-  L('ق', 'قاف', 'qāf', 'q', true, ['A deep k from the back of the throat', 'Ett djupt k långt bak i halsen', 'كاف عميقة من أقصى الحلق'], ['قهوة', 'qahwa', 'coffee', 'kaffe']),
+  L('ق', 'قاف', 'qāf', 'q', true, ['A deep k from the back of the throat', 'Ett djupt k långt bak i halsen', 'كاف عميقة من أقصى اللسان'], ['قهوة', 'qahwa', 'coffee', 'kaffe']),
   L('ك', 'كاف', 'kāf', 'k', true, ['Like English k', 'Som svenskt k', 'مثل k'], ['كتاب', 'kitāb', 'book', 'bok']),
   L('ل', 'لام', 'lām', 'l', true, ['Like English l', 'Som svenskt l', 'مثل l'], ['ليمون', 'laymūn', 'lemon', 'citron']),
   L('م', 'ميم', 'mīm', 'm', true, ['Like English m', 'Som svenskt m', 'مثل m'], ['ماء', 'māʾ', 'water', 'vatten']),
@@ -77,7 +77,7 @@ export function letterById(char: string) {
 /** Latin spelling key used across the course. Kept short and consistent. */
 export const LATIN_GUIDE: { sym: string; ar: string; en: string; sv: string }[] = [
   { sym: 'ā ī ū', ar: 'ا ي و', en: 'Long vowels: hold them a little longer', sv: 'Långa vokaler: håll ut dem lite längre' },
-  { sym: 'ay aw', ar: 'َي َو', en: 'Diphthongs, as in bayt “house” and yawm “day”', sv: 'Diftonger, som i bayt ”hus” och yawm ”dag”' },
+  { sym: 'ay aw', ar: 'ـَيْ ـَوْ', en: 'Diphthongs, as in bayt “house” and yawm “day”', sv: 'Diftonger, som i bayt ”hus” och yawm ”dag”' },
   { sym: 'a', ar: 'ـة', en: 'Final a for many feminine words (ghurfa)', sv: 'Slut-a i många feminina ord (ghurfa)' },
   { sym: 'ḥ', ar: 'ح', en: 'Breathy throat h', sv: 'Väsande h från halsen' },
   { sym: 'kh', ar: 'خ', en: 'ch as in “loch”', sv: 'ch som i ”Bach”' },

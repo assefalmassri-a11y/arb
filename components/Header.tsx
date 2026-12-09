@@ -1,11 +1,14 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LOCALES, LOCALE_NAMES, t, type Locale } from '@/lib/i18n';
 import { useProgress, dueWordIds, stats } from '@/lib/progress';
 import { BASE } from '@/lib/base';
+import { prepareOffline, useOffline } from '@/lib/offline';
 import ThemeToggle from './ThemeToggle';
+import SpeedToggle from './SpeedToggle';
 
 export default function Header({ locale }: { locale: Locale }) {
   const d = t(locale);
@@ -13,6 +16,9 @@ export default function Header({ locale }: { locale: Locale }) {
   const progress = useProgress();
   const due = progress ? dueWordIds(progress).length : 0;
   const streak = progress ? stats(progress).streak : 0;
+  const { online } = useOffline();
+  // Keep this language's lessons and the audio saved for offline use.
+  useEffect(() => prepareOffline(locale), [locale]);
   const rest = path.replace(/^\/(en|sv|ar|de|fr|ru|uk)(?=\/|$)/, '') || '/';
   const nav = [
     { href: `/${locale}/learn/`, label: d.learn },
@@ -36,11 +42,13 @@ export default function Header({ locale }: { locale: Locale }) {
           ))}
         </nav>
         <div className="header-tools">
+          {!online && <span className="offline-chip">{d.offlineNow}</span>}
           {streak > 0 && (
             <Link href={`/${locale}/learn/`} className="streak-chip" title={`${streak} ${d.streakDays}`}>
               🔥 {streak}
             </Link>
           )}
+          <SpeedToggle slowLabel={d.speedSlow} normalLabel={d.speedNormal} />
           <ThemeToggle label={d.theme} />
           <label className="lang-select">
           <span className="sr-only">{d.language}</span>
