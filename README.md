@@ -9,6 +9,7 @@ Learn Modern Standard Arabic (Fusha) from zero. A website and installable web ap
 - Practice area (`/<lang>/practice/`): short grammar topics (masculine/feminine, pronoun endings, sun and moon letters, dual and plural), 12 common verbs conjugated in the past and present with a drill, and numbers 1–100, telling the time, days and months with generated drills.
 - Dictation (`/<lang>/dictation/`): hear a word and write it with an on-screen Arabic keyboard (vowel marks optional). "My mistakes" (`/<lang>/mistakes/`) lists every word answered wrong in lessons, review or dictation until it is answered right twice.
 - Pronunciation check (`/<lang>/pronounce/`, and a 🎤 button on every "Say it out loud" lesson step): the browser's speech recognition (Web Speech API, `ar-SA`) writes down what the learner said and it is compared with the word, ignoring vowel marks and hamza/tāʾ marbūṭa spelling. Works in Chrome, Edge, Samsung Internet and Safari; Firefox shows a fallback message. Misses are not added to "My mistakes".
+- Levels (`lib/levels.ts`): the path is split into 3 levels, each ending with a 15-question test. Scoring 80% or more unlocks the next level and gives a printable certificate (`/<lang>/certificate/<n>/`). Accounts with all lessons unlocked skip the gate.
 - Letter writing practice: draw each letter with a finger or mouse, trace it first, then from memory; the drawing is checked against the letter's shape (`/<lang>/write/`).
 - 30 lessons: greetings, the 28 letters, pronouns, vowel marks, numbers to 100, everyday vocabulary, market, restaurant, directions, verbs and a final review.
 - Exercises: learn cards, short dialogues, multiple choice both ways, match the pairs, letter sounds.
@@ -43,7 +44,7 @@ Without these settings the app runs in device-only mode and the sign-in box is h
 
 An account can have a username instead of an email: Supabase stores it as `<username>@arabic-with-me.local` (see `lib/auth.ts`), and the sign-in box has a "username and password" option. Admins (`profiles.is_admin`) see an overview of all learners; row-level security lets them read, not change, everyone's rows. Only the SQL editor can set `is_admin` or `username`; a trigger blocks it through the app. Any signed-in user can change their password from the account box.
 
-To open every lesson for one account (a tester or teacher), set `profiles.unlock_all = true` in the SQL editor; the app reads it on sign-in.
+Signed-in learners can open every lesson; without an account lessons unlock one by one. (`profiles.unlock_all` is no longer used.)
 
 To make another admin, create the user in Supabase Auth (Dashboard → Authentication → Add user, email `<name>@arabic-with-me.local`, auto-confirm), then run:
 
@@ -68,6 +69,7 @@ where id = (select id from auth.users where email = '<name>@arabic-with-me.local
 | `lib/grammar.ts` | Practice topics: rules, vowelled examples, exercises |
 | `lib/verbs.ts` | Verbs and the past/present conjugation builder |
 | `lib/numbers.ts` | Numbers 1–100 and clock times in words |
+| `lib/levels.ts` | Levels, level tests and what they unlock |
 | `lib/dictation.ts` | Dictation word choice, spelling check, keyboard rows |
 | `lib/pronounce.ts` | Speech recognition wrapper, pronunciation scoring, drill word choice |
 | `lib/quiz.ts` | Builds Practice questions (topics, verb, number and time drills) |

@@ -35,6 +35,9 @@ export default function Account({ locale }: { locale: Locale }) {
   useEffect(() => {
     const uid = session?.user.id;
     if (!uid) return;
+    // Signed-in learners can open any lesson.
+    const p = loadProgress();
+    if (!p.unlockAll) save({ ...p, unlockAll: true });
     const sync = () => {
       if (!navigator.onLine) return;
       pull(uid)
@@ -86,7 +89,7 @@ export default function Account({ locale }: { locale: Locale }) {
             className="btn secondary"
             onClick={async () => {
               await sb.auth.signOut();
-              // "Open all lessons" belongs to the account, not the device.
+              // Open lessons belong to being signed in, not to the device.
               const p = loadProgress();
               if (p.unlockAll) save({ ...p, unlockAll: false });
             }}
