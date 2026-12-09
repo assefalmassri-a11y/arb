@@ -10,6 +10,7 @@ import { displayName } from '@/lib/auth';
 import PasswordSignIn from './PasswordSignIn';
 import ChangePassword from './ChangePassword';
 import AdminPanel from './AdminPanel';
+import Panel from './Panel';
 
 /** Sign-in (email link, or username + password) and two-way progress sync. Renders nothing without Supabase settings. */
 export default function Account({ locale }: { locale: Locale }) {
@@ -69,22 +70,28 @@ export default function Account({ locale }: { locale: Locale }) {
 
   if (session) {
     return (
-      <section className="card account">
-        <h2>{d.account}</h2>
-        <p>
-          {d.signedInAs} <strong dir="ltr">{displayName(session.user.email)}</strong>
-          {isAdmin && <span className="badge">{d.adminBadge}</span>}
-        </p>
+      <Panel
+        id="account"
+        icon={displayName(session.user.email).slice(0, 1).toUpperCase() || '👤'}
+        tone="good"
+        title={d.account}
+        status={
+          <>
+            <bdi>{displayName(session.user.email)}</bdi>
+            {isAdmin && <span className="badge">{d.adminBadge}</span>}
+          </>
+        }
+      >
         {isAdmin && <AdminPanel locale={locale} />}
         {!online ? (
-          <p className="small">{d.syncOffline}</p>
+          <p className="panel-note">{d.syncOffline}</p>
         ) : (
           <>
-            {status === 'ok' && <p className="small">{d.syncOk}</p>}
-            {status === 'error' && <p className="small">{d.syncError}</p>}
+            {status === 'ok' && <p className="panel-note good">✓ {d.syncOk}</p>}
+            {status === 'error' && <p className="panel-note warn">{d.syncError}</p>}
           </>
         )}
-        <div className="hero-actions">
+        <div className="panel-actions">
           <button
             className="btn secondary"
             onClick={async () => {
@@ -111,12 +118,11 @@ export default function Account({ locale }: { locale: Locale }) {
             {d.deleteAccount}
           </button>
         </div>
-      </section>
+      </Panel>
     );
   }
   return (
-    <section className="card account">
-      <h2>{d.signIn}</h2>
+    <Panel id="account" icon="👤" title={d.account} status={d.signIn}>
       {withPassword ? (
         <PasswordSignIn locale={locale} />
       ) : status === 'sent' ? (
@@ -146,6 +152,6 @@ export default function Account({ locale }: { locale: Locale }) {
       <button className="linklike small" onClick={() => setWithPassword(!withPassword)}>
         {withPassword ? d.useEmailLink : d.usePassword}
       </button>
-    </section>
+    </Panel>
   );
 }

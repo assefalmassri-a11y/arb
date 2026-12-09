@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { t, type Locale } from '@/lib/i18n';
+import Panel from './Panel';
 import { canNotify, disableNotify, downloadCalendar, enableNotify, loadReminder } from '@/lib/reminder';
 
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
@@ -20,10 +21,14 @@ export default function ReminderCard({ locale }: { locale: Locale }) {
     canNotify().then(setSupported);
   }, []);
   return (
-    <section className="card reminder-card">
-      <h2>⏰ {d.reminderTitle}</h2>
-      <p className="small">{d.reminderIntro}</p>
-      <div className="hero-actions">
+    <Panel
+      id="reminder"
+      icon="⏰"
+      tone={notify ? 'good' : 'neutral'}
+      title={d.reminderTitle}
+      status={notify ? `${d.notifyActive} · ${String(hour).padStart(2, '0')}:00` : d.reminderIntro}
+    >
+      <div className="panel-actions">
         <label className="reminder-time">
           {d.reminderTime}{' '}
           <select value={hour} onChange={(e) => setHour(Number(e.target.value))} dir="ltr">
@@ -51,8 +56,7 @@ export default function ReminderCard({ locale }: { locale: Locale }) {
             </button>
           ))}
       </div>
-      {notify && <p className="small">{d.notifyActive}</p>}
-      {supported === false && <p className="small muted">{d.notifyUnsupported}</p>}
-    </section>
+      {supported === false && <p className="panel-note">{d.notifyUnsupported}</p>}
+    </Panel>
   );
 }

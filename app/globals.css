@@ -338,14 +338,12 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 .guide td.ar { font-size: 1.4rem; }
 
 /* ───────────── Account ───────────── */
-.account p { margin: 0 0 10px; }
 .signin { display: flex; gap: 10px; flex-wrap: wrap; }
 .signin label { flex: 1 1 220px; }
 .signin input {
   width: 100%; font: inherit; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border);
   background: var(--surface-2); color: var(--text); min-height: 50px;
 }
-.account > .linklike { margin-top: 12px; }
 .admin-panel { background: var(--accent-soft); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; }
 .admin-panel h3 { margin: 0 0 6px; font-size: 1rem; }
 .admin-panel p { margin: 0; }
@@ -537,8 +535,6 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 .report-btn:hover { opacity: 1; border-color: var(--border); }
 .report-btn.sent { color: var(--primary); opacity: 1; }
 .report-btn.error { color: var(--accent); opacity: 1; }
-.reminder-card h2 { margin-top: 0; }
-.reminder-card .hero-actions { align-items: center; margin-top: 12px; }
 .reminder-time select { font: inherit; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
 .admin-panel .btn { margin-top: 10px; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
@@ -555,3 +551,35 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 .report-list li { border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; }
 .report-list p { margin: 6px 0; }
 .report-list .hero-actions { margin-top: 8px; align-items: center; }
+
+/* ---------- Collapsible panel (account, reminder) ---------- */
+.panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); margin-bottom: 12px; overflow: hidden; transition: box-shadow 0.2s, border-color 0.2s;
+}
+.panel:hover, .panel.open { box-shadow: var(--shadow); }
+.panel.open { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+.panel-head {
+  all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; cursor: pointer; min-height: 64px;
+}
+.panel-head:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; border-radius: var(--radius); }
+.panel-icon {
+  flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  font-size: 1.1rem; font-weight: 700; background: var(--surface-2); color: var(--text);
+}
+.panel-icon.good { background: var(--primary-soft); color: var(--primary); }
+.panel-icon.warn { background: var(--accent-soft); color: var(--accent); }
+.panel-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.panel-title { font-weight: 700; color: var(--text); }
+.panel-status { font-size: 0.86rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel-chevron { flex: none; color: var(--muted); display: grid; transition: transform 0.2s; }
+.panel.open .panel-chevron { transform: rotate(180deg); color: var(--primary); }
+.panel-body { padding: 4px 18px 18px; border-top: 1px solid var(--border); padding-top: 16px; }
+.panel-body > * + * { margin-top: 12px; }
+.panel-note { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.panel-note.good { color: var(--primary); }
+.panel-note.warn { color: var(--accent); }
+.panel-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.panel .linklike { margin-top: 0; }
+.panel .admin-panel { margin: 0; }
