@@ -93,10 +93,18 @@ function speak(text: string) {
 
 let current: HTMLAudioElement | null = null;
 
-/** Plays the recording for id, or reads `text` with the device voice. */
-export async function playAudio(id: string, text: string) {
+/** Stops whatever is playing. */
+export function stopAudio() {
   current?.pause();
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+}
+
+/**
+ * Plays the recording for id, or reads `text` with the device voice.
+ * With `untilEnd` it resolves when playback ends or is stopped, not when it starts.
+ */
+export async function playAudio(id: string, text: string, untilEnd = false) {
+  stopAudio();
   const url = audioUrl(id);
   if (!url) {
     if (hasDeviceVoice()) await speak(text);
@@ -105,7 +113,15 @@ export async function playAudio(id: string, text: string) {
   // Fetched as a whole file so the offline cache can keep it.
   const res = await fetch(url);
   const src = URL.createObjectURL(await res.blob());
-  current = new Audio(src);
-  current.onended = () => URL.revokeObjectURL(src);
-  await current.play();
+  const audio = new Audio(src);
+  current = audio;
+  const finished = new Promise<void>((resolve) => {
+    audio.onended = () => {
+      URL.revokeObjectURL(src);
+      resolve();
+    };
+    audio.onpause = () => resolve();
+  });
+  await audio.play();
+  if (untilEnd) await finished;
 }

@@ -45,6 +45,8 @@ To generate again (for example after adding lessons):
    `scripts/tts/overrides.json` holds what the voice should say when it differs
    from the text shown (vowel marks such as كتابُكَ; letters say their name, then
    their sound with fatḥa: "باء، بَ"; marks say their name, then an example).
+   Story sentences are generated the same way (ids `story-…`); `«»` quotes are
+   dropped from the spoken text.
    Add an id regex to redo only some items: `prepare.mjs <items.json> '^(letter|m)-'`.
 2. Generate each batch's `prompt` as one recording and note its download link
    and word timestamps.
@@ -58,6 +60,9 @@ To generate again (for example after adding lessons):
 
 - 🔊 on word cards, letter cards, dialogue lines and the example words on the
   letters page (`ex-<latin>`, e.g. `ex-halib.mp3`).
+- 🔊 on every story sentence, and **Play the story** reads them in turn
+  (`<storyId>.s<index>`, e.g. `story-market.s0.mp3`). A tapped word in a story
+  is read by the device voice (no file).
 - **Listening** ("What did you hear?"): up to 3 per lesson, for words that
   have a recording or when the device has an Arabic voice.
 - **Speaking**: one word per phrase lesson. The learner records themselves

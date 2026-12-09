@@ -146,6 +146,17 @@ const en = {
   speakCompare: 'Play both and compare. Try again until they sound alike.',
   speakSelf: 'Play it back and compare with the Latin spelling.',
   skip: 'Skip',
+  stories: 'Stories',
+  storiesIntro: 'Short, easy stories in Standard Arabic with audio. Tap any word to see what it means.',
+  playStory: 'Play the story',
+  stopStory: 'Stop',
+  tapWord: 'Tap a word to see its meaning.',
+  finishStory: 'I read the story',
+  storyRead: 'Read',
+  allStories: 'All stories',
+  sentences: 'sentences',
+  earned: 'points earned',
+  closeWord: 'Close',
 };
 
 export type Dict = typeof en;
@@ -253,6 +264,17 @@ const sv: Dict = {
   speakCompare: 'Spela båda och jämför. Försök igen tills de låter lika.',
   speakSelf: 'Lyssna och jämför med den latinska stavningen.',
   skip: 'Hoppa över',
+  stories: 'Berättelser',
+  storiesIntro: 'Korta, lätta berättelser på standardarabiska med ljud. Tryck på ett ord för att se vad det betyder.',
+  playStory: 'Spela upp berättelsen',
+  stopStory: 'Stoppa',
+  tapWord: 'Tryck på ett ord för att se vad det betyder.',
+  finishStory: 'Jag har läst berättelsen',
+  storyRead: 'Läst',
+  allStories: 'Alla berättelser',
+  sentences: 'meningar',
+  earned: 'poäng',
+  closeWord: 'Stäng',
 };
 
 const ar: Dict = {
@@ -357,6 +379,17 @@ const ar: Dict = {
   speakCompare: 'استمع إلى الاثنين وقارن. حاول حتى يتشابها.',
   speakSelf: 'استمع إلى نفسك وقارن مع النطق اللاتيني.',
   skip: 'تخطَّ',
+  stories: 'قصص',
+  storiesIntro: 'قصص قصيرة وسهلة بالعربية الفصحى مع الصوت. انقر على أي كلمة لترى معناها.',
+  playStory: 'استمع إلى القصة',
+  stopStory: 'إيقاف',
+  tapWord: 'انقر على كلمة لترى معناها.',
+  finishStory: 'قرأتُ القصة',
+  storyRead: 'مقروءة',
+  allStories: 'كل القصص',
+  sentences: 'جمل',
+  earned: 'نقطة',
+  closeWord: 'إغلاق',
 };
 
 const DICTS: Record<Locale, Dict> = { en, sv, ar, de, fr, ru, uk };

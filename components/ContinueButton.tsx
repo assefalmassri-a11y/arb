@@ -7,7 +7,7 @@ import { useProgress } from '@/lib/progress';
 export default function ContinueButton({ locale }: { locale: Locale }) {
   const d = t(locale);
   const p = useProgress();
-  const started = p && Object.keys(p.lessons).length > 0;
+  const started = p && LESSONS.some((l) => p.lessons[l.id]);
   const next = p ? LESSONS.find((l) => !p.lessons[l.id]) ?? LESSONS[LESSONS.length - 1] : LESSONS[0];
   return (
     <Link href={started ? `/${locale}/lesson/${next.id}/` : `/${locale}/lesson/${LESSONS[0].id}/`} className="btn primary">

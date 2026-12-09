@@ -51,6 +51,7 @@ export function save(p: Progress) {
 export const DAILY_GOAL = 30;
 export const XP_LESSON = 10;
 export const XP_CORRECT = 2;
+export const XP_STORY = 10;
 
 export function dayKey(t = Date.now()): string {
   const d = new Date(t);
@@ -101,6 +102,19 @@ export function completeLesson(lessonId: string, score: number, results: Record<
   }
   save(p);
   return earned;
+}
+
+/**
+ * Marks a story as read (kept with the lessons, so it syncs the same way).
+ * Points only the first time. Returns the points earned.
+ */
+export function completeStory(storyId: string): number {
+  let p = loadProgress();
+  const first = !p.lessons[storyId];
+  if (first) p = addXp(p, XP_STORY);
+  p = { ...p, lessons: { ...p.lessons, [storyId]: { best: 100, completedAt: Date.now() } } };
+  save(p);
+  return first ? XP_STORY : 0;
 }
 
 export function recordReview(wordId: string, correct: boolean) {
