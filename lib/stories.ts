@@ -113,7 +113,7 @@ export const STORIES: Story[] = [
   story(
     'rain',
     { en: 'A rainy day', sv: 'En regnig dag', ar: 'يوم ممطر' },
-    { en: 'Omar shares his umbrella.', sv: 'Omar delar sitt paraply.', ar: 'عمر يشارك مظلته.' },
+    { en: 'Omar shares his umbrella.', sv: 'Omar delar sitt paraply.', ar: 'عمر يتقاسم مظلّته مع صديقه.' },
     [
       s('اِسْتَيْقَظَ عُمَرُ مُبَكِّرًا.', 'istayqaẓa ʿumaru mubakkiran.', 'Omar woke up early.', 'Omar vaknade tidigt.'),
       s('نَظَرَ مِنَ النَّافِذَةِ فَرَأَى المَطَرَ.', 'naẓara mina n-nāfidhati fa-raʾā l-maṭara.', 'He looked out of the window and saw the rain.', 'Han tittade ut genom fönstret och såg regnet.'),
