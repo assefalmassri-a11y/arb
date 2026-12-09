@@ -8,6 +8,7 @@ import { useProgress, dueWordIds, stats } from '@/lib/progress';
 import { BASE } from '@/lib/base';
 import { prepareOffline, useOffline } from '@/lib/offline';
 import ThemeToggle from './ThemeToggle';
+import SpeedToggle from './SpeedToggle';
 
 export default function Header({ locale }: { locale: Locale }) {
   const d = t(locale);
@@ -47,6 +48,7 @@ export default function Header({ locale }: { locale: Locale }) {
               🔥 {streak}
             </Link>
           )}
+          <SpeedToggle slowLabel={d.speedSlow} normalLabel={d.speedNormal} />
           <ThemeToggle label={d.theme} />
           <label className="lang-select">
           <span className="sr-only">{d.language}</span>

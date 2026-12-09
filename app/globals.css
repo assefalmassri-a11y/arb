@@ -473,3 +473,15 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 @media (max-width: 640px) {
   .story-line-ar p { font-size: 1.55rem; }
 }
+
+/* ───────────── Voice speed toggle ───────────── */
+.speed-btn {
+  min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  font: inherit; font-size: 0.9rem; font-weight: 700; transition: border-color 0.15s, background 0.15s;
+}
+.speed-btn:hover { border-color: var(--primary); }
+.speed-btn.on { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
+.speed-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.speed-value { direction: ltr; unicode-bidi: isolate; }
+@media (max-width: 640px) { .speed-btn { padding: 0 9px; } }
