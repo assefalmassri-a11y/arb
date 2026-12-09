@@ -6,6 +6,7 @@ import { LIFE_LESSONS } from '@/lib/lessons-life';
 import { useProgress, resetProgress } from '@/lib/progress';
 import Account from './Account';
 import OfflineCard from './OfflineCard';
+import ReminderCard from './ReminderCard';
 import Stats from './Stats';
 
 export default function LessonPath({ locale }: { locale: Locale }) {
@@ -17,6 +18,7 @@ export default function LessonPath({ locale }: { locale: Locale }) {
       <Stats locale={locale} />
       <Account locale={locale} />
       <OfflineCard locale={locale} />
+      <ReminderCard locale={locale} />
       <ol className="path">
         {LESSONS.map((l, i) => {
           const rec = p?.lessons[l.id];

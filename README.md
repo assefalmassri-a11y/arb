@@ -7,6 +7,7 @@ Learn Modern Standard Arabic (Fusha) from zero. A website and installable web ap
 - Landing page, lesson path, lesson player, alphabet page and spaced review.
 - Short stories in Fusha with audio: every word can be tapped for its meaning (`/<lang>/stories/`).
 - Practice area (`/<lang>/practice/`): short grammar topics (masculine/feminine, pronoun endings, sun and moon letters, dual and plural), 12 common verbs conjugated in the past and present with a drill, and numbers 1–100, telling the time, days and months with generated drills.
+- Letter writing practice: draw each letter with a finger or mouse, trace it first, then from memory; the drawing is checked against the letter's shape (`/<lang>/write/`).
 - 30 lessons: greetings, the 28 letters, pronouns, vowel marks, numbers to 100, everyday vocabulary, market, restaurant, directions, verbs and a final review.
 - Exercises: learn cards, short dialogues, multiple choice both ways, match the pairs, letter sounds.
 - Missed questions come back at the end of the lesson; missed words come back in review.
@@ -58,6 +59,7 @@ where id = (select id from auth.users where email = '<name>@arabic-with-me.local
 | `lib/alphabet.ts` | 28 letters, shapes, Latin spelling guide |
 | `lib/letter-examples.ts` | Example word for each letter position |
 | `lib/stories.ts` | Short stories: sentences, translations, word glossary |
+| `lib/tracing.ts` | Writing practice: draws the letter and checks a drawing against it |
 | `lib/exercises.ts` | Builds the exercise steps for a lesson |
 | `lib/grammar.ts` | Practice topics: rules, vowelled examples, exercises |
 | `lib/verbs.ts` | Verbs and the past/present conjugation builder |

@@ -52,6 +52,7 @@ export const DAILY_GOAL = 30;
 export const XP_LESSON = 10;
 export const XP_CORRECT = 2;
 export const XP_STORY = 10;
+export const XP_WRITE = 2;
 
 export function dayKey(t = Date.now()): string {
   const d = new Date(t);
@@ -129,6 +130,25 @@ export function completePractice(id: string, score: number, correct: number): nu
   p = { ...p, lessons: { ...p.lessons, [id]: { best: Math.max(prev, score), completedAt: Date.now() } } };
   save(p);
   return earned;
+}
+
+/** Best result kept for a written letter: traced over the guide, or written from memory. */
+export const WRITE_TRACED = 50;
+export const WRITE_MEMORY = 100;
+
+/**
+ * Saves a letter written correctly (kept with the lessons, like stories).
+ * Points only when it beats the best so far. Returns the points earned.
+ */
+export function completeWriting(writeId: string, fromMemory: boolean): number {
+  let p = loadProgress();
+  const score = fromMemory ? WRITE_MEMORY : WRITE_TRACED;
+  const prev = p.lessons[writeId]?.best ?? 0;
+  if (score <= prev) return 0;
+  p = addXp(p, XP_WRITE);
+  p = { ...p, lessons: { ...p.lessons, [writeId]: { best: score, completedAt: Date.now() } } };
+  save(p);
+  return XP_WRITE;
 }
 
 export function recordReview(wordId: string, correct: boolean) {

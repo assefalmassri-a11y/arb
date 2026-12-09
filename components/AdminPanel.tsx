@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { t, type Locale } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 
@@ -23,6 +24,9 @@ export default function AdminPanel({ locale }: { locale: Locale }) {
           {d.adminLearners}: <strong>{counts.learners}</strong> · {d.adminLessons}: <strong>{counts.lessons}</strong>
         </p>
       )}
+      <Link href={`/${locale}/admin/`} className="btn secondary">
+        {d.adminOpen}
+      </Link>
     </div>
   );
 }
