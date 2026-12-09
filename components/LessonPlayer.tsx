@@ -6,6 +6,7 @@ import { lessonById, ALL_WORDS, LESSONS } from '@/lib/lessons';
 import { buildSteps, type Step } from '@/lib/exercises';
 import Stats from './Stats';
 import AudioButton from './AudioButton';
+import ReportButton from './ReportButton';
 import SpeakPractice from './SpeakPractice';
 import { lineAudioId } from '@/lib/audio';
 import { completeLesson, setPrefs, useProgress } from '@/lib/progress';
@@ -148,7 +149,8 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
             {lesson.dialogue.map((line, i) => (
               <div key={i} className={`bubble ${line.speaker === 'A' ? 'a' : 'b'}`}>
                 <div className="ar" lang="ar" dir="rtl">
-                  {line.ar} <AudioButton id={lineAudioId(lesson.id, i)} text={line.ar} label={d.play} />
+                  {line.ar} <AudioButton id={lineAudioId(lesson.id, i)} text={line.ar} label={d.play} />{' '}
+                  <ReportButton itemId={lineAudioId(lesson.id, i)} locale={locale} />
                 </div>
                 {showLatin && <div className="latin small">{line.latin}</div>}
                 {showGloss && <div className="gloss small">{tx(line, gl)}</div>}
