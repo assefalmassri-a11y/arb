@@ -157,6 +157,17 @@ const en = {
   updateReady: 'A new version is ready.',
   updateNow: 'Update',
   syncOffline: 'You are offline. Progress is saved on this device and syncs when you are back online.',
+  stories: 'Stories',
+  storiesIntro: 'Short, easy stories in Standard Arabic with audio. Tap any word to see what it means.',
+  playStory: 'Play the story',
+  stopStory: 'Stop',
+  tapWord: 'Tap a word to see its meaning.',
+  finishStory: 'I read the story',
+  storyRead: 'Read',
+  allStories: 'All stories',
+  sentences: 'sentences',
+  earned: 'points earned',
+  closeWord: 'Close',
 };
 
 export type Dict = typeof en;
@@ -275,6 +286,17 @@ const sv: Dict = {
   updateReady: 'En ny version finns.',
   updateNow: 'Uppdatera',
   syncOffline: 'Du är offline. Framstegen sparas på den här enheten och synkas när du är online igen.',
+  stories: 'Berättelser',
+  storiesIntro: 'Korta, lätta berättelser på standardarabiska med ljud. Tryck på ett ord för att se vad det betyder.',
+  playStory: 'Spela upp berättelsen',
+  stopStory: 'Stoppa',
+  tapWord: 'Tryck på ett ord för att se vad det betyder.',
+  finishStory: 'Jag har läst berättelsen',
+  storyRead: 'Läst',
+  allStories: 'Alla berättelser',
+  sentences: 'meningar',
+  earned: 'poäng',
+  closeWord: 'Stäng',
 };
 
 const ar: Dict = {
@@ -390,6 +412,17 @@ const ar: Dict = {
   updateReady: 'نسخة جديدة جاهزة.',
   updateNow: 'حدّث',
   syncOffline: 'أنت غير متصل. تقدّمك محفوظ على هذا الجهاز وسيُزامَن عند عودة الاتصال.',
+  stories: 'قصص',
+  storiesIntro: 'قصص قصيرة وسهلة بالعربية الفصحى مع الصوت. انقر على أي كلمة لترى معناها.',
+  playStory: 'استمع إلى القصة',
+  stopStory: 'إيقاف',
+  tapWord: 'انقر على كلمة لترى معناها.',
+  finishStory: 'قرأتُ القصة',
+  storyRead: 'مقروءة',
+  allStories: 'كل القصص',
+  sentences: 'جمل',
+  earned: 'نقطة',
+  closeWord: 'إغلاق',
 };
 
 const DICTS: Record<Locale, Dict> = { en, sv, ar, de, fr, ru, uk };

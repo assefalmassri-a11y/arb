@@ -22,6 +22,7 @@ export default function Header({ locale }: { locale: Locale }) {
   const nav = [
     { href: `/${locale}/learn/`, label: d.learn },
     { href: `/${locale}/letters/`, label: d.letters },
+    { href: `/${locale}/stories/`, label: d.stories },
     { href: `/${locale}/review/`, label: d.review, badge: due },
   ];
   return (

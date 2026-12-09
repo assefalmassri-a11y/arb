@@ -116,6 +116,17 @@ export const de: Dict = {
   updateReady: 'Eine neue Version ist bereit.',
   updateNow: 'Aktualisieren',
   syncOffline: 'Du bist offline. Dein Fortschritt wird auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist.',
+  stories: 'Geschichten',
+  storiesIntro: 'Kurze, leichte Geschichten auf Hocharabisch mit Audio. Tippe auf ein Wort, um seine Bedeutung zu sehen.',
+  playStory: 'Geschichte abspielen',
+  stopStory: 'Stopp',
+  tapWord: 'Tippe auf ein Wort, um seine Bedeutung zu sehen.',
+  finishStory: 'Ich habe die Geschichte gelesen',
+  storyRead: 'Gelesen',
+  allStories: 'Alle Geschichten',
+  sentences: 'Sätze',
+  earned: 'Punkte',
+  closeWord: 'Schließen',
 };
 
 export const fr: Dict = {
@@ -232,6 +243,17 @@ export const fr: Dict = {
   updateReady: 'Une nouvelle version est prête.',
   updateNow: 'Mettre à jour',
   syncOffline: 'Tu es hors ligne. Ta progression est enregistrée sur cet appareil et sera synchronisée à ton retour en ligne.',
+  stories: 'Histoires',
+  storiesIntro: 'De courtes histoires faciles en arabe standard, avec audio. Touchez un mot pour voir ce qu’il veut dire.',
+  playStory: 'Écouter l’histoire',
+  stopStory: 'Arrêter',
+  tapWord: 'Touchez un mot pour voir ce qu’il veut dire.',
+  finishStory: 'J’ai lu l’histoire',
+  storyRead: 'Lue',
+  allStories: 'Toutes les histoires',
+  sentences: 'phrases',
+  earned: 'points',
+  closeWord: 'Fermer',
 };
 
 export const ru: Dict = {
@@ -348,6 +370,17 @@ export const ru: Dict = {
   updateReady: 'Доступна новая версия.',
   updateNow: 'Обновить',
   syncOffline: 'Вы не в сети. Прогресс сохранён на этом устройстве и синхронизируется, когда сеть вернётся.',
+  stories: 'Рассказы',
+  storiesIntro: 'Короткие лёгкие рассказы на литературном арабском с аудио. Нажмите на слово, чтобы увидеть его значение.',
+  playStory: 'Слушать рассказ',
+  stopStory: 'Стоп',
+  tapWord: 'Нажмите на слово, чтобы увидеть его значение.',
+  finishStory: 'Я прочитал(а) рассказ',
+  storyRead: 'Прочитано',
+  allStories: 'Все рассказы',
+  sentences: 'предложений',
+  earned: 'очков',
+  closeWord: 'Закрыть',
 };
 
 export const uk: Dict = {
@@ -464,4 +497,15 @@ export const uk: Dict = {
   updateReady: 'Доступна нова версія.',
   updateNow: 'Оновити',
   syncOffline: 'Ви не в мережі. Прогрес збережено на цьому пристрої, він синхронізується, коли мережа повернеться.',
+  stories: 'Оповідання',
+  storiesIntro: 'Короткі легкі оповідання літературною арабською з аудіо. Натисніть на слово, щоб побачити його значення.',
+  playStory: 'Слухати оповідання',
+  stopStory: 'Стоп',
+  tapWord: 'Натисніть на слово, щоб побачити його значення.',
+  finishStory: 'Я прочитав(ла) оповідання',
+  storyRead: 'Прочитано',
+  allStories: 'Усі оповідання',
+  sentences: 'речень',
+  earned: 'балів',
+  closeWord: 'Закрити',
 };

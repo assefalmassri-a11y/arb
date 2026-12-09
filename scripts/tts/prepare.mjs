@@ -11,7 +11,7 @@ function speech(item) {
   let t = overrides[item.id] ?? item.ar;
   const letter = t.match(/^\S+ \((.+)\)$/); // "ب (باء)" -> the letter's name
   if (letter) t = letter[1];
-  t = t.replace(/[٠-٩]+/g, '').replace(/\s*\/\s*/g, '، ').replace(/…/g, '...').trim();
+  t = t.replace(/[«»]/g, '').replace(/[٠-٩]+/g, '').replace(/\s*\/\s*/g, '، ').replace(/…/g, '...').trim();
   return /[.!?؟…]$/.test(t) ? t : t + '.';
 }
 
