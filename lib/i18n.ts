@@ -2,6 +2,10 @@ import deTr from './translations/de.json';
 import frTr from './translations/fr.json';
 import ruTr from './translations/ru.json';
 import ukTr from './translations/uk.json';
+import dePr from './translations/practice/de.json';
+import frPr from './translations/practice/fr.json';
+import ruPr from './translations/practice/ru.json';
+import ukPr from './translations/practice/uk.json';
 import { de, fr, ru, uk } from './i18n-extra';
 
 export const LOCALES = ['en', 'sv', 'ar', 'de', 'fr', 'ru', 'uk'] as const;
@@ -19,8 +23,16 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   uk: 'Українська',
 };
 
-/** Lesson content is written in en/sv (and sometimes ar); other languages are keyed by the English text. */
-const CONTENT: Partial<Record<Locale, Record<string, string>>> = { de: deTr, fr: frTr, ru: ruTr, uk: ukTr };
+/**
+ * Lesson content is written in en/sv (and sometimes ar); other languages are keyed by the English text.
+ * translations/practice/ holds the Practice area's content (grammar, verbs, numbers and time).
+ */
+const CONTENT: Partial<Record<Locale, Record<string, string>>> = {
+  de: { ...deTr, ...dePr },
+  fr: { ...frTr, ...frPr },
+  ru: { ...ruTr, ...ruPr },
+  uk: { ...ukTr, ...ukPr },
+};
 
 type Texts = { en: string; sv?: string; ar?: string };
 

@@ -29,7 +29,7 @@ export default function ChoiceQuestion({
   }, [listening, step.word]);
   return (
     <div className="question">
-      <p className="eyebrow">{d[step.prompt]}</p>
+      <p className="eyebrow">{step.promptText ?? d[step.prompt]}</p>
       {listening ? (
         <div className="listen-prompt">
           <AudioButton id={step.word.id} text={spokenText(step.word)} label={d.play} big />
@@ -44,7 +44,7 @@ export default function ChoiceQuestion({
           {step.show}
         </div>
       )}
-      {step.showArabic && showLatin && step.prompt === 'whatMeans' && <div className="latin">{step.word.latin}</div>}
+      {step.showArabic && showLatin && step.prompt === 'whatMeans' && step.word.latin && <div className="latin">{step.word.latin}</div>}
       <div className="choices" role="radiogroup">
         {step.choices.map((c, i) => {
           const state = !answered ? '' : c.id === step.answer ? 'right' : c.id === picked ? 'wrong' : 'dim';
