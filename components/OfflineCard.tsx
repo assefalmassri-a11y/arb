@@ -1,21 +1,30 @@
 'use client';
 import { t, type Locale } from '@/lib/i18n';
+import Panel from './Panel';
 import { applyUpdate, installApp, prepareOffline, useOffline } from '@/lib/offline';
 
-/** Install button and offline download status. Hidden when there is nothing to say. */
+/** Install button and offline download status, in a panel that opens and closes. */
 export default function OfflineCard({ locale }: { locale: Locale }) {
   const d = t(locale);
   const s = useOffline();
   const pct = s.progress ? Math.round((s.progress.done / s.progress.total) * 100) : 0;
   const showInstall = !s.installed;
+  const status = s.updateReady
+    ? d.updateReady
+    : s.progress
+      ? `${d.offlineSaving} · ${pct}%`
+      : s.ready
+        ? d.offlineReady
+        : showInstall
+          ? d.installBody
+          : undefined;
   return (
-    <section className="card offline-card">
+    <Panel id="offline" icon="📲" tone={s.updateReady ? 'warn' : s.ready ? 'good' : 'neutral'} title={showInstall ? d.installApp : d.offlineReady} status={status}>
       {showInstall && (
         <>
-          <h2>📲 {d.installApp}</h2>
-          <p>{d.installBody}</p>
+          <p className="panel-note">{d.installBody}</p>
           {s.canInstall ? (
-            <div className="hero-actions">
+            <div className="panel-actions">
               <button className="btn primary" onClick={() => installApp()}>
                 {d.installApp}
               </button>
@@ -42,9 +51,7 @@ export default function OfflineCard({ locale }: { locale: Locale }) {
             <span style={{ width: `${pct}%` }} />
           </div>
         </div>
-      ) : s.ready ? (
-        <p className="offline-line small ok">{d.offlineReady}</p>
-      ) : s.failed ? (
+      ) : s.ready ? null : s.failed ? (
         <p className="offline-line small">{d.offlineFailed}</p>
       ) : s.online ? (
         <p className="offline-line">
@@ -53,6 +60,6 @@ export default function OfflineCard({ locale }: { locale: Locale }) {
           </button>
         </p>
       ) : null}
-    </section>
+    </Panel>
   );
 }
