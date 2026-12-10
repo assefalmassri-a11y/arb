@@ -82,3 +82,11 @@ To generate again (for example after adding lessons):
 - **Speaking**: one word per phrase lesson. The learner records themselves
   and plays it next to the recording (or the Latin spelling when there
   is none yet). Self-check only, never scored, and can be skipped.
+
+## Learn to read
+
+`lib/reading.ts` reuses a recording whenever the exact text already has one:
+letter sounds (`snd-…`), grammar examples (`gr-…`) and story sentences
+(`story-…`). The other items (ids `rd-<step>.<i>`, about 30 short words and
+two sentences) use the device voice until they are recorded or generated;
+they are listed on the recording page under "Learn to read".

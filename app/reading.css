@@ -1,0 +1,30 @@
+/* Learn to read: the step path and a step's item list. Uses the shared tokens in globals.css. */
+
+.read-path { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 12px; }
+.read-path-intro { display: flex; flex-direction: column; gap: 6px; background: var(--surface-2); }
+.read-path-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.read-step-ar { font-size: 1.5rem; line-height: 1.4; }
+.read-step-sample { color: var(--muted); font-size: 1.3rem; }
+
+.read-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
+.read-list li {
+  display: grid; grid-template-columns: minmax(130px, 2fr) 3fr; gap: 6px 16px; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.read-list li:last-child { border-bottom: 0; }
+.read-item-ar { display: flex; align-items: center; gap: 10px; }
+.read-item-ar .ar { font-size: 1.9rem; line-height: 1.6; }
+.read-item-why { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.read-item-why .latin { font-size: 1.1rem; }
+.read-note { color: var(--text); }
+.read-item-why .gloss { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+.read-parts { display: flex; gap: 4px; flex-wrap: wrap; }
+.read-part {
+  font-family: var(--font-ar); font-size: 1.25rem; line-height: 1.5; padding: 0 10px;
+  border-radius: 10px; background: var(--primary-soft); color: var(--text);
+}
+
+@media (max-width: 560px) {
+  .read-list li { grid-template-columns: 1fr; }
+}
+.read-path-links .btn { padding: 8px 14px; }

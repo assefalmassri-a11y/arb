@@ -4,6 +4,8 @@ import { tp } from './i18n-practice';
 import { shuffle, type Step } from './exercises';
 import { topicExamples, exampleAudioId, type Topic, type Opt } from './grammar';
 import { numberWord, numberLatin, timeWord, timeLatin, clock, arDigits, CLOCK_MINUTES, type ClockMinute } from './numbers';
+import { READING_STEPS, readingAudioId, type ReadStep } from './reading';
+import { tr } from './i18n-reading';
 import { VERBS, PERSONS, conjugate, verbAudioId, type Verb, type Tense } from './verbs';
 
 /**
@@ -163,3 +165,24 @@ export function verbSteps(verbs: Verb[], locale: Locale, rand: () => number, cou
   return steps;
 }
 
+
+/**
+ * Check for a "Learn to read" step: see the Arabic and pick how it is read
+ * (distractors from this step and the one before, so a long ā is tested
+ * against a short a), then hear it and pick the Arabic (this step only, since
+ * the two steps can share a recording).
+ */
+export function readingQuizSteps(step: ReadStep, locale: Locale, rand: () => number, count = 10): ChoiceStep[] {
+  const prev = READING_STEPS[READING_STEPS.findIndex((s) => s.id === step.id) - 1];
+  const latinPool = step.items.concat(prev?.items ?? []).map((x) => x.latin);
+  const items = step.items.map((x, i) => ({ x, id: readingAudioId(step, i) }));
+  return shuffle(items, rand)
+    .slice(0, count)
+    .map(({ x, id }, i) => {
+      const w = word(id, x.spoken ?? x.ar, x.latin);
+      const pick = (pool: string[], right: string) => [right, ...shuffle([...new Set(pool)].filter((y) => y !== right), rand).slice(0, 3)];
+      return i % 2 === 0
+        ? choice('howSay', tr(locale).howRead, w, x.ar, true, pick(latinPool, x.latin).map((label) => ({ label, arabic: false })), rand)
+        : choice('listenPick', undefined, w, '', false, pick(step.items.map((y) => y.ar), x.ar).map((label) => ({ label, arabic: true })), rand);
+    });
+}

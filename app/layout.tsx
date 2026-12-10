@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './practice.css';
 import './badges.css';
+import './reading.css';
 import SWRegister from '@/components/SWRegister';
 import { BASE } from '@/lib/base';
 import { RECOVER_SCRIPT } from '@/lib/recover';

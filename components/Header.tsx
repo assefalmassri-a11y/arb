@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LOCALES, LOCALE_NAMES, t, type Locale } from '@/lib/i18n';
 import { tp } from '@/lib/i18n-practice';
+import { tr } from '@/lib/i18n-reading';
 import { useProgress, dueWordIds, stats } from '@/lib/progress';
 import { BASE } from '@/lib/base';
 import { prepareOffline, useOffline } from '@/lib/offline';
@@ -24,6 +25,7 @@ export default function Header({ locale }: { locale: Locale }) {
   const nav = [
     { href: `/${locale}/learn/`, label: d.learn },
     { href: `/${locale}/letters/`, label: d.letters },
+    { href: `/${locale}/read/`, label: tr(locale).reading },
     { href: `/${locale}/stories/`, label: d.stories },
     { href: `/${locale}/practice/`, label: tp(locale).practice, also: ['grammar', 'verbs', 'dictation', 'mistakes'] },
     { href: `/${locale}/review/`, label: d.review, badge: due },

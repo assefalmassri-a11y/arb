@@ -6,6 +6,10 @@ import dePr from './translations/practice/de.json';
 import frPr from './translations/practice/fr.json';
 import ruPr from './translations/practice/ru.json';
 import ukPr from './translations/practice/uk.json';
+import deRd from './translations/reading/de.json';
+import frRd from './translations/reading/fr.json';
+import ruRd from './translations/reading/ru.json';
+import ukRd from './translations/reading/uk.json';
 import { de, fr, ru, uk } from './i18n-extra';
 
 export const LOCALES = ['en', 'sv', 'ar', 'de', 'fr', 'ru', 'uk'] as const;
@@ -25,13 +29,14 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 
 /**
  * Lesson content is written in en/sv (and sometimes ar); other languages are keyed by the English text.
- * translations/practice/ holds the Practice area's content (grammar, verbs, numbers and time).
+ * translations/practice/ holds the Practice area's content (grammar, verbs, numbers and time);
+ * translations/reading/ the Learn to read steps.
  */
 const CONTENT: Partial<Record<Locale, Record<string, string>>> = {
-  de: { ...deTr, ...dePr },
-  fr: { ...frTr, ...frPr },
-  ru: { ...ruTr, ...ruPr },
-  uk: { ...ukTr, ...ukPr },
+  de: { ...deTr, ...dePr, ...deRd },
+  fr: { ...frTr, ...frPr, ...frRd },
+  ru: { ...ruTr, ...ruPr, ...ruRd },
+  uk: { ...ukTr, ...ukPr, ...ukRd },
 };
 
 type Texts = { en: string; sv?: string; ar?: string };
