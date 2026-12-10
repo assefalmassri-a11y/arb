@@ -5,6 +5,7 @@ Learn Modern Standard Arabic (Fusha) from zero. A website and installable web ap
 ## What's in it
 
 - Landing page, lesson path, lesson player, alphabet page and spaced review.
+- Learn to read (`/<lang>/read/`): 8 steps from a letter with a vowel mark to short sentences (short vowels, long vowels, sukūn, shadda, tanwīn, al- and the sun letters, words split into syllables, sentences). Every item is listed with its audio, its reading in Latin letters, its syllables and why it is read that way, then a short check ("how is this read?" and listening). It links to the alphabet and writing practice before, and to the stories after. Progress id `read-<step>`.
 - Short stories in Fusha with audio: every word can be tapped for its meaning (`/<lang>/stories/`).
 - Practice area (`/<lang>/practice/`): short grammar topics (masculine/feminine, pronoun endings, sun and moon letters, dual and plural), 12 common verbs conjugated in the past and present with a drill, and numbers 1–100, telling the time, days and months with generated drills.
 - Dictation (`/<lang>/dictation/`): hear a word and write it with an on-screen Arabic keyboard (vowel marks optional). "My mistakes" (`/<lang>/mistakes/`) lists every word answered wrong in lessons, review or dictation until it is answered right twice.
@@ -66,6 +67,7 @@ where id = (select id from auth.users where email = '<name>@arabic-with-me.local
 | `lib/lesson-helpers.ts` | Shared builders for lesson content |
 | `lib/alphabet.ts` | 28 letters, shapes, Latin spelling guide |
 | `lib/letter-examples.ts` | Example word for each letter position |
+| `lib/reading.ts` | Learn to read: the steps, their items and explanations; UI text in `lib/i18n-reading.ts`, de/fr/ru/uk in `lib/translations/reading/` |
 | `lib/stories.ts` | Short stories: sentences, translations, word glossary |
 | `lib/tracing.ts` | Writing practice: draws the letter and checks a drawing against it |
 | `lib/exercises.ts` | Builds the exercise steps for a lesson |

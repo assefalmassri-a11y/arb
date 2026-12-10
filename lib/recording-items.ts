@@ -3,6 +3,7 @@ import { lineAudioId } from './audio';
 import { letterExampleItems } from './letter-examples';
 import { letterSoundItems } from './letter-sounds';
 import { STORIES, storyLineId } from './stories';
+import { readingRecordItems } from './reading';
 
 /** The list the recording page works through. */
 export type RecordItem = { id: string; ar: string; latin: string; en: string };
@@ -30,5 +31,6 @@ export function recordingGroups(): RecordGroup[] {
         items: s.lines.map((l, i) => ({ id: storyLineId(s.id, i), ar: l.ar, latin: l.latin, en: l.en })),
       })),
     )
-    .concat({ lessonId: 'letter-sounds', number: LESSONS.length + 2 + STORIES.length, title: 'Letter sounds', items: letterSoundItems() });
+    .concat({ lessonId: 'letter-sounds', number: LESSONS.length + 2 + STORIES.length, title: 'Letter sounds', items: letterSoundItems() })
+    .concat({ lessonId: 'reading', number: LESSONS.length + 3 + STORIES.length, title: 'Learn to read', items: readingRecordItems() });
 }
