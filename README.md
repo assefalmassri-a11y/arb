@@ -30,7 +30,9 @@ The build is a static export (`out/`), so it can be hosted on any static host (C
 
 ### Offline
 
-`npm run build` runs `scripts/sw-precache.mjs` afterwards. It lists every built file with a short content hash inside `out/sw.js`, so new pages and audio are cached automatically and only changed files are downloaded after a deploy. The worker (`public/sw.js`) caches the app code on install, then the current language's pages and all audio when a page asks (`lib/offline.ts`). When a new version is ready, the install card offers an Update button. The service worker only runs in production builds (`npm run build && npm start`).
+`npm run build` runs `scripts/sw-precache.mjs` afterwards. It lists every built file with a short content hash inside `out/sw.js`, so new pages and audio are cached automatically and only changed files are downloaded after a deploy. The worker (`public/sw.js`) caches the app code on install, then the current language's pages and all audio when a page asks (`lib/offline.ts`). Each download is checked against its SHA-256 hash and fetched with a `?v=` query, so a stale copy from the GitHub Pages CDN is never saved as the new version. A new version takes over as soon as it is saved; old app code is kept for 7 days so pages still open on the old version keep working, and the install card offers an Update button to reload. The service worker only runs in production builds (`npm run build && npm start`).
+
+If the app still fails to load (for example a code file is missing), `lib/recover.ts` clears the offline copy and reloads once per session; after that `components/CrashScreen.tsx` (used by `app/global-error.tsx` and `app/[locale]/error.tsx`) shows a Try again / Refresh the app screen instead of a blank error page. Progress and settings are kept.
 
 ## Supabase (optional)
 
@@ -86,5 +88,6 @@ where id = (select id from auth.users where email = '<name>@arabic-with-me.local
 | `docs/PLAN-CHANGES.md` | What changed from the plan and why |
 | `docs/AUDIO.md` | How to record and publish the audio |
 | `lib/offline.ts`, `public/sw.js`, `scripts/sw-precache.mjs` | Install button, offline caching and update prompt |
+| `lib/recover.ts`, `components/CrashScreen.tsx`, `app/global-error.tsx`, `app/[locale]/error.tsx` | Recovering from a crash instead of a blank error page |
 
 Content is a draft. It needs review by an Arabic teacher before publishing, and audio is recorded through the recording page (`docs/AUDIO.md`).

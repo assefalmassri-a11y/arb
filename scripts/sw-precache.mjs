@@ -19,7 +19,8 @@ function walk(dir) {
   });
 }
 
-const rev = (file) => createHash('md5').update(readFileSync(file)).digest('hex').slice(0, 10);
+// SHA-256, so the worker can check each download against it (crypto.subtle has no MD5).
+const rev = (file) => createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16);
 /** URL relative to the site base: folder pages are served as "path/". */
 const urlOf = (rel) => (rel === 'index.html' ? '' : rel.endsWith('/index.html') ? rel.slice(0, -'index.html'.length) : rel);
 

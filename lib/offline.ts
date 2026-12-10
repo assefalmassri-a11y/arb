@@ -92,6 +92,12 @@ export function initOffline() {
   });
   if (!('serviceWorker' in navigator) || process.env.NODE_ENV !== 'production') return;
   navigator.serviceWorker.addEventListener('message', onMessage);
+  // The worker takes over as soon as a new version is saved (public/sw.js);
+  // offer a reload so this page moves to it too.
+  const hadWorker = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadWorker) set({ updateReady: true });
+  });
   navigator.serviceWorker.register(`${BASE}/sw.js`, { scope: `${BASE}/` }).then(watchWaiting).catch(() => {});
   // Ask the browser not to clear the saved lessons when space runs low.
   navigator.storage?.persist?.().catch(() => {});
