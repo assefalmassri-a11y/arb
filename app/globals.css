@@ -583,3 +583,10 @@ h2 { font-size: 1.2rem; margin: 0 0 0.45em; font-weight: 700; letter-spacing: -0
 .panel-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .panel .linklike { margin-top: 0; }
 .panel .admin-panel { margin: 0; }
+
+/* Error screen (components/CrashScreen.tsx) */
+.crash { max-width: 520px; margin: 12vh auto; text-align: center; display: grid; gap: 10px; padding: 0 16px; }
+.crash-icon { font-size: 44px; }
+.crash h1 { margin: 0; font-size: 1.5rem; }
+.crash p { margin: 0; color: var(--muted, inherit); }
+.crash-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }

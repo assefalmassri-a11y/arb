@@ -14,6 +14,10 @@ const FILES = 'awm-files';
 const RUNTIME = 'awm-runtime';
 const META = 'awm-meta'; // daily reminder settings (see lib/reminder.ts)
 const REV = 'x-awm-rev';
+const AT = 'x-awm-at'; // when a file was saved
+const AUDIO_RE = /\.(mp3|m4a|mp4|webm|ogg|wav)$/i;
+/** Old app code is kept this long, so a page still open on the old version keeps working. */
+const KEEP_OLD_CODE = 7 * 24 * 60 * 60 * 1000;
 // Paths are relative to the worker's scope, so it works under a sub-path too.
 const BASE = new URL(self.registration.scope).pathname; // e.g. '/' or '/arb/'
 const abs = (u) => BASE + u;
@@ -21,6 +25,29 @@ const abs = (u) => BASE + u;
 const ALL = new Map(
   [PRECACHE.core, PRECACHE.audio, ...Object.values(PRECACHE.locales)].flat().map(([u, r]) => [abs(u), r]),
 );
+
+/** First hex digits of the file's SHA-256, the same "rev" the build writes. */
+async function digest(blob) {
+  const buf = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Downloads one file of this version and keeps it only if it is exactly the
+ * file the build listed. The "?v=" query skips copies cached on the way (the
+ * GitHub Pages CDN can hand out an old page for a few minutes after a deploy);
+ * a page kept from an older build would point to code files that no longer exist.
+ */
+async function download(cache, u, r) {
+  const res = await fetch(abs(u) + '?v=' + r, { cache: 'no-store' });
+  if (!res.ok) throw new Error(String(res.status));
+  const blob = await res.blob();
+  if (!(await digest(blob)).startsWith(r)) throw new Error('stale copy of ' + u);
+  const headers = new Headers(res.headers);
+  headers.set(REV, r);
+  headers.set(AT, String(Date.now()));
+  await cache.put(abs(u), new Response(blob, { status: 200, headers }));
+}
 
 /** Downloads the entries whose cached copy is missing or out of date. */
 async function fetchGroup(entries, onProgress) {
@@ -36,13 +63,13 @@ async function fetchGroup(entries, onProgress) {
   const worker = async () => {
     for (let item = todo.shift(); item; item = todo.shift()) {
       const [u, r] = item;
+      // One retry: a deploy may still be spreading when the first try lands.
       try {
-        const res = await fetch(abs(u), { cache: 'no-cache' });
-        if (!res.ok) throw new Error(String(res.status));
-        const headers = new Headers(res.headers);
-        headers.set(REV, r);
-        await cache.put(abs(u), new Response(await res.blob(), { status: 200, headers }));
+        await download(cache, u, r).catch(() => new Promise((ok) => setTimeout(ok, 2000)).then(() => download(cache, u, r)));
       } catch {
+        // A page that can't be refreshed must not stay behind: its old copy
+        // would ask for code that the cleanup below removes.
+        if (!u.startsWith('_next/') && !AUDIO_RE.test(u)) await cache.delete(abs(u));
         failed++;
       }
       onProgress?.(++done, entries.length);
@@ -96,6 +123,9 @@ self.addEventListener('install', (e) => {
       for (const l of locales) await fetchGroup(PRECACHE.locales[l]);
       const cache = await caches.open(FILES);
       if (await cache.match(abs(PRECACHE.audio[0]?.[0] ?? '__none__'))) await fetchGroup(PRECACHE.audio);
+      // Take over at once: everything this version needs is saved, and old app
+      // code stays a while (see activate), so open pages keep working.
+      await self.skipWaiting();
     })(),
   );
 });
@@ -107,7 +137,32 @@ self.addEventListener('activate', (e) => {
       for (const k of await caches.keys()) if (k !== FILES && k !== RUNTIME && k !== META) await caches.delete(k);
       if (PRECACHE.version !== 'dev') {
         const cache = await caches.open(FILES);
-        for (const req of await cache.keys()) if (!ALL.has(new URL(req.url).pathname)) await cache.delete(req);
+        const now = Date.now();
+        for (const req of await cache.keys()) {
+          const path = new URL(req.url).pathname;
+          const code = path.startsWith(abs('_next/'));
+          if (ALL.has(path)) {
+            // A page saved by an older version (or on a visit) that this one
+            // did not refresh: drop it, it is fetched fresh when next opened.
+            if (code) continue;
+            const res = await cache.match(req);
+            if (res?.headers.get(REV) !== ALL.get(path)) await cache.delete(req);
+            continue;
+          }
+          if (code) {
+            const res = await cache.match(req);
+            const at = Number(res?.headers.get(AT));
+            if (res && !at) {
+              // Saved by an older worker: start its grace period now.
+              const headers = new Headers(res.headers);
+              headers.set(AT, String(now));
+              await cache.put(req, new Response(await res.blob(), { status: res.status, headers }));
+              continue;
+            }
+            if (now - at < KEEP_OLD_CODE) continue;
+          }
+          await cache.delete(req);
+        }
       }
       await self.clients.claim();
     })(),
@@ -179,7 +234,7 @@ async function fromCache(req, key, cacheName = FILES) {
   const hit = await cache.match(key, { ignoreSearch: true });
   if (hit) return req.headers.has('range') ? partial(req, hit) : hit;
   const res = await fetch(req.headers.has('range') ? key : req);
-  if (res.ok || res.type === 'opaque') await cache.put(key, res.clone());
+  if (res.ok || res.type === 'opaque') await cache.put(key, res.clone()).catch(() => {});
   return req.headers.has('range') ? partial(req, res) : res;
 }
 

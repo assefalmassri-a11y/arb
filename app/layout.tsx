@@ -4,6 +4,7 @@ import './practice.css';
 import './badges.css';
 import SWRegister from '@/components/SWRegister';
 import { BASE } from '@/lib/base';
+import { RECOVER_SCRIPT } from '@/lib/recover';
 
 export const metadata: Metadata = {
   title: 'Arabic With Me · عربي معي',
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: RECOVER_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
