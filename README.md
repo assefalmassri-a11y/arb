@@ -70,6 +70,7 @@ where id = (select id from auth.users where email = '<name>@arabic-with-me.local
 | `lib/tracing.ts` | Writing practice: draws the letter and checks a drawing against it |
 | `lib/exercises.ts` | Builds the exercise steps for a lesson |
 | `lib/grammar.ts` | Practice topics: rules, vowelled examples, exercises |
+| `lib/grammar-guide.ts` | Step-by-step explanations per topic (and verbs), with examples |
 | `lib/verbs.ts` | Verbs and the past/present conjugation builder |
 | `lib/numbers.ts` | Numbers 1–100 and clock times in words |
 | `lib/levels.ts` | Levels, level tests and what they unlock |

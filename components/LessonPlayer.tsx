@@ -13,6 +13,7 @@ import { completeLesson, setPrefs, useProgress } from '@/lib/progress';
 import WordCard from './WordCard';
 import ChoiceQuestion from './ChoiceQuestion';
 import MatchQuestion from './MatchQuestion';
+import LessonOverview from './LessonOverview';
 
 export default function LessonPlayer({ locale, lessonId }: { locale: Locale; lessonId: string }) {
   const d = t(locale);
@@ -31,12 +32,17 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
   const [requeued, setRequeued] = useState<Set<Step>>(new Set());
   const [finished, setFinished] = useState(false);
   const [earned, setEarned] = useState(0);
+  // The whole lesson is shown on one page first; exercises start after it.
+  const [started, setStarted] = useState(false);
 
   // Build steps on the client only so the random order doesn't break hydration.
   useEffect(() => {
     const s = Date.now();
     setSeed(s);
-    setQueue(buildSteps(lesson, gl, s));
+    // Phrase lessons show every word and the dialogue on the overview page, so
+    // those one-at-a-time steps are skipped. Letter cards (with positions) stay.
+    const all = buildSteps(lesson, gl, s);
+    setQueue(lesson.kind === 'phrases' ? all.filter((x) => x.type !== 'learn' && x.type !== 'dialogue') : all);
     setIdx(0);
     setResults({});
     setFirstTry({ right: 0, total: 0 });
@@ -132,7 +138,13 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
         </label>
       </div>
 
-      {step?.type === 'learn' && (
+      {!started && (
+        <LessonOverview lesson={lesson} locale={locale} showLatin={showLatin} showGloss={showGloss} onStart={() => {
+            setStarted(true);
+            window.scrollTo(0, 0);
+          }} />
+      )}
+      {started && step?.type === 'learn' && (
         <>
           <WordCard word={step.word} locale={locale} showLatin={showLatin} showGloss={showGloss} />
           <div className="actions">
@@ -142,7 +154,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
           </div>
         </>
       )}
-      {step?.type === 'dialogue' && lesson.dialogue && (
+      {started && step?.type === 'dialogue' && lesson.dialogue && (
         <>
           <div className="dialogue">
             <p className="eyebrow">{d.dialogue}</p>
@@ -164,13 +176,13 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
           </div>
         </>
       )}
-      {step?.type === 'choice' && (
+      {started && step?.type === 'choice' && (
         <ChoiceQuestion key={`${seed}-${idx}`} step={step} locale={locale} showLatin={showLatin} onDone={(c) => answer(step, c)} />
       )}
-      {step?.type === 'speak' && (
+      {started && step?.type === 'speak' && (
         <SpeakPractice key={`${seed}-${idx}`} word={step.word} locale={locale} showLatin={showLatin} onDone={advance} />
       )}
-      {step?.type === 'match' && (
+      {started && step?.type === 'match' && (
         <MatchQuestion key={`${seed}-${idx}`} words={step.words} locale={locale} seed={seed + idx} onDone={(c) => answer(step, c)} />
       )}
     </div>
