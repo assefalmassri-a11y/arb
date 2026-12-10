@@ -3,6 +3,7 @@ import { LOCALES, isLocale, dir, t } from '@/lib/i18n';
 import Header from '@/components/Header';
 import DocLang from '@/components/DocLang';
 import BadgeToast from '@/components/BadgeToast';
+import MarksMode from '@/components/MarksMode';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -23,6 +24,7 @@ export default async function LocaleLayout({
       <Header locale={locale} />
       <main className="container">{children}</main>
       <BadgeToast locale={locale} />
+      <MarksMode />
       <footer className="footer container">{t(locale).footer}</footer>
     </div>
   );

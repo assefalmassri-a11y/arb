@@ -11,6 +11,7 @@ import { BASE } from '@/lib/base';
 import { prepareOffline, useOffline } from '@/lib/offline';
 import ThemeToggle from './ThemeToggle';
 import SpeedToggle from './SpeedToggle';
+import MarksToggle from './MarksToggle';
 
 export default function Header({ locale }: { locale: Locale }) {
   const d = t(locale);
@@ -52,6 +53,7 @@ export default function Header({ locale }: { locale: Locale }) {
               🔥 {streak}
             </Link>
           )}
+          <MarksToggle onLabel={tr(locale).marksOn} offLabel={tr(locale).marksOff} />
           <SpeedToggle slowLabel={d.speedSlow} normalLabel={d.speedNormal} />
           <ThemeToggle label={d.theme} />
           <label className="lang-select">
