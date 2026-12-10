@@ -2,7 +2,7 @@ import type { Word } from './lessons';
 import { tx, type Locale } from './i18n';
 import { tp } from './i18n-practice';
 import { shuffle, type Step } from './exercises';
-import { topicExamples, type Topic, type Opt } from './grammar';
+import { topicExamples, exampleAudioId, type Topic, type Opt } from './grammar';
 import { numberWord, numberLatin, timeWord, timeLatin, clock, arDigits, CLOCK_MINUTES, type ClockMinute } from './numbers';
 import { VERBS, PERSONS, conjugate, verbAudioId, type Verb, type Tense } from './verbs';
 
@@ -105,7 +105,7 @@ function vocabSteps(topic: Topic, locale: Locale, rand: () => number): ChoiceSte
         exs.filter((x) => x !== e),
         rand,
       ).slice(0, 3);
-      const w = word(`gr-${topic.id}.v${exs.indexOf(e)}`, e.ar, e.latin, e.en, e.sv);
+      const w = word(exampleAudioId(topic.id, exs.indexOf(e)), e.ar, e.latin, e.en, e.sv);
       return i % 2 === 0
         ? choice('whatMeans', undefined, w, e.ar, true, [e, ...others].map((x) => ({ label: tx(x, gl), arabic: false })), rand)
         : choice('howSay', undefined, w, tx(e, gl), false, [e, ...others].map((x) => ({ label: x.ar, arabic: true })), rand);

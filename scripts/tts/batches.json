@@ -2,731 +2,391 @@
  {
   "items": [
    {
-    "id": "letter-alif",
-    "text": "أَلِف، آ.",
+    "id": "gr-gender.e0",
+    "text": "طَالِبٌ.",
+    "words": 1
+   },
+   {
+    "id": "gr-gender.e1",
+    "text": "طَالِبَةٌ.",
+    "words": 1
+   },
+   {
+    "id": "gr-gender.e2",
+    "text": "مُعَلِّمٌ.",
+    "words": 1
+   },
+   {
+    "id": "gr-gender.e3",
+    "text": "مُعَلِّمَةٌ.",
+    "words": 1
+   },
+   {
+    "id": "gr-gender.e4",
+    "text": "بَيْتٌ كَبِيرٌ.",
     "words": 2
    },
    {
-    "id": "letter-bā",
-    "text": "باء، بَا.",
+    "id": "gr-gender.e5",
+    "text": "سَيَّارَةٌ كَبِيرَةٌ.",
     "words": 2
    },
    {
-    "id": "letter-tā",
-    "text": "تاء، تَا.",
-    "words": 2
+    "id": "gr-pronoun-endings.e0",
+    "text": "كِتَابِي.",
+    "words": 1
    },
    {
-    "id": "letter-thā",
-    "text": "ثاء، ثَا.",
-    "words": 2
+    "id": "gr-pronoun-endings.e1",
+    "text": "كِتَابُكَ.",
+    "words": 1
    },
    {
-    "id": "letter-jīm",
-    "text": "جِيم، جَا.",
-    "words": 2
+    "id": "gr-pronoun-endings.e2",
+    "text": "كِتَابُكِ.",
+    "words": 1
    },
    {
-    "id": "letter-ḥā",
-    "text": "حاء، حَا.",
-    "words": 2
+    "id": "gr-pronoun-endings.e3",
+    "text": "كِتَابُهُ.",
+    "words": 1
    },
    {
-    "id": "letter-khā",
-    "text": "خاء، خَا.",
-    "words": 2
+    "id": "gr-pronoun-endings.e4",
+    "text": "كِتَابُهَا.",
+    "words": 1
    },
    {
-    "id": "letter-dāl",
-    "text": "دال، دَا.",
-    "words": 2
+    "id": "gr-pronoun-endings.e5",
+    "text": "كِتَابُنَا.",
+    "words": 1
    },
    {
-    "id": "letter-dhāl",
-    "text": "ذال، ذَا.",
-    "words": 2
+    "id": "gr-pronoun-endings.e6",
+    "text": "سَيَّارَتِي.",
+    "words": 1
    },
    {
-    "id": "letter-rā",
-    "text": "راء، رَا.",
-    "words": 2
+    "id": "gr-sun-moon.e0",
+    "text": "اَلشَّمْسُ.",
+    "words": 1
    },
    {
-    "id": "letter-zāy",
-    "text": "زاي، زَا.",
-    "words": 2
+    "id": "gr-sun-moon.e1",
+    "text": "اَلْقَمَرُ.",
+    "words": 1
    },
    {
-    "id": "letter-sīn",
-    "text": "سِين، سَا.",
-    "words": 2
+    "id": "gr-sun-moon.e2",
+    "text": "اَلسُّوقُ.",
+    "words": 1
    },
    {
-    "id": "letter-shīn",
-    "text": "شِين، شَا.",
-    "words": 2
+    "id": "gr-sun-moon.e3",
+    "text": "اَلْبَابُ.",
+    "words": 1
    },
    {
-    "id": "letter-ṣād",
-    "text": "صاد، صَا.",
-    "words": 2
+    "id": "gr-sun-moon.e4",
+    "text": "اَلنُّورُ.",
+    "words": 1
    },
    {
-    "id": "letter-ḍād",
-    "text": "ضاد، ضَا.",
-    "words": 2
+    "id": "gr-sun-moon.e5",
+    "text": "اَلْكِتَابُ.",
+    "words": 1
    },
    {
-    "id": "letter-ṭā",
-    "text": "طاء، طَا.",
-    "words": 2
+    "id": "gr-sun-moon.e6",
+    "text": "اَلرَّجُلُ.",
+    "words": 1
    },
    {
-    "id": "letter-ẓā",
-    "text": "ظاء، ظَا.",
-    "words": 2
+    "id": "gr-sun-moon.e7",
+    "text": "اَلْوَلَدُ.",
+    "words": 1
    },
    {
-    "id": "letter-ʿayn",
-    "text": "عَيْن، عَا.",
-    "words": 2
+    "id": "gr-dual-plural.e0",
+    "text": "كِتَابٌ.",
+    "words": 1
    },
    {
-    "id": "letter-ghayn",
-    "text": "غَيْن، غَا.",
-    "words": 2
+    "id": "gr-dual-plural.e1",
+    "text": "كِتَابَانِ.",
+    "words": 1
    },
    {
-    "id": "letter-fā",
-    "text": "فاء، فَا.",
-    "words": 2
+    "id": "gr-dual-plural.e2",
+    "text": "كُتُبٌ.",
+    "words": 1
    },
    {
-    "id": "letter-qāf",
-    "text": "قاف، قَا.",
-    "words": 2
-   },
-   {
-    "id": "letter-kāf",
-    "text": "كاف، كَا.",
-    "words": 2
-   },
-   {
-    "id": "letter-lām",
-    "text": "لام، لَا.",
-    "words": 2
-   },
-   {
-    "id": "letter-mīm",
-    "text": "مِيم، مَا.",
-    "words": 2
-   },
-   {
-    "id": "letter-nūn",
-    "text": "نُون، نَا.",
-    "words": 2
+    "id": "gr-dual-plural.e3",
+    "text": "مُعَلِّمَانِ.",
+    "words": 1
    }
   ],
-  "prompt": "أَلِف، آ.\n\nباء، بَا.\n\nتاء، تَا.\n\nثاء، ثَا.\n\nجِيم، جَا.\n\nحاء، حَا.\n\nخاء، خَا.\n\nدال، دَا.\n\nذال، ذَا.\n\nراء، رَا.\n\nزاي، زَا.\n\nسِين، سَا.\n\nشِين، شَا.\n\nصاد، صَا.\n\nضاد، ضَا.\n\nطاء، طَا.\n\nظاء، ظَا.\n\nعَيْن، عَا.\n\nغَيْن، غَا.\n\nفاء، فَا.\n\nقاف، قَا.\n\nكاف، كَا.\n\nلام، لَا.\n\nمِيم، مَا.\n\nنُون، نَا."
+  "prompt": "طَالِبٌ.\n\nطَالِبَةٌ.\n\nمُعَلِّمٌ.\n\nمُعَلِّمَةٌ.\n\nبَيْتٌ كَبِيرٌ.\n\nسَيَّارَةٌ كَبِيرَةٌ.\n\nكِتَابِي.\n\nكِتَابُكَ.\n\nكِتَابُكِ.\n\nكِتَابُهُ.\n\nكِتَابُهَا.\n\nكِتَابُنَا.\n\nسَيَّارَتِي.\n\nاَلشَّمْسُ.\n\nاَلْقَمَرُ.\n\nاَلسُّوقُ.\n\nاَلْبَابُ.\n\nاَلنُّورُ.\n\nاَلْكِتَابُ.\n\nاَلرَّجُلُ.\n\nاَلْوَلَدُ.\n\nكِتَابٌ.\n\nكِتَابَانِ.\n\nكُتُبٌ.\n\nمُعَلِّمَانِ."
  },
  {
   "items": [
    {
-    "id": "letter-hā",
-    "text": "هاء، هَا.",
+    "id": "gr-dual-plural.e4",
+    "text": "مُعَلِّمُونَ.",
+    "words": 1
+   },
+   {
+    "id": "gr-dual-plural.e5",
+    "text": "مُعَلِّمَاتٌ.",
+    "words": 1
+   },
+   {
+    "id": "gr-dual-plural.e6",
+    "text": "أَوْلَادٌ.",
+    "words": 1
+   },
+   {
+    "id": "gr-numbers.e0",
+    "text": "أَحَدَ عَشَرَ.",
     "words": 2
    },
    {
-    "id": "letter-wāw",
-    "text": "واو، وَا.",
+    "id": "gr-numbers.e1",
+    "text": "ثَلَاثَةَ عَشَرَ.",
     "words": 2
    },
    {
-    "id": "letter-yā",
-    "text": "ياء، يَا.",
+    "id": "gr-numbers.e2",
+    "text": "عِشْرُونَ.",
+    "words": 1
+   },
+   {
+    "id": "gr-numbers.e3",
+    "text": "وَاحِدٌ وَعِشْرُونَ.",
     "words": 2
    },
    {
-    "id": "snd-alif-a",
-    "text": "آ.",
+    "id": "gr-numbers.e4",
+    "text": "خَمْسَةٌ وَثَلَاثُونَ.",
+    "words": 2
+   },
+   {
+    "id": "gr-numbers.e5",
+    "text": "ثَمَانِيَةٌ وَأَرْبَعُونَ.",
+    "words": 2
+   },
+   {
+    "id": "gr-numbers.e6",
+    "text": "مِئَةٌ.",
     "words": 1
    },
    {
-    "id": "snd-alif-i",
-    "text": "إِي.",
+    "id": "gr-time.e0",
+    "text": "السَّاعَةُ الْوَاحِدَةُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-time.e1",
+    "text": "السَّاعَةُ الثَّالِثَةُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-time.e2",
+    "text": "السَّاعَةُ الرَّابِعَةُ وَالرُّبْعُ.",
+    "words": 3
+   },
+   {
+    "id": "gr-time.e3",
+    "text": "السَّاعَةُ السَّادِسَةُ وَالنِّصْفُ.",
+    "words": 3
+   },
+   {
+    "id": "gr-time.e4",
+    "text": "السَّاعَةُ التَّاسِعَةُ إِلَّا رُبْعًا.",
+    "words": 4
+   },
+   {
+    "id": "gr-days.e0",
+    "text": "اَلْأَحَدُ.",
     "words": 1
    },
    {
-    "id": "snd-alif-u",
-    "text": "أُو.",
+    "id": "gr-days.e1",
+    "text": "اَلِاثْنَيْنِ.",
     "words": 1
    },
    {
-    "id": "snd-alif-0",
-    "text": "بَا.",
+    "id": "gr-days.e2",
+    "text": "اَلثُّلَاثَاءُ.",
     "words": 1
    },
    {
-    "id": "snd-b-a",
-    "text": "بَا.",
+    "id": "gr-days.e3",
+    "text": "اَلْأَرْبِعَاءُ.",
     "words": 1
    },
    {
-    "id": "snd-b-i",
-    "text": "بِي.",
+    "id": "gr-days.e4",
+    "text": "اَلْخَمِيسُ.",
     "words": 1
    },
    {
-    "id": "snd-b-u",
-    "text": "بُو.",
+    "id": "gr-days.e5",
+    "text": "اَلْجُمُعَةُ.",
     "words": 1
    },
    {
-    "id": "snd-b-0",
-    "text": "أَبْ.",
+    "id": "gr-days.e6",
+    "text": "اَلسَّبْتُ.",
     "words": 1
    },
    {
-    "id": "snd-t-a",
-    "text": "تَا.",
+    "id": "gr-days.e7",
+    "text": "يَوْمٌ.",
     "words": 1
    },
    {
-    "id": "snd-t-i",
-    "text": "تِي.",
+    "id": "gr-days.e8",
+    "text": "أُسْبُوعٌ.",
     "words": 1
    },
    {
-    "id": "snd-t-u",
-    "text": "تُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-t-0",
-    "text": "أَتْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-th-a",
-    "text": "ثَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-th-i",
-    "text": "ثِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-th-u",
-    "text": "ثُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-th-0",
-    "text": "أَثْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-j-a",
-    "text": "جَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-j-i",
-    "text": "جِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-j-u",
-    "text": "جُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-j-0",
-    "text": "أَجْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-hh-a",
-    "text": "حَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-hh-i",
-    "text": "حِي.",
-    "words": 1
+    "id": "gr-months.e0",
+    "text": "يَنَايِرُ، كَانُونُ الثَّانِي.",
+    "words": 3
    }
   ],
-  "prompt": "هاء، هَا.\n\nواو، وَا.\n\nياء، يَا.\n\nآ.\n\nإِي.\n\nأُو.\n\nبَا.\n\nبَا.\n\nبِي.\n\nبُو.\n\nأَبْ.\n\nتَا.\n\nتِي.\n\nتُو.\n\nأَتْ.\n\nثَا.\n\nثِي.\n\nثُو.\n\nأَثْ.\n\nجَا.\n\nجِي.\n\nجُو.\n\nأَجْ.\n\nحَا.\n\nحِي."
+  "prompt": "مُعَلِّمُونَ.\n\nمُعَلِّمَاتٌ.\n\nأَوْلَادٌ.\n\nأَحَدَ عَشَرَ.\n\nثَلَاثَةَ عَشَرَ.\n\nعِشْرُونَ.\n\nوَاحِدٌ وَعِشْرُونَ.\n\nخَمْسَةٌ وَثَلَاثُونَ.\n\nثَمَانِيَةٌ وَأَرْبَعُونَ.\n\nمِئَةٌ.\n\nالسَّاعَةُ الْوَاحِدَةُ.\n\nالسَّاعَةُ الثَّالِثَةُ.\n\nالسَّاعَةُ الرَّابِعَةُ وَالرُّبْعُ.\n\nالسَّاعَةُ السَّادِسَةُ وَالنِّصْفُ.\n\nالسَّاعَةُ التَّاسِعَةُ إِلَّا رُبْعًا.\n\nاَلْأَحَدُ.\n\nاَلِاثْنَيْنِ.\n\nاَلثُّلَاثَاءُ.\n\nاَلْأَرْبِعَاءُ.\n\nاَلْخَمِيسُ.\n\nاَلْجُمُعَةُ.\n\nاَلسَّبْتُ.\n\nيَوْمٌ.\n\nأُسْبُوعٌ.\n\nيَنَايِرُ، كَانُونُ الثَّانِي."
  },
  {
   "items": [
    {
-    "id": "snd-hh-u",
-    "text": "حُو.",
+    "id": "gr-months.e1",
+    "text": "فِبْرَايِرُ، شُبَاطُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-months.e2",
+    "text": "مَارِسُ، آذَارُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-months.e3",
+    "text": "أَبْرِيلُ، نَيْسَانُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-months.e4",
+    "text": "مَايُو، أَيَّارُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-months.e5",
+    "text": "يُونْيُو، حَزِيرَانُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-months.e6",
+    "text": "يُولْيُو، تَمُّوزُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-months.e7",
+    "text": "أُغُسْطُسُ، آبُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-months.e8",
+    "text": "سِبْتَمْبَرُ، أَيْلُولُ.",
+    "words": 2
+   },
+   {
+    "id": "gr-months.e9",
+    "text": "أُكْتُوبَرُ، تِشْرِينُ الْأَوَّلُ.",
+    "words": 3
+   },
+   {
+    "id": "gr-months.e10",
+    "text": "نُوفَمْبَرُ، تِشْرِينُ الثَّانِي.",
+    "words": 3
+   },
+   {
+    "id": "gr-months.e11",
+    "text": "دِيسَمْبَرُ، كَانُونُ الْأَوَّلُ.",
+    "words": 3
+   },
+   {
+    "id": "gr-months.e12",
+    "text": "شَهْرٌ.",
     "words": 1
    },
    {
-    "id": "snd-hh-0",
-    "text": "أَحْ.",
+    "id": "gr-months.e13",
+    "text": "سَنَةٌ.",
     "words": 1
    },
    {
-    "id": "snd-kh-a",
-    "text": "خَا.",
-    "words": 1
+    "id": "vb-katab.head",
+    "text": "كَتَبَ، يَكْتُبُ.",
+    "words": 2
    },
    {
-    "id": "snd-kh-i",
-    "text": "خِي.",
-    "words": 1
+    "id": "vb-dhahab.head",
+    "text": "ذَهَبَ، يَذْهَبُ.",
+    "words": 2
    },
    {
-    "id": "snd-kh-u",
-    "text": "خُو.",
-    "words": 1
+    "id": "vb-akal.head",
+    "text": "أَكَلَ، يَأْكُلُ.",
+    "words": 2
    },
    {
-    "id": "snd-kh-0",
-    "text": "أَخْ.",
-    "words": 1
+    "id": "vb-sharib.head",
+    "text": "شَرِبَ، يَشْرَبُ.",
+    "words": 2
    },
    {
-    "id": "snd-d-a",
-    "text": "دَا.",
-    "words": 1
+    "id": "vb-daras.head",
+    "text": "دَرَسَ، يَدْرُسُ.",
+    "words": 2
    },
    {
-    "id": "snd-d-i",
-    "text": "دِي.",
-    "words": 1
+    "id": "vb-fatah.head",
+    "text": "فَتَحَ، يَفْتَحُ.",
+    "words": 2
    },
    {
-    "id": "snd-d-u",
-    "text": "دُو.",
-    "words": 1
+    "id": "vb-jalas.head",
+    "text": "جَلَسَ، يَجْلِسُ.",
+    "words": 2
    },
    {
-    "id": "snd-d-0",
-    "text": "أَدْ.",
-    "words": 1
+    "id": "vb-samia.head",
+    "text": "سَمِعَ، يَسْمَعُ.",
+    "words": 2
    },
    {
-    "id": "snd-dh-a",
-    "text": "ذَا.",
-    "words": 1
+    "id": "vb-amil.head",
+    "text": "عَمِلَ، يَعْمَلُ.",
+    "words": 2
    },
    {
-    "id": "snd-dh-i",
-    "text": "ذِي.",
-    "words": 1
+    "id": "vb-laib.head",
+    "text": "لَعِبَ، يَلْعَبُ.",
+    "words": 2
    },
    {
-    "id": "snd-dh-u",
-    "text": "ذُو.",
-    "words": 1
+    "id": "vb-raja.head",
+    "text": "رَجَعَ، يَرْجِعُ.",
+    "words": 2
    },
    {
-    "id": "snd-dh-0",
-    "text": "أَذْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-r-a",
-    "text": "رَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-r-i",
-    "text": "رِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-r-u",
-    "text": "رُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-r-0",
-    "text": "أَرْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-z-a",
-    "text": "زَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-z-i",
-    "text": "زِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-z-u",
-    "text": "زُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-z-0",
-    "text": "أَزْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-s-a",
-    "text": "سَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-s-i",
-    "text": "سِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-s-u",
-    "text": "سُو.",
-    "words": 1
+    "id": "vb-kharaj.head",
+    "text": "خَرَجَ، يَخْرُجُ.",
+    "words": 2
    }
   ],
-  "prompt": "حُو.\n\nأَحْ.\n\nخَا.\n\nخِي.\n\nخُو.\n\nأَخْ.\n\nدَا.\n\nدِي.\n\nدُو.\n\nأَدْ.\n\nذَا.\n\nذِي.\n\nذُو.\n\nأَذْ.\n\nرَا.\n\nرِي.\n\nرُو.\n\nأَرْ.\n\nزَا.\n\nزِي.\n\nزُو.\n\nأَزْ.\n\nسَا.\n\nسِي.\n\nسُو."
- },
- {
-  "items": [
-   {
-    "id": "snd-s-0",
-    "text": "أَسْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-sh-a",
-    "text": "شَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-sh-i",
-    "text": "شِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-sh-u",
-    "text": "شُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-sh-0",
-    "text": "أَشْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-ss-a",
-    "text": "صَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-ss-i",
-    "text": "صِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-ss-u",
-    "text": "صُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-ss-0",
-    "text": "أَصْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-dd-a",
-    "text": "ضَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-dd-i",
-    "text": "ضِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-dd-u",
-    "text": "ضُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-dd-0",
-    "text": "أَضْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-tt-a",
-    "text": "طَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-tt-i",
-    "text": "طِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-tt-u",
-    "text": "طُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-tt-0",
-    "text": "أَطْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-zz-a",
-    "text": "ظَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-zz-i",
-    "text": "ظِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-zz-u",
-    "text": "ظُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-zz-0",
-    "text": "أَظْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-ayn-a",
-    "text": "عَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-ayn-i",
-    "text": "عِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-ayn-u",
-    "text": "عُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-ayn-0",
-    "text": "أَعْ.",
-    "words": 1
-   }
-  ],
-  "prompt": "أَسْ.\n\nشَا.\n\nشِي.\n\nشُو.\n\nأَشْ.\n\nصَا.\n\nصِي.\n\nصُو.\n\nأَصْ.\n\nضَا.\n\nضِي.\n\nضُو.\n\nأَضْ.\n\nطَا.\n\nطِي.\n\nطُو.\n\nأَطْ.\n\nظَا.\n\nظِي.\n\nظُو.\n\nأَظْ.\n\nعَا.\n\nعِي.\n\nعُو.\n\nأَعْ."
- },
- {
-  "items": [
-   {
-    "id": "snd-gh-a",
-    "text": "غَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-gh-i",
-    "text": "غِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-gh-u",
-    "text": "غُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-gh-0",
-    "text": "أَغْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-f-a",
-    "text": "فَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-f-i",
-    "text": "فِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-f-u",
-    "text": "فُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-f-0",
-    "text": "أَفْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-q-a",
-    "text": "قَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-q-i",
-    "text": "قِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-q-u",
-    "text": "قُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-q-0",
-    "text": "أَقْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-k-a",
-    "text": "كَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-k-i",
-    "text": "كِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-k-u",
-    "text": "كُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-k-0",
-    "text": "أَكْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-l-a",
-    "text": "لَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-l-i",
-    "text": "لِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-l-u",
-    "text": "لُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-l-0",
-    "text": "أَلْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-m-a",
-    "text": "مَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-m-i",
-    "text": "مِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-m-u",
-    "text": "مُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-m-0",
-    "text": "أَمْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-n-a",
-    "text": "نَا.",
-    "words": 1
-   }
-  ],
-  "prompt": "غَا.\n\nغِي.\n\nغُو.\n\nأَغْ.\n\nفَا.\n\nفِي.\n\nفُو.\n\nأَفْ.\n\nقَا.\n\nقِي.\n\nقُو.\n\nأَقْ.\n\nكَا.\n\nكِي.\n\nكُو.\n\nأَكْ.\n\nلَا.\n\nلِي.\n\nلُو.\n\nأَلْ.\n\nمَا.\n\nمِي.\n\nمُو.\n\nأَمْ.\n\nنَا."
- },
- {
-  "items": [
-   {
-    "id": "snd-n-i",
-    "text": "نِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-n-u",
-    "text": "نُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-n-0",
-    "text": "أَنْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-h-a",
-    "text": "هَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-h-i",
-    "text": "هِيْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-h-u",
-    "text": "هُوْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-h-0",
-    "text": "أَهْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-w-a",
-    "text": "وَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-w-i",
-    "text": "وِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-w-u",
-    "text": "وُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-w-0",
-    "text": "أَوْ.",
-    "words": 1
-   },
-   {
-    "id": "snd-y-a",
-    "text": "يَا.",
-    "words": 1
-   },
-   {
-    "id": "snd-y-i",
-    "text": "يِي.",
-    "words": 1
-   },
-   {
-    "id": "snd-y-u",
-    "text": "يُو.",
-    "words": 1
-   },
-   {
-    "id": "snd-y-0",
-    "text": "أَيْ.",
-    "words": 1
-   }
-  ],
-  "prompt": "نِي.\n\nنُو.\n\nأَنْ.\n\nهَا.\n\nهِيْ.\n\nهُوْ.\n\nأَهْ.\n\nوَا.\n\nوِي.\n\nوُو.\n\nأَوْ.\n\nيَا.\n\nيِي.\n\nيُو.\n\nأَيْ."
+  "prompt": "فِبْرَايِرُ، شُبَاطُ.\n\nمَارِسُ، آذَارُ.\n\nأَبْرِيلُ، نَيْسَانُ.\n\nمَايُو، أَيَّارُ.\n\nيُونْيُو، حَزِيرَانُ.\n\nيُولْيُو، تَمُّوزُ.\n\nأُغُسْطُسُ، آبُ.\n\nسِبْتَمْبَرُ، أَيْلُولُ.\n\nأُكْتُوبَرُ، تِشْرِينُ الْأَوَّلُ.\n\nنُوفَمْبَرُ، تِشْرِينُ الثَّانِي.\n\nدِيسَمْبَرُ، كَانُونُ الْأَوَّلُ.\n\nشَهْرٌ.\n\nسَنَةٌ.\n\nكَتَبَ، يَكْتُبُ.\n\nذَهَبَ، يَذْهَبُ.\n\nأَكَلَ، يَأْكُلُ.\n\nشَرِبَ، يَشْرَبُ.\n\nدَرَسَ، يَدْرُسُ.\n\nفَتَحَ، يَفْتَحُ.\n\nجَلَسَ، يَجْلِسُ.\n\nسَمِعَ، يَسْمَعُ.\n\nعَمِلَ، يَعْمَلُ.\n\nلَعِبَ، يَلْعَبُ.\n\nرَجَعَ، يَرْجِعُ.\n\nخَرَجَ، يَخْرُجُ."
  }
 ]
