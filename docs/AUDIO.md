@@ -71,6 +71,12 @@ To generate again (for example after adding lessons):
 - 🔊 on every story sentence, and **Play the story** reads them in turn
   (`<storyId>.s<index>`, e.g. `story-market.s0.mp3`). A tapped word in a story
   is read by the device voice (no file).
+- Practice area: every example line on a grammar, numbers, time, days or
+  months page (`gr-<topic>.e<index>`, e.g. `gr-days.e0.mp3`) and each verb's
+  dictionary form on its page (`vb-<id>.head`, e.g. `vb-katab.head.mp3`).
+  Conjugated verb forms (`vb-<id>.<tense>.<person>`), drill numbers
+  (`num-<n>`) and drill times (`time-<h>-<m>`) still use the device voice:
+  about 7,000 characters, more than the free monthly ElevenLabs quota.
 - **Listening** ("What did you hear?"): up to 3 per lesson, for words that
   have a recording or when the device has an Arabic voice.
 - **Speaking**: one word per phrase lesson. The learner records themselves

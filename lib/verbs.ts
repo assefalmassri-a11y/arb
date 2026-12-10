@@ -134,4 +134,6 @@ export function verbHeadword(verb: Verb) {
 
 /** Progress id for a finished verb drill. */
 export const verbProgressId = (id: string) => `verb-${id}`;
+/** Recording of the dictionary form: كَتَبَ، يَكْتُبُ. */
+export const verbHeadAudioId = (id: string) => `vb-${id}.head`;
 export const verbAudioId = (id: string, tense: Tense, person: PersonId) => `vb-${id}.${tense}.${person}`;
