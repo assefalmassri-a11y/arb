@@ -26,7 +26,7 @@ export default function LetterSounds({ letter, label }: { letter: Letter; label:
             onClick={async () => {
               setPlaying(s.id);
               try {
-                await playAudio(s.id, s.ar);
+                await playAudio(s.id, s.spoken);
               } finally {
                 setTimeout(() => setPlaying((p) => (p === s.id ? null : p)), 300);
               }
