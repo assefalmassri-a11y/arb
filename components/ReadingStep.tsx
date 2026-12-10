@@ -4,11 +4,25 @@ import Link from 'next/link';
 import { t, tx, dir, glossLocale, type Locale } from '@/lib/i18n';
 import { tp } from '@/lib/i18n-practice';
 import { tr } from '@/lib/i18n-reading';
-import { READING_STEPS, readingAudioId, readingProgressId, type ReadStep } from '@/lib/reading';
+import { READING_STEPS, canCheckSpeech, readingAudioId, readingProgressId, type ReadStep } from '@/lib/reading';
 import { readingQuizSteps } from '@/lib/quiz';
 import { completePractice, useProgress } from '@/lib/progress';
 import AudioButton from './AudioButton';
 import Quiz from './Quiz';
+import PronounceCheck from './PronounceCheck';
+
+/** Arabic examples inside a sentence in another language, kept in their own direction so ؟ and the order stay right. */
+function isolateArabic(text: string) {
+  return text.split(/([\u0600-\u06FF][\u0600-\u06FF\s]*[\u0600-\u06FF])/).map((part, i) =>
+    i % 2 ? (
+      <bdi key={i} lang="ar" dir="rtl">
+        {part}
+      </bdi>
+    ) : (
+      part
+    ),
+  );
+}
 
 /**
  * One step of "Learn to read": the rule, then every item one under another
@@ -21,6 +35,8 @@ export default function ReadingStep({ step, locale }: { step: ReadStep; locale: 
   const gl = glossLocale(locale);
   const progress = useProgress();
   const [quiz, setQuiz] = useState(false);
+  /** The item whose pronunciation check is open (one at a time). */
+  const [mic, setMic] = useState<number | null>(null);
   const n = READING_STEPS.findIndex((s) => s.id === step.id);
   const next = READING_STEPS[n + 1];
   const back = `/${locale}/read/`;
@@ -41,21 +57,23 @@ export default function ReadingStep({ step, locale }: { step: ReadStep; locale: 
 
   if (quiz) {
     return (
-      <Quiz
-        locale={locale}
-        title={heading}
-        build={(rand) => readingQuizSteps(step, locale, rand)}
-        onFinish={(score, correct) => completePractice(readingProgressId(step.id), score, correct)}
-        backHref={back}
-        backLabel={r.allSteps}
-        end={() => <div className="actions">{nextLink}</div>}
-      />
+      <div data-marks>
+        <Quiz
+          locale={locale}
+          title={heading}
+          build={(rand) => readingQuizSteps(step, locale, rand)}
+          onFinish={(score, correct) => completePractice(readingProgressId(step.id), score, correct)}
+          backHref={back}
+          backLabel={r.allSteps}
+          end={() => <div className="actions">{nextLink}</div>}
+        />
+      </div>
     );
   }
 
   const best = progress?.lessons[readingProgressId(step.id)]?.best;
   return (
-    <div className="topic reading-step">
+    <div className="topic reading-step" data-marks>
       <p className="eyebrow">
         <Link href={back}>{r.reading}</Link>
       </p>
@@ -69,7 +87,7 @@ export default function ReadingStep({ step, locale }: { step: ReadStep; locale: 
         <ul className="rule-list">
           {step.explain.map((x, i) => (
             <li key={i}>
-              <bdi dir={textDir}>{tx(x, locale)}</bdi>
+              <bdi dir={textDir}>{isolateArabic(tx(x, locale))}</bdi>
             </li>
           ))}
         </ul>
@@ -85,9 +103,28 @@ export default function ReadingStep({ step, locale }: { step: ReadStep; locale: 
                   {x.ar}
                 </span>
                 <AudioButton id={readingAudioId(step, i)} text={x.spoken ?? x.ar} label={d.play} />
+                {canCheckSpeech(x) && (
+                  <button
+                    type="button"
+                    className={`audio-btn mic-toggle ${mic === i ? 'playing' : ''}`}
+                    aria-label={r.sayIt}
+                    title={r.sayIt}
+                    aria-expanded={mic === i}
+                    onClick={() => setMic(mic === i ? null : i)}
+                  >
+                    🎤
+                  </button>
+                )}
               </div>
               <div className="read-item-why">
                 <span className="latin">{x.latin}</span>
+                {x.vowelled && (
+                  <span className="read-parts" title={r.withMarks}>
+                    <span className="read-part" lang="ar" dir="rtl">
+                      {x.vowelled}
+                    </span>
+                  </span>
+                )}
                 {x.parts && (
                   <span className="read-parts" lang="ar" dir="rtl" aria-label={r.syllables}>
                     {x.parts.map((s, j) => (
@@ -99,11 +136,16 @@ export default function ReadingStep({ step, locale }: { step: ReadStep; locale: 
                 )}
                 {x.note && (
                   <bdi className="small read-note" dir={textDir}>
-                    {tx(x.note, locale)}
+                    {isolateArabic(tx(x.note, locale))}
                   </bdi>
                 )}
                 {x.meaning && <span className="gloss small">{tx(x.meaning, gl)}</span>}
               </div>
+              {mic === i && (
+                <div className="read-mic">
+                  <PronounceCheck target={x.vowelled ?? x.ar} locale={locale} />
+                </div>
+              )}
             </li>
           ))}
         </ol>

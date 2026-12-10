@@ -3,16 +3,18 @@ import { letterById } from './alphabet';
 import { letterSounds, type Vowel } from './letter-sounds';
 import { TOPICS, exampleAudioId } from './grammar';
 import { STORIES, storyLineId } from './stories';
+import { ALL_WORDS } from './lessons';
 
 /**
  * Learn to read: a step-by-step path from a letter with a vowel mark to whole
  * sentences. short vowels → long vowels → sukūn → shadda → tanwīn → al- →
- * words in syllables → sentences. All Arabic is fully vowelled Fusha.
+ * hamza → ة and ى → words in syllables → sentences → everyday sentences to
+ * say aloud → reading without vowel marks. All Arabic is fully vowelled Fusha.
  * Draft content: needs review by an Arabic teacher.
  *
  * Every item shows the Arabic, how it is read, and why it is read that way.
  * Audio reuses an existing recording when the exact text has one (letter
- * sounds, grammar examples, story lines); the rest is read by the device voice
+ * sounds, grammar examples, story lines, lesson words); the rest is read by the device voice
  * until it is recorded (ids rd-<step>.<i>).
  *
  * Translations: en/sv/ar here; de/fr/ru/uk in lib/translations/reading/*.json,
@@ -28,6 +30,8 @@ export type ReadItem = {
   note?: Texts;
   /** What it means, for words and sentences. */
   meaning?: Texts;
+  /** The same word with its vowel marks (for the step without marks). */
+  vowelled?: string;
   /** The word split into syllables, as read. */
   parts?: string[];
   /** An existing recording of exactly this text. */
@@ -42,6 +46,8 @@ export type ReadStep = {
   goal: Tri;
   explain: Tri[];
   items: ReadItem[];
+  /** Everyday sentences to say aloud: the check also asks for the sentence from its meaning. */
+  speak?: boolean;
   /** A page elsewhere on the site that goes further. */
   more?: { path: string; label: Tri };
 };
@@ -68,6 +74,15 @@ const N = {
   sun: { en: 'sun letter: the l is silent', sv: 'solbokstav: l hörs inte', ar: 'حرف شمسي: اللام لا تُنطق' },
   moon: { en: 'moon letter: you say the l', sv: 'månbokstav: l hörs', ar: 'حرف قمري: اللام تُنطق' },
   taa: { en: 'ة is read t before an ending', sv: 'ة läses t före en ändelse', ar: 'التاء المربوطة تُنطق تاءً قبل الحركة' },
+  allShort: { en: 'only short vowels: one letter, one syllable', sv: 'bara korta vokaler: en bokstav, en stavelse', ar: 'حركات قصيرة فقط: كلّ حرف مقطع' },
+  hamzaAlif: { en: 'hamza on alif: a short stop, then the vowel', sv: 'hamza på alif: ett kort stopp, sedan vokalen', ar: 'همزة على الألف: وقفة قصيرة ثمّ الحركة' },
+  hamzaWaw: { en: 'hamza on و: the و itself is not said', sv: 'hamza på و: själva و uttalas inte', ar: 'همزة على الواو: الواو لا تُنطق' },
+  hamzaYa: { en: 'hamza on ئ: the dotless ي is not said', sv: 'hamza på ئ: det prickfria ي uttalas inte', ar: 'همزة على نبرة: الياء لا تُنطق' },
+  hamzaAlone: { en: 'hamza on its own at the end', sv: 'hamza ensam i slutet', ar: 'همزة على السطر في آخر الكلمة' },
+  madda: { en: 'آ = hamza + long ā', sv: 'آ = hamza + långt ā', ar: 'آ = همزة + ألف مدّ' },
+  maqsura: { en: 'ى at the end → long ā', sv: 'ى i slutet → långt ā', ar: 'الألف المقصورة ← ā طويلة' },
+  taaStop: { en: 'ة when you stop → -a', sv: 'ة när du stannar → -a', ar: 'التاء المربوطة عند الوقف ← -a' },
+  anMaqsura: { en: 'ًى at the end → -an, or -ā when you stop', sv: 'ًى i slutet → -an, eller -ā när du stannar', ar: 'تنوين فتح على ألف مقصورة ← -an' },
 } satisfies Record<string, Tri>;
 
 const m = (en: string, sv: string): Texts => ({ en, sv });
@@ -89,6 +104,12 @@ function storyLine(slug: string, i: number): ReadItem {
   const s = STORIES.find((x) => x.id === `story-${slug}`)!;
   const l = s.lines[i];
   return { ar: l.ar, latin: l.latin, meaning: m(l.en, l.sv), audio: storyLineId(s.id, i) };
+}
+
+/** A lesson word written without vowel marks (same recording). */
+function plain(id: string, vowelled: string): ReadItem {
+  const x = ALL_WORDS[id];
+  return { ar: x.ar, latin: x.latin.split(' / ')[0], vowelled, meaning: m(x.en, x.sv), audio: id };
 }
 
 const word = (ar: string, latin: string, meaning: Texts, note?: Texts, parts?: string[], spoken?: string): ReadItem => ({
@@ -134,6 +155,15 @@ export const READING_STEPS: ReadStep[] = [
       sound('م', 'a', N.fatha),
       sound('م', 'i', N.kasra),
       sound('م', 'u', N.damma),
+      sound('د', 'a', N.fatha),
+      sound('ر', 'i', N.kasra),
+      sound('ك', 'u', N.damma),
+      sound('ل', 'a', N.fatha),
+      sound('ق', 'i', N.kasra),
+      sound('ج', 'u', N.damma),
+      word('كَتَبَ', 'ka-ta-ba', m('he wrote', 'han skrev'), N.allShort, ['كَ', 'تَ', 'بَ']),
+      word('ذَهَبَ', 'dha-ha-ba', m('he went', 'han gick'), N.allShort, ['ذَ', 'هَ', 'بَ']),
+      word('جَلَسَ', 'ja-la-sa', m('he sat down', 'han satte sig'), N.allShort, ['جَ', 'لَ', 'سَ']),
     ],
     more: { path: 'letters', label: { en: 'All 28 letters and their sounds', sv: 'Alla 28 bokstäver och deras ljud', ar: 'الحروف الثمانية والعشرون وأصواتها' } },
   },
@@ -161,6 +191,8 @@ export const READING_STEPS: ReadStep[] = [
       word('لَا', 'lā', m('no', 'nej'), N.longA),
       word('فِي', 'fī', m('in', 'i'), N.longI),
       word('سَامِي', 'sā-mī', m('Sami (a name)', 'Sami (ett namn)'), N.longA, ['سَا', 'مِي']),
+      word('نَامَ', 'nā-ma', m('he slept', 'han sov'), N.longA, ['نَا', 'مَ']),
+      example('pronoun-endings', 0, 'ki-tā-bī', N.longI, ['كِ', 'تَا', 'بِي']),
       word('لُولُو', 'lū-lū', m('Lulu (the cat in a story)', 'Lulu (katten i en berättelse)'), N.longU, ['لُو', 'لُو']),
     ],
   },
@@ -193,6 +225,8 @@ export const READING_STEPS: ReadStep[] = [
       word('لَمْ', 'lam', m('did not', 'gjorde inte'), N.sukun),
       { ...sound('و', '0', N.aw), meaning: m('or', 'eller') },
       { ...sound('ي', '0', N.ay), meaning: m('that is', 'det vill säga') },
+      word('أَنْتَ', 'an-ta', m('you (to a man)', 'du (till en man)'), N.sukun, ['أَنْ', 'تَ']),
+      word('قُلْتُ', 'qul-tu', m('I said', 'jag sa'), N.sukun, ['قُلْ', 'تُ']),
       word('بَيْنَ', 'bay-na', m('between', 'mellan'), N.ay, ['بَيْ', 'نَ']),
     ],
   },
@@ -216,6 +250,7 @@ export const READING_STEPS: ReadStep[] = [
       word('ثُمَّ', 'thum-ma', m('then', 'sedan'), N.shadda, ['ثُمْ', 'مَ']),
       word('أُمِّي', 'um-mī', m('my mother', 'min mamma'), N.shadda, ['أُمْ', 'مِي']),
       word('عَلَّمَ', 'ʿal-la-ma', m('he taught', 'han lärde ut'), N.shadda, ['عَلْ', 'لَ', 'مَ']),
+      word('يُحِبُّ', 'yu-ḥib-bu', m('he loves', 'han älskar'), N.shadda, ['يُ', 'حِبْ', 'بُ']),
       example('gender', 2, 'mu-ʿal-lim', N.shadda, ['مُ', 'عَلْ', 'لِمْ']),
       example('pronoun-endings', 6, 'say-yā-ra-tī', N.shadda, ['سَيْ', 'يَا', 'رَ', 'تِي']),
     ],
@@ -279,6 +314,69 @@ export const READING_STEPS: ReadStep[] = [
     more: { path: 'grammar/sun-moon', label: { en: 'Practise the sun and moon letters', sv: 'Öva sol- och månbokstäverna', ar: 'تمرّن على الحروف الشمسية والقمرية' } },
   },
   {
+    id: 'hamza',
+    title: { en: 'Hamza: the short stop', sv: 'Hamza: det korta stoppet', ar: 'الهمزة' },
+    goal: { en: 'Read hamza on its different seats.', sv: 'Läsa hamza på dess olika bärare.', ar: 'أن تقرأ الهمزة على كراسيها المختلفة.' },
+    explain: [
+      {
+        en: 'Hamza (ء) is a short catch in the throat, like the break in “uh-oh”. In Latin letters it is ʾ.',
+        sv: 'Hamza (ء) är ett kort stopp i strupen, som pausen i ”o-oj”. Med latinska bokstäver skrivs den ʾ.',
+        ar: 'الهمزةُ (ء) وقفةٌ قصيرةٌ في الحلقِ، وتُكتبُ بالحروفِ اللاتينيّةِ ʾ.',
+      },
+      {
+        en: 'At the start of a word it sits on an alif: أَ and أُ above, إِ below.',
+        sv: 'I början av ett ord sitter den på ett alif: أَ och أُ ovanför, إِ under.',
+        ar: 'في أوّلِ الكلمةِ تُكتبُ على الألفِ: فوقَها مع الفتحةِ والضمّةِ (أَ أُ)، وتحتَها مع الكسرةِ (إِ).',
+      },
+      {
+        en: 'Inside or at the end of a word it can sit on و (ؤ), on a ي without dots (ئ), or alone (ء). Only the hamza is said, not its seat.',
+        sv: 'Inne i eller i slutet av ett ord kan den sitta på و (ؤ), på ett ي utan prickar (ئ) eller ensam (ء). Bara hamza uttalas, inte bäraren.',
+        ar: 'في وسطِ الكلمةِ أو آخرِها تُكتبُ على الواوِ (ؤ) أو على نبرةٍ (ئ) أو على السطرِ (ء)، ويُنطقُ صوتُ الهمزةِ وحدَه.',
+      },
+      { en: 'آ (alif madda) is a hamza with a long ā: آكُلُ = ākulu.', sv: 'آ (alif madda) är en hamza med långt ā: آكُلُ = ākulu.', ar: 'الألفُ الممدودةُ (آ) همزةٌ بعدَها ألفُ مدٍّ: آكُلُ.' },
+    ],
+    items: [
+      word('أَنَا', 'a-nā', m('I', 'jag'), N.hamzaAlif, ['أَ', 'نَا']),
+      word('أُخْتٌ', 'ukh-tun', m('a sister', 'en syster'), N.hamzaAlif, ['أُخْ', 'تُنْ']),
+      word('إِنْسَانٌ', 'in-sā-nun', m('a human being', 'en människa'), N.hamzaAlif, ['إِنْ', 'سَا', 'نُنْ']),
+      word('سَأَلَ', 'sa-ʾa-la', m('he asked', 'han frågade'), N.hamzaAlif, ['سَ', 'أَ', 'لَ']),
+      word('سُؤَالٌ', 'su-ʾā-lun', m('a question', 'en fråga'), N.hamzaWaw, ['سُ', 'ؤَا', 'لُنْ']),
+      word('رَئِيسٌ', 'ra-ʾī-sun', m('a president, a boss', 'en president, en chef'), N.hamzaYa, ['رَ', 'ئِي', 'سُنْ']),
+      word('مَاءٌ', 'mā-ʾun', m('water', 'vatten'), N.hamzaAlone, ['مَا', 'ءُنْ']),
+      word('قَرَأَ', 'qa-ra-ʾa', m('he read', 'han läste'), N.hamzaAlif, ['قَ', 'رَ', 'أَ']),
+      word('آكُلُ', 'ā-ku-lu', m('I eat', 'jag äter'), N.madda, ['آ', 'كُ', 'لُ']),
+    ],
+  },
+  {
+    id: 'endings',
+    title: { en: 'ة and ى at the end', sv: 'ة och ى i slutet', ar: 'التاء المربوطة والألف المقصورة' },
+    goal: { en: 'Read the two special word endings.', sv: 'Läsa de två speciella ordsluten.', ar: 'أن تقرأ نهايتين خاصّتين للكلمة.' },
+    explain: [
+      {
+        en: 'ة (tāʾ marbūṭa) looks like ه with two dots. It is said t before a vowel and -a when you stop: مَدِينَةٌ = madīnatun, or madīna.',
+        sv: 'ة (tāʾ marbūṭa) ser ut som ه med två prickar. Den uttalas t före en vokal och -a när du stannar: مَدِينَةٌ = madīnatun, eller madīna.',
+        ar: 'التاءُ المربوطةُ (ة) تُشبهُ الهاءَ بنقطتينِ، تُنطقُ تاءً مع الحركةِ وهاءً عندَ الوقفِ: مَدِينَةٌ، مَدِينَهْ.',
+      },
+      { en: 'It often marks a feminine word: طَالِبٌ → طَالِبَةٌ.', sv: 'Den visar ofta ett feminint ord: طَالِبٌ → طَالِبَةٌ.', ar: 'وكثيراً ما تدلُّ على المؤنّثِ: طَالِبٌ ← طَالِبَةٌ.' },
+      {
+        en: 'ى (alif maqṣūra) looks like ي without dots. At the end of a word it is a long ā: عَلَى = ʿalā.',
+        sv: 'ى (alif maqṣūra) ser ut som ي utan prickar. I slutet av ett ord är det ett långt ā: عَلَى = ʿalā.',
+        ar: 'الألفُ المقصورةُ (ى) ياءٌ بلا نقاطٍ في آخرِ الكلمةِ، وتُنطقُ ألفاً: عَلَى.',
+      },
+    ],
+    items: [
+      word('مَدِينَةٌ', 'ma-dī-na-tun', m('a city', 'en stad'), N.taa, ['مَ', 'دِي', 'نَ', 'تُنْ']),
+      word('سَاعَةٌ', 'sā-ʿa-tun', m('an hour, a watch', 'en timme, en klocka'), N.taa, ['سَا', 'عَ', 'تُنْ']),
+      word('شَجَرَةٌ', 'sha-ja-ra-tun', m('a tree', 'ett träd'), N.taa, ['شَ', 'جَ', 'رَ', 'تُنْ']),
+      word('سَيَّارَةُ سَامِي', 'say-yā-ra-tu sā-mī', m('Sami’s car', 'Samis bil'), N.taa),
+      word('مَدْرَسَةٌ.', 'mad-ra-sa.', m('A school.', 'En skola.'), N.taaStop, ['مَدْ', 'رَ', 'سَهْ']),
+      word('عَلَى', 'ʿa-lā', m('on', 'på'), N.maqsura, ['عَ', 'لَى']),
+      word('إِلَى', 'i-lā', m('to', 'till'), N.maqsura, ['إِ', 'لَى']),
+      word('لَيْلَى', 'lay-lā', m('Layla (a name)', 'Layla (ett namn)'), N.maqsura, ['لَيْ', 'لَى']),
+      word('مُسْتَشْفًى', 'mus-tash-fan', m('a hospital', 'ett sjukhus'), N.anMaqsura, ['مُسْ', 'تَشْ', 'فَنْ']),
+    ],
+  },
+  {
     id: 'words',
     title: { en: 'Whole words', sv: 'Hela ord', ar: 'قراءة الكلمات' },
     goal: { en: 'Split a word into syllables and read it.', sv: 'Dela ett ord i stavelser och läsa det.', ar: 'أن تقسّم الكلمة إلى مقاطع وتقرأها.' },
@@ -305,6 +403,7 @@ export const READING_STEPS: ReadStep[] = [
       word('مَدْرَسَةٌ', 'mad-ra-sa-tun', m('a school', 'en skola'), N.taa, ['مَدْ', 'رَ', 'سَ', 'تُنْ']),
       word('طَالِبَةٌ', 'ṭā-li-ba-tun', m('a student (woman)', 'en student (kvinna)'), N.taa, ['طَا', 'لِ', 'بَ', 'تُنْ']),
       word('مَكْتَبَةٌ', 'mak-ta-ba-tun', m('a library, a bookshop', 'ett bibliotek, en bokhandel'), N.taa, ['مَكْ', 'تَ', 'بَ', 'تُنْ']),
+      word('تَعَلَّمْتُ', 'ta-ʿal-lam-tu', m('I learned', 'jag lärde mig'), undefined, ['تَ', 'عَلْ', 'لَمْ', 'تُ']),
       word('يَكْتُبُونَ', 'yak-tu-bū-na', m('they write', 'de skriver'), undefined, ['يَكْ', 'تُ', 'بُو', 'نَ']),
     ],
   },
@@ -340,7 +439,99 @@ export const READING_STEPS: ReadStep[] = [
     ],
     more: { path: 'stories', label: { en: 'Read the short stories', sv: 'Läs de korta berättelserna', ar: 'اقرأ القصص القصيرة' } },
   },
+  {
+    id: 'say-it',
+    speak: true,
+    title: { en: 'Say it: everyday sentences', sv: 'Säg det: vardagsmeningar', ar: 'تكلّم: جمل يومية' },
+    goal: {
+      en: 'Read sentences you can use in a conversation, and say them aloud.',
+      sv: 'Läsa meningar du kan använda i ett samtal och säga dem högt.',
+      ar: 'أن تقرأ جملاً تستعملها في المحادثة وتقولها بصوت عالٍ.',
+    },
+    explain: [
+      {
+        en: 'Listen first, then read the sentence aloud at the same speed. Press 🎤 to check how you said it.',
+        sv: 'Lyssna först och läs sedan meningen högt i samma takt. Tryck på 🎤 för att kontrollera hur du sa den.',
+        ar: 'استمعْ أوّلاً، ثمّ اقرأِ الجملةَ بصوتٍ عالٍ بالسرعةِ نفسِها، واضغطْ 🎤 لتتحقّقَ من نطقِك.',
+      },
+      {
+        en: 'Then cover the Arabic and say the sentence from its meaning alone.',
+        sv: 'Täck sedan över arabiskan och säg meningen bara utifrån betydelsen.',
+        ar: 'ثمّ غطِّ النصَّ العربيَّ وقلِ الجملةَ من معناها فقط.',
+      },
+      {
+        en: 'When speaking, people usually stop on a sukūn at the end of a sentence: كَيْفَ حَالُكَ؟ is said kayfa ḥāluk?',
+        sv: 'När man talar stannar man oftast på en sukun i slutet av meningen: كَيْفَ حَالُكَ؟ sägs kayfa ḥāluk?',
+        ar: 'في الكلامِ نقفُ غالباً بالسكونِ في آخرِ الجملةِ: كَيْفَ حَالُكْ؟',
+      },
+      {
+        en: 'To a woman, “you” and “your” change: كَيْفَ حَالُكِ؟ (ḥāluki), مَا اسْمُكِ؟ (ismuki).',
+        sv: 'Till en kvinna ändras ”du” och ”din”: كَيْفَ حَالُكِ؟ (ḥāluki), مَا اسْمُكِ؟ (ismuki).',
+        ar: 'عندَ مخاطبةِ المؤنّثِ نكسرُ الكافَ: كَيْفَ حَالُكِ؟ مَا اسْمُكِ؟',
+      },
+    ],
+    items: [
+      word('مَرْحَبًا.', 'marḥabā.', m('Hello.', 'Hej.')),
+      word('اَلسَّلَامُ عَلَيْكُمْ.', 'as-salāmu ʿalaykum.', m('Peace be upon you (hello).', 'Frid över er (hej).')),
+      word('كَيْفَ حَالُكَ؟', 'kayfa ḥāluk?', m('How are you? (to a man)', 'Hur mår du? (till en man)')),
+      word('أَنَا بِخَيْرٍ، شُكْرًا.', 'anā bi-khayr, shukrā.', m('I am fine, thank you.', 'Jag mår bra, tack.')),
+      word('مَا اسْمُكَ؟', 'mā smuk?', m('What is your name? (to a man)', 'Vad heter du? (till en man)')),
+      word('اِسْمِي سَامِي.', 'ismī sāmī.', m('My name is Sami.', 'Jag heter Sami.')),
+      word('مِنْ أَيْنَ أَنْتَ؟', 'min ayna ant?', m('Where are you from? (to a man)', 'Var kommer du ifrån? (till en man)')),
+      word('أَنَا مِنَ السُّوَيْدِ.', 'anā mina s-suwayd.', m('I am from Sweden.', 'Jag kommer från Sverige.')),
+      word('هَلْ تَتَكَلَّمُ العَرَبِيَّةَ؟', 'hal tatakallamu l-ʿarabiyya?', m('Do you speak Arabic? (to a man)', 'Talar du arabiska? (till en man)')),
+      word('قَلِيلًا.', 'qalīlā.', m('A little.', 'Lite grann.')),
+      word('لَا أَفْهَمُ، أَعِدْ مِنْ فَضْلِكَ.', 'lā afham, aʿid min faḍlik.', m('I don’t understand. Say it again, please.', 'Jag förstår inte. Säg det igen, tack.')),
+      word('إِلَى اللِّقَاءِ.', 'ilā l-liqāʾ.', m('Goodbye.', 'Hej då.')),
+    ],
+    more: { path: 'pronounce', label: { en: 'More pronunciation practice', sv: 'Mer uttalsövning', ar: 'تمرين نطق إضافي' } },
+  },
+  {
+    id: 'no-marks',
+    title: { en: 'Reading without vowel marks', sv: 'Läsa utan vokaltecken', ar: 'القراءة بلا حركات' },
+    goal: {
+      en: 'Read familiar words with no marks, as in books and on signs.',
+      sv: 'Läsa kända ord utan tecken, som i böcker och på skyltar.',
+      ar: 'أن تقرأ كلمات مألوفة بلا حركات كما في الكتب واللافتات.',
+    },
+    explain: [
+      {
+        en: 'Most Arabic you will see has no vowel marks: you read it because you know the word.',
+        sv: 'Det mesta arabiska du ser har inga vokaltecken: du läser det för att du känner igen ordet.',
+        ar: 'أكثرُ ما تراهُ مكتوباً بالعربيّةِ بلا حركاتٍ، وتقرؤهُ لأنّك تعرفُ الكلمةَ.',
+      },
+      {
+        en: 'The long vowels ا و ي are still written, so they help you: باب = bāb.',
+        sv: 'De långa vokalerna ا و ي skrivs ändå, så de hjälper dig: باب = bāb.',
+        ar: 'حروفُ المدِّ (ا و ي) تُكتبُ دائماً، فهي تساعدُك: باب.',
+      },
+      {
+        en: 'Try to read each word first, then check with the vowelled form beside it and the 🔊.',
+        sv: 'Försök läsa varje ord först och kontrollera sedan med den vokaliserade formen bredvid och 🔊.',
+        ar: 'حاولْ أن تقرأَ الكلمةَ أوّلاً، ثمّ تحقّقْ بالكلمةِ المشكولةِ بجانبِها وبالصوتِ.',
+      },
+    ],
+    items: [
+      plain('rw-door', 'بَابٌ'),
+      plain('rw-house', 'بَيْتٌ'),
+      plain('rw-book', 'كِتَابٌ'),
+      plain('rw-water', 'مَاءٌ'),
+      plain('rw-boy', 'وَلَدٌ'),
+      plain('rw-girl', 'بِنْتٌ'),
+      plain('fd-coffee', 'قَهْوَةٌ'),
+      plain('ph-pharmacy', 'صَيْدَلِيَّةٌ'),
+      plain('shukran', 'شُكْرًا'),
+      { ...plain('kifak', 'كَيْفَ حَالُكَ؟'), latin: 'kayfa ḥāluk?' },
+      { ar: 'مطعم', latin: 'maṭʿam', vowelled: 'مَطْعَمٌ', meaning: m('restaurant', 'restaurang') },
+      { ar: 'مخرج', latin: 'makhraj', vowelled: 'مَخْرَجٌ', meaning: m('exit (sign)', 'utgång (skylt)') },
+      { ar: 'مدخل', latin: 'madkhal', vowelled: 'مَدْخَلٌ', meaning: m('entrance (sign)', 'ingång (skylt)') },
+    ],
+    more: { path: 'dictation', label: { en: 'Write words you hear (dictation)', sv: 'Skriv ord du hör (diktamen)', ar: 'اكتب ما تسمع (إملاء)' } },
+  },
 ];
+
+/** Long enough for speech recognition to check (not a lone syllable such as بَ). */
+export const canCheckSpeech = (x: ReadItem) => !!x.meaning && x.ar.replace(/[^\u0621-\u064A]/g, '').length >= 2;
 
 export function readingStepById(id: string) {
   return READING_STEPS.find((s) => s.id === id);

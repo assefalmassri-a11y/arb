@@ -86,7 +86,7 @@ To generate again (for example after adding lessons):
 ## Learn to read
 
 `lib/reading.ts` reuses a recording whenever the exact text already has one:
-letter sounds (`snd-…`), grammar examples (`gr-…`) and story sentences
-(`story-…`). The other items (ids `rd-<step>.<i>`, about 30 short words and
-two sentences) use the device voice until they are recorded or generated;
+letter sounds (`snd-…`), grammar examples (`gr-…`), story sentences
+(`story-…`) and unvowelled lesson words (`rw-…` and others). The other items
+(ids `rd-<step>.<i>`, about 70 words and sentences) use the device voice until they are recorded or generated;
 they are listed on the recording page under "Learn to read".

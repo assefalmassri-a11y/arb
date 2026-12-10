@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { t, tx, glossLocale, type Locale } from '@/lib/i18n';
 import { lessonById, ALL_WORDS, LESSONS } from '@/lib/lessons';
+import { MARKS_LESSON_ID } from '@/lib/marks';
 import { buildSteps, type Step } from '@/lib/exercises';
 import Stats from './Stats';
 import AudioButton from './AudioButton';
@@ -19,6 +20,8 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
   const d = t(locale);
   const gl = glossLocale(locale);
   const lesson = lessonById(lessonId)!;
+  // The vowel-marks lesson always shows the marks, whatever the marks mode (lib/marks.ts).
+  const teachesMarks = lesson.id === MARKS_LESSON_ID;
   const progress = useProgress();
   const showLatin = progress?.prefs.showLatin ?? true;
   const showGloss = progress?.prefs.showGloss ?? true;
@@ -86,7 +89,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
 
   if (finished) {
     return (
-      <div className="lesson done-screen">
+      <div className="lesson done-screen" data-marks={teachesMarks || undefined}>
         <p className="eyebrow">{tx(lesson.title, locale)}</p>
         <h1>{d.lessonDone} 🎉</h1>
         <p className="score">
@@ -112,7 +115,7 @@ export default function LessonPlayer({ locale, lessonId }: { locale: Locale; les
   }
 
   return (
-    <div className="lesson">
+    <div className="lesson" data-marks={teachesMarks || undefined}>
       <div className="lesson-top">
         <Link href={`/${locale}/learn/`} className="close" aria-label={d.backToPath}>
           ✕

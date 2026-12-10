@@ -176,13 +176,20 @@ export function readingQuizSteps(step: ReadStep, locale: Locale, rand: () => num
   const prev = READING_STEPS[READING_STEPS.findIndex((s) => s.id === step.id) - 1];
   const latinPool = step.items.concat(prev?.items ?? []).map((x) => x.latin);
   const items = step.items.map((x, i) => ({ x, id: readingAudioId(step, i) }));
+  const gl = locale === 'ar' ? 'en' : locale;
   return shuffle(items, rand)
     .slice(0, count)
     .map(({ x, id }, i) => {
       const w = word(id, x.spoken ?? x.ar, x.latin);
       const pick = (pool: string[], right: string) => [right, ...shuffle([...new Set(pool)].filter((y) => y !== right), rand).slice(0, 3)];
+      const arabic = (label: string) => ({ label, arabic: true });
+      // Speaking steps also ask for the sentence from its meaning, as in a conversation.
+      if (step.speak && x.meaning && i % 3 === 2) {
+        const right = x.ar;
+        return choice('howSay', undefined, w, tx(x.meaning, gl), false, pick(step.items.map((y) => y.ar), right).map(arabic), rand);
+      }
       return i % 2 === 0
         ? choice('howSay', tr(locale).howRead, w, x.ar, true, pick(latinPool, x.latin).map((label) => ({ label, arabic: false })), rand)
-        : choice('listenPick', undefined, w, '', false, pick(step.items.map((y) => y.ar), x.ar).map((label) => ({ label, arabic: true })), rand);
+        : choice('listenPick', undefined, w, '', false, pick(step.items.map((y) => y.ar), x.ar).map(arabic), rand);
     });
 }

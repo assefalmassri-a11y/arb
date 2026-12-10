@@ -14,7 +14,7 @@ export default function LetterSounds({ letter, label }: { letter: Letter; label:
   const [playing, setPlaying] = useState<string | null>(null);
   if (!ok) return null;
   return (
-    <div className="letter-sounds" role="group" aria-label={label}>
+    <div className="letter-sounds" role="group" aria-label={label} data-marks>
       <span className="small muted">🔊 {label}</span>
       <div className="sound-chips">
         {sounds.map((s) => (
