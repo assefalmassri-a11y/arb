@@ -7,8 +7,9 @@ import { VERBS, verbHeadword, verbProgressId } from '@/lib/verbs';
 import { verbSteps } from '@/lib/quiz';
 import { completePractice, useProgress } from '@/lib/progress';
 import Quiz from './Quiz';
+import GuideSteps from './GuideSteps';
 
-/** All verbs as cards, plus a mixed drill over every verb. */
+/** How verbs work (step by step), all verbs as cards, plus a mixed drill over every verb. */
 export default function VerbList({ locale }: { locale: Locale }) {
   const p = tp(locale);
   const progress = useProgress();
@@ -27,6 +28,7 @@ export default function VerbList({ locale }: { locale: Locale }) {
   }
   return (
     <>
+      <GuideSteps id="verbs" title={p.howVerbsWork} locale={locale} />
       <div className="actions">
         <button className="btn primary" onClick={() => setQuiz(true)}>
           {p.verbDrillAll}

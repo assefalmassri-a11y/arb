@@ -8,8 +8,9 @@ import { topicSteps } from '@/lib/quiz';
 import { completePractice, useProgress } from '@/lib/progress';
 import AudioButton from './AudioButton';
 import Quiz from './Quiz';
+import GuideSteps from './GuideSteps';
 
-/** A grammar or numbers topic: the rule, examples with audio, then exercises. */
+/** A grammar or numbers topic: step-by-step explanation, summary, examples with audio, then exercises. */
 export default function GrammarTopic({ topic, locale }: { topic: Topic; locale: Locale }) {
   const d = t(locale);
   const p = tp(locale);
@@ -45,8 +46,9 @@ export default function GrammarTopic({ topic, locale }: { topic: Topic; locale: 
         {tx(topic.objective, locale)}
         {best !== undefined && ` · ${p.bestScore}: ${best}%`}
       </p>
+      <GuideSteps id={topic.id} title={p.stepByStep} locale={locale} />
       <section className="card rule-card">
-        <h2>{p.rules}</h2>
+        <h2>{p.summary}</h2>
         <ul className="rule-list">
           {topic.rules.map((r, i) => (
             <li key={i}>

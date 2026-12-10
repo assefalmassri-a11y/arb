@@ -93,3 +93,17 @@
   body, .app { background: #fff !important; }
   .certificate { box-shadow: none; margin: 0 auto; }
 }
+
+/* Step-by-step explanations (components/GuideSteps.tsx) */
+.guide-steps { margin: 8px 0 0; padding-inline-start: 1.4em; display: grid; gap: 18px; }
+.guide-steps > li::marker { color: var(--primary); font-weight: 700; }
+.guide-steps h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.guide-steps p { margin: 0; line-height: 1.75; }
+.guide-steps .example-list { margin-top: 6px; }
+
+/* Whole lesson on one page (components/LessonOverview.tsx) */
+.overview .card { margin-top: 12px; }
+.overview-list li { flex-wrap: nowrap; }
+.overview-list li:has(.overview-note) { flex-wrap: wrap; }
+.overview-list .example-meta { flex: 1; min-width: 0; }
+.overview-list .overview-note { flex-basis: 100%; }
