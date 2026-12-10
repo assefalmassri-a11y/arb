@@ -44,7 +44,7 @@ To generate again (for example after adding lessons):
    `scripts/tts/batches.json`: 25 items per batch, each batch one text prompt.
    `scripts/tts/overrides.json` holds what the voice should say when it differs
    from the text shown (vowel marks such as كتابُكَ; letters say their name, then
-   their sound with fatḥa: "باء، بَ"; marks say their name, then an example).
+   their sound with fatḥa: "باء، بَا"; marks say their name, then an example).
    Story sentences are generated the same way (ids `story-…`); `«»` quotes are
    dropped from the spoken text.
    Add an id regex to redo only some items: `prepare.mjs <items.json> '^(letter|m)-'`.
@@ -63,7 +63,10 @@ To generate again (for example after adding lessons):
 - **How it sounds** on each letter card: four tappable syllables with the
   three short vowels and sukūn, e.g. بَ بِ بُ أَبْ (`lib/letter-sounds.ts`,
   `components/LetterSounds.tsx`). Ids `snd-<key>-<a|i|u|0>`, e.g. `snd-b-a.mp3`.
-  Alif uses hamza (أَ إِ أُ) and long آ; و and ي with sukūn give aw / ay.
+  Alif uses hamza (أَ إِ أُ) and shows long ā in بَا; و and ي with sukūn give aw / ay.
+  The voice reads a lone بَ as the letter's name, so these clips are generated
+  from بَا بِي بُو (`spoken` in `lib/letter-sounds.ts`); the same goes for the
+  sound after each letter's name ("باء، بَا").
   Use `letterSoundId(char, vowel)` to play one from other pages.
 - 🔊 on every story sentence, and **Play the story** reads them in turn
   (`<storyId>.s<index>`, e.g. `story-market.s0.mp3`). A tapped word in a story

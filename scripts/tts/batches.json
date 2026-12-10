@@ -2,38 +2,183 @@
  {
   "items": [
    {
+    "id": "letter-alif",
+    "text": "أَلِف، آ.",
+    "words": 2
+   },
+   {
+    "id": "letter-bā",
+    "text": "باء، بَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-tā",
+    "text": "تاء، تَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-thā",
+    "text": "ثاء، ثَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-jīm",
+    "text": "جِيم، جَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-ḥā",
+    "text": "حاء، حَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-khā",
+    "text": "خاء، خَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-dāl",
+    "text": "دال، دَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-dhāl",
+    "text": "ذال، ذَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-rā",
+    "text": "راء، رَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-zāy",
+    "text": "زاي، زَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-sīn",
+    "text": "سِين، سَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-shīn",
+    "text": "شِين، شَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-ṣād",
+    "text": "صاد، صَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-ḍād",
+    "text": "ضاد، ضَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-ṭā",
+    "text": "طاء، طَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-ẓā",
+    "text": "ظاء، ظَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-ʿayn",
+    "text": "عَيْن، عَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-ghayn",
+    "text": "غَيْن، غَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-fā",
+    "text": "فاء، فَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-qāf",
+    "text": "قاف، قَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-kāf",
+    "text": "كاف، كَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-lām",
+    "text": "لام، لَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-mīm",
+    "text": "مِيم، مَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-nūn",
+    "text": "نُون، نَا.",
+    "words": 2
+   }
+  ],
+  "prompt": "أَلِف، آ.\n\nباء، بَا.\n\nتاء، تَا.\n\nثاء، ثَا.\n\nجِيم، جَا.\n\nحاء، حَا.\n\nخاء، خَا.\n\nدال، دَا.\n\nذال، ذَا.\n\nراء، رَا.\n\nزاي، زَا.\n\nسِين، سَا.\n\nشِين، شَا.\n\nصاد، صَا.\n\nضاد، ضَا.\n\nطاء، طَا.\n\nظاء، ظَا.\n\nعَيْن، عَا.\n\nغَيْن، غَا.\n\nفاء، فَا.\n\nقاف، قَا.\n\nكاف، كَا.\n\nلام، لَا.\n\nمِيم، مَا.\n\nنُون، نَا."
+ },
+ {
+  "items": [
+   {
+    "id": "letter-hā",
+    "text": "هاء، هَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-wāw",
+    "text": "واو، وَا.",
+    "words": 2
+   },
+   {
+    "id": "letter-yā",
+    "text": "ياء، يَا.",
+    "words": 2
+   },
+   {
     "id": "snd-alif-a",
-    "text": "أَ.",
-    "words": 1
-   },
-   {
-    "id": "snd-alif-i",
-    "text": "إِ.",
-    "words": 1
-   },
-   {
-    "id": "snd-alif-u",
-    "text": "أُ.",
-    "words": 1
-   },
-   {
-    "id": "snd-alif-0",
     "text": "آ.",
     "words": 1
    },
    {
+    "id": "snd-alif-i",
+    "text": "إِي.",
+    "words": 1
+   },
+   {
+    "id": "snd-alif-u",
+    "text": "أُو.",
+    "words": 1
+   },
+   {
+    "id": "snd-alif-0",
+    "text": "بَا.",
+    "words": 1
+   },
+   {
     "id": "snd-b-a",
-    "text": "بَ.",
+    "text": "بَا.",
     "words": 1
    },
    {
     "id": "snd-b-i",
-    "text": "بِ.",
+    "text": "بِي.",
     "words": 1
    },
    {
     "id": "snd-b-u",
-    "text": "بُ.",
+    "text": "بُو.",
     "words": 1
    },
    {
@@ -43,17 +188,17 @@
    },
    {
     "id": "snd-t-a",
-    "text": "تَ.",
+    "text": "تَا.",
     "words": 1
    },
    {
     "id": "snd-t-i",
-    "text": "تِ.",
+    "text": "تِي.",
     "words": 1
    },
    {
     "id": "snd-t-u",
-    "text": "تُ.",
+    "text": "تُو.",
     "words": 1
    },
    {
@@ -63,17 +208,17 @@
    },
    {
     "id": "snd-th-a",
-    "text": "ثَ.",
+    "text": "ثَا.",
     "words": 1
    },
    {
     "id": "snd-th-i",
-    "text": "ثِ.",
+    "text": "ثِي.",
     "words": 1
    },
    {
     "id": "snd-th-u",
-    "text": "ثُ.",
+    "text": "ثُو.",
     "words": 1
    },
    {
@@ -83,17 +228,17 @@
    },
    {
     "id": "snd-j-a",
-    "text": "جَ.",
+    "text": "جَا.",
     "words": 1
    },
    {
     "id": "snd-j-i",
-    "text": "جِ.",
+    "text": "جِي.",
     "words": 1
    },
    {
     "id": "snd-j-u",
-    "text": "جُ.",
+    "text": "جُو.",
     "words": 1
    },
    {
@@ -103,17 +248,22 @@
    },
    {
     "id": "snd-hh-a",
-    "text": "حَ.",
+    "text": "حَا.",
     "words": 1
    },
    {
     "id": "snd-hh-i",
-    "text": "حِ.",
+    "text": "حِي.",
     "words": 1
-   },
+   }
+  ],
+  "prompt": "هاء، هَا.\n\nواو، وَا.\n\nياء، يَا.\n\nآ.\n\nإِي.\n\nأُو.\n\nبَا.\n\nبَا.\n\nبِي.\n\nبُو.\n\nأَبْ.\n\nتَا.\n\nتِي.\n\nتُو.\n\nأَتْ.\n\nثَا.\n\nثِي.\n\nثُو.\n\nأَثْ.\n\nجَا.\n\nجِي.\n\nجُو.\n\nأَجْ.\n\nحَا.\n\nحِي."
+ },
+ {
+  "items": [
    {
     "id": "snd-hh-u",
-    "text": "حُ.",
+    "text": "حُو.",
     "words": 1
    },
    {
@@ -123,22 +273,17 @@
    },
    {
     "id": "snd-kh-a",
-    "text": "خَ.",
+    "text": "خَا.",
     "words": 1
-   }
-  ],
-  "prompt": "أَ.\n\nإِ.\n\nأُ.\n\nآ.\n\nبَ.\n\nبِ.\n\nبُ.\n\nأَبْ.\n\nتَ.\n\nتِ.\n\nتُ.\n\nأَتْ.\n\nثَ.\n\nثِ.\n\nثُ.\n\nأَثْ.\n\nجَ.\n\nجِ.\n\nجُ.\n\nأَجْ.\n\nحَ.\n\nحِ.\n\nحُ.\n\nأَحْ.\n\nخَ."
- },
- {
-  "items": [
+   },
    {
     "id": "snd-kh-i",
-    "text": "خِ.",
+    "text": "خِي.",
     "words": 1
    },
    {
     "id": "snd-kh-u",
-    "text": "خُ.",
+    "text": "خُو.",
     "words": 1
    },
    {
@@ -148,17 +293,17 @@
    },
    {
     "id": "snd-d-a",
-    "text": "دَ.",
+    "text": "دَا.",
     "words": 1
    },
    {
     "id": "snd-d-i",
-    "text": "دِ.",
+    "text": "دِي.",
     "words": 1
    },
    {
     "id": "snd-d-u",
-    "text": "دُ.",
+    "text": "دُو.",
     "words": 1
    },
    {
@@ -168,17 +313,17 @@
    },
    {
     "id": "snd-dh-a",
-    "text": "ذَ.",
+    "text": "ذَا.",
     "words": 1
    },
    {
     "id": "snd-dh-i",
-    "text": "ذِ.",
+    "text": "ذِي.",
     "words": 1
    },
    {
     "id": "snd-dh-u",
-    "text": "ذُ.",
+    "text": "ذُو.",
     "words": 1
    },
    {
@@ -188,17 +333,17 @@
    },
    {
     "id": "snd-r-a",
-    "text": "رَ.",
+    "text": "رَا.",
     "words": 1
    },
    {
     "id": "snd-r-i",
-    "text": "رِ.",
+    "text": "رِي.",
     "words": 1
    },
    {
     "id": "snd-r-u",
-    "text": "رُ.",
+    "text": "رُو.",
     "words": 1
    },
    {
@@ -208,17 +353,17 @@
    },
    {
     "id": "snd-z-a",
-    "text": "زَ.",
+    "text": "زَا.",
     "words": 1
    },
    {
     "id": "snd-z-i",
-    "text": "زِ.",
+    "text": "زِي.",
     "words": 1
    },
    {
     "id": "snd-z-u",
-    "text": "زُ.",
+    "text": "زُو.",
     "words": 1
    },
    {
@@ -228,19 +373,24 @@
    },
    {
     "id": "snd-s-a",
-    "text": "سَ.",
+    "text": "سَا.",
     "words": 1
    },
    {
     "id": "snd-s-i",
-    "text": "سِ.",
+    "text": "سِي.",
     "words": 1
    },
    {
     "id": "snd-s-u",
-    "text": "سُ.",
+    "text": "سُو.",
     "words": 1
-   },
+   }
+  ],
+  "prompt": "حُو.\n\nأَحْ.\n\nخَا.\n\nخِي.\n\nخُو.\n\nأَخْ.\n\nدَا.\n\nدِي.\n\nدُو.\n\nأَدْ.\n\nذَا.\n\nذِي.\n\nذُو.\n\nأَذْ.\n\nرَا.\n\nرِي.\n\nرُو.\n\nأَرْ.\n\nزَا.\n\nزِي.\n\nزُو.\n\nأَزْ.\n\nسَا.\n\nسِي.\n\nسُو."
+ },
+ {
+  "items": [
    {
     "id": "snd-s-0",
     "text": "أَسْ.",
@@ -248,22 +398,17 @@
    },
    {
     "id": "snd-sh-a",
-    "text": "شَ.",
+    "text": "شَا.",
     "words": 1
    },
    {
     "id": "snd-sh-i",
-    "text": "شِ.",
+    "text": "شِي.",
     "words": 1
-   }
-  ],
-  "prompt": "خِ.\n\nخُ.\n\nأَخْ.\n\nدَ.\n\nدِ.\n\nدُ.\n\nأَدْ.\n\nذَ.\n\nذِ.\n\nذُ.\n\nأَذْ.\n\nرَ.\n\nرِ.\n\nرُ.\n\nأَرْ.\n\nزَ.\n\nزِ.\n\nزُ.\n\nأَزْ.\n\nسَ.\n\nسِ.\n\nسُ.\n\nأَسْ.\n\nشَ.\n\nشِ."
- },
- {
-  "items": [
+   },
    {
     "id": "snd-sh-u",
-    "text": "شُ.",
+    "text": "شُو.",
     "words": 1
    },
    {
@@ -273,17 +418,17 @@
    },
    {
     "id": "snd-ss-a",
-    "text": "صَ.",
+    "text": "صَا.",
     "words": 1
    },
    {
     "id": "snd-ss-i",
-    "text": "صِ.",
+    "text": "صِي.",
     "words": 1
    },
    {
     "id": "snd-ss-u",
-    "text": "صُ.",
+    "text": "صُو.",
     "words": 1
    },
    {
@@ -293,17 +438,17 @@
    },
    {
     "id": "snd-dd-a",
-    "text": "ضَ.",
+    "text": "ضَا.",
     "words": 1
    },
    {
     "id": "snd-dd-i",
-    "text": "ضِ.",
+    "text": "ضِي.",
     "words": 1
    },
    {
     "id": "snd-dd-u",
-    "text": "ضُ.",
+    "text": "ضُو.",
     "words": 1
    },
    {
@@ -313,17 +458,17 @@
    },
    {
     "id": "snd-tt-a",
-    "text": "طَ.",
+    "text": "طَا.",
     "words": 1
    },
    {
     "id": "snd-tt-i",
-    "text": "طِ.",
+    "text": "طِي.",
     "words": 1
    },
    {
     "id": "snd-tt-u",
-    "text": "طُ.",
+    "text": "طُو.",
     "words": 1
    },
    {
@@ -333,17 +478,17 @@
    },
    {
     "id": "snd-zz-a",
-    "text": "ظَ.",
+    "text": "ظَا.",
     "words": 1
    },
    {
     "id": "snd-zz-i",
-    "text": "ظِ.",
+    "text": "ظِي.",
     "words": 1
    },
    {
     "id": "snd-zz-u",
-    "text": "ظُ.",
+    "text": "ظُو.",
     "words": 1
    },
    {
@@ -353,44 +498,44 @@
    },
    {
     "id": "snd-ayn-a",
-    "text": "عَ.",
+    "text": "عَا.",
     "words": 1
    },
    {
     "id": "snd-ayn-i",
-    "text": "عِ.",
+    "text": "عِي.",
     "words": 1
    },
    {
     "id": "snd-ayn-u",
-    "text": "عُ.",
+    "text": "عُو.",
     "words": 1
    },
    {
     "id": "snd-ayn-0",
     "text": "أَعْ.",
     "words": 1
-   },
+   }
+  ],
+  "prompt": "أَسْ.\n\nشَا.\n\nشِي.\n\nشُو.\n\nأَشْ.\n\nصَا.\n\nصِي.\n\nصُو.\n\nأَصْ.\n\nضَا.\n\nضِي.\n\nضُو.\n\nأَضْ.\n\nطَا.\n\nطِي.\n\nطُو.\n\nأَطْ.\n\nظَا.\n\nظِي.\n\nظُو.\n\nأَظْ.\n\nعَا.\n\nعِي.\n\nعُو.\n\nأَعْ."
+ },
+ {
+  "items": [
    {
     "id": "snd-gh-a",
-    "text": "غَ.",
+    "text": "غَا.",
     "words": 1
    },
    {
     "id": "snd-gh-i",
-    "text": "غِ.",
+    "text": "غِي.",
     "words": 1
    },
    {
     "id": "snd-gh-u",
-    "text": "غُ.",
+    "text": "غُو.",
     "words": 1
-   }
-  ],
-  "prompt": "شُ.\n\nأَشْ.\n\nصَ.\n\nصِ.\n\nصُ.\n\nأَصْ.\n\nضَ.\n\nضِ.\n\nضُ.\n\nأَضْ.\n\nطَ.\n\nطِ.\n\nطُ.\n\nأَطْ.\n\nظَ.\n\nظِ.\n\nظُ.\n\nأَظْ.\n\nعَ.\n\nعِ.\n\nعُ.\n\nأَعْ.\n\nغَ.\n\nغِ.\n\nغُ."
- },
- {
-  "items": [
+   },
    {
     "id": "snd-gh-0",
     "text": "أَغْ.",
@@ -398,17 +543,17 @@
    },
    {
     "id": "snd-f-a",
-    "text": "فَ.",
+    "text": "فَا.",
     "words": 1
    },
    {
     "id": "snd-f-i",
-    "text": "فِ.",
+    "text": "فِي.",
     "words": 1
    },
    {
     "id": "snd-f-u",
-    "text": "فُ.",
+    "text": "فُو.",
     "words": 1
    },
    {
@@ -418,17 +563,17 @@
    },
    {
     "id": "snd-q-a",
-    "text": "قَ.",
+    "text": "قَا.",
     "words": 1
    },
    {
     "id": "snd-q-i",
-    "text": "قِ.",
+    "text": "قِي.",
     "words": 1
    },
    {
     "id": "snd-q-u",
-    "text": "قُ.",
+    "text": "قُو.",
     "words": 1
    },
    {
@@ -438,17 +583,17 @@
    },
    {
     "id": "snd-k-a",
-    "text": "كَ.",
+    "text": "كَا.",
     "words": 1
    },
    {
     "id": "snd-k-i",
-    "text": "كِ.",
+    "text": "كِي.",
     "words": 1
    },
    {
     "id": "snd-k-u",
-    "text": "كُ.",
+    "text": "كُو.",
     "words": 1
    },
    {
@@ -458,17 +603,17 @@
    },
    {
     "id": "snd-l-a",
-    "text": "لَ.",
+    "text": "لَا.",
     "words": 1
    },
    {
     "id": "snd-l-i",
-    "text": "لِ.",
+    "text": "لِي.",
     "words": 1
    },
    {
     "id": "snd-l-u",
-    "text": "لُ.",
+    "text": "لُو.",
     "words": 1
    },
    {
@@ -478,17 +623,17 @@
    },
    {
     "id": "snd-m-a",
-    "text": "مَ.",
+    "text": "مَا.",
     "words": 1
    },
    {
     "id": "snd-m-i",
-    "text": "مِ.",
+    "text": "مِي.",
     "words": 1
    },
    {
     "id": "snd-m-u",
-    "text": "مُ.",
+    "text": "مُو.",
     "words": 1
    },
    {
@@ -498,42 +643,42 @@
    },
    {
     "id": "snd-n-a",
-    "text": "نَ.",
+    "text": "نَا.",
     "words": 1
-   },
+   }
+  ],
+  "prompt": "غَا.\n\nغِي.\n\nغُو.\n\nأَغْ.\n\nفَا.\n\nفِي.\n\nفُو.\n\nأَفْ.\n\nقَا.\n\nقِي.\n\nقُو.\n\nأَقْ.\n\nكَا.\n\nكِي.\n\nكُو.\n\nأَكْ.\n\nلَا.\n\nلِي.\n\nلُو.\n\nأَلْ.\n\nمَا.\n\nمِي.\n\nمُو.\n\nأَمْ.\n\nنَا."
+ },
+ {
+  "items": [
    {
     "id": "snd-n-i",
-    "text": "نِ.",
+    "text": "نِي.",
     "words": 1
    },
    {
     "id": "snd-n-u",
-    "text": "نُ.",
+    "text": "نُو.",
     "words": 1
    },
    {
     "id": "snd-n-0",
     "text": "أَنْ.",
     "words": 1
-   }
-  ],
-  "prompt": "أَغْ.\n\nفَ.\n\nفِ.\n\nفُ.\n\nأَفْ.\n\nقَ.\n\nقِ.\n\nقُ.\n\nأَقْ.\n\nكَ.\n\nكِ.\n\nكُ.\n\nأَكْ.\n\nلَ.\n\nلِ.\n\nلُ.\n\nأَلْ.\n\nمَ.\n\nمِ.\n\nمُ.\n\nأَمْ.\n\nنَ.\n\nنِ.\n\nنُ.\n\nأَنْ."
- },
- {
-  "items": [
+   },
    {
     "id": "snd-h-a",
-    "text": "هَ.",
+    "text": "هَا.",
     "words": 1
    },
    {
     "id": "snd-h-i",
-    "text": "هِ.",
+    "text": "هِيْ.",
     "words": 1
    },
    {
     "id": "snd-h-u",
-    "text": "هُ.",
+    "text": "هُوْ.",
     "words": 1
    },
    {
@@ -543,17 +688,17 @@
    },
    {
     "id": "snd-w-a",
-    "text": "وَ.",
+    "text": "وَا.",
     "words": 1
    },
    {
     "id": "snd-w-i",
-    "text": "وِ.",
+    "text": "وِي.",
     "words": 1
    },
    {
     "id": "snd-w-u",
-    "text": "وُ.",
+    "text": "وُو.",
     "words": 1
    },
    {
@@ -563,17 +708,17 @@
    },
    {
     "id": "snd-y-a",
-    "text": "يَ.",
+    "text": "يَا.",
     "words": 1
    },
    {
     "id": "snd-y-i",
-    "text": "يِ.",
+    "text": "يِي.",
     "words": 1
    },
    {
     "id": "snd-y-u",
-    "text": "يُ.",
+    "text": "يُو.",
     "words": 1
    },
    {
@@ -582,6 +727,6 @@
     "words": 1
    }
   ],
-  "prompt": "هَ.\n\nهِ.\n\nهُ.\n\nأَهْ.\n\nوَ.\n\nوِ.\n\nوُ.\n\nأَوْ.\n\nيَ.\n\nيِ.\n\nيُ.\n\nأَيْ."
+  "prompt": "نِي.\n\nنُو.\n\nأَنْ.\n\nهَا.\n\nهِيْ.\n\nهُوْ.\n\nأَهْ.\n\nوَا.\n\nوِي.\n\nوُو.\n\nأَوْ.\n\nيَا.\n\nيِي.\n\nيُو.\n\nأَيْ."
  }
 ]
